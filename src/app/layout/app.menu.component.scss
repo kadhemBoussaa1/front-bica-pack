@@ -1,0 +1,251 @@
+/* ============================= */
+/* PALETTE DE COULEURS ÉTENDUE */
+/* ============================= */
+$orange-primary: #f67d32;
+$orange-dark: #c76b28;
+$orange-light: #FFB380;
+$text-dark: #1F2937;
+$text-darker: #111827; /* ⭐ NOUVEAU - Plus foncé pour titres */
+$text-gray: #6B7280;
+$text-light: #9CA3AF;
+$white: #FFFFFF;
+$bg-hover: rgba(255, 140, 66, 0.08);
+$bg-active: rgba(255, 140, 66, 0.12);
+
+/* ============================= */
+/* DESIGN MODERNE MINIMALISTE */
+/* ============================= */
+:host ::ng-deep {
+  
+  .layout-menu {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+
+    /* ============================= */
+    /* TITRES DE SECTION - VERSION EXTRA BOLD ⭐ */
+    /* ============================= */
+    > li > .layout-menuitem-root-text {
+      font-size: 0.75rem;
+      font-weight: 800; /* ⭐ EXTRA BOLD pour meilleure visibilité */
+      text-transform: uppercase;
+      color: $text-darker; /* ⭐ Couleur plus foncée */
+      padding: 1rem 1.5rem 0.75rem;
+      letter-spacing: 0.15em; /* ⭐ Espacement encore plus prononcé */
+      display: flex;
+      align-items: center;
+      margin-top: 1.5rem;
+      position: relative;
+      
+      /* ⭐ FOND SUBTIL pour détacher le titre du background */
+      background: linear-gradient(
+        90deg,
+        rgba(255, 140, 66, 0.12) 0%, /* ⭐ Fond plus visible */
+        rgba(255, 140, 66, 0.06) 70%,
+        transparent 100%
+      );
+      border-radius: 0 8px 8px 0;
+      margin-right: 0.75rem;
+      
+      /* ⭐ OMBRE PLUS PRONONCÉE pour profondeur */
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+
+      &:first-child {
+        margin-top: 0.5rem;
+      }
+
+      // Ligne décorative avant le titre - PLUS IMPOSANTE
+      &::before {
+        content: '';
+        width: 4px; /* ⭐ Plus épais */
+        height: 16px; /* ⭐ Plus haut */
+        background: linear-gradient(180deg, $orange-primary, $orange-dark);
+        border-radius: 2px;
+        margin-right: 0.875rem;
+        box-shadow: 0 2px 6px rgba(255, 140, 66, 0.4); /* ⭐ Ombre plus forte */
+      }
+
+      // Ligne décorative sous le titre - PLUS VISIBLE
+      &::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 1.5rem;
+        right: 1.5rem;
+        height: 2px; /* ⭐ Plus épaisse */
+        background: linear-gradient(90deg, 
+          rgba(255, 140, 66, 0.5) 0%, /* ⭐ Plus opaque */
+          rgba(255, 140, 66, 0.25) 50%, 
+          transparent 100%
+        );
+      }
+    }
+
+    /* ============================= */
+    /* ITEMS DU MENU - CONTRASTE AMÉLIORÉ */
+    /* ============================= */
+    > li {
+      position: relative;
+
+      ul {
+        list-style: none;
+        padding: 0.5rem 0;
+        margin: 0;
+
+        li {
+          margin: 0.25rem 0;
+          
+          a {
+            display: flex;
+            align-items: center;
+            padding: 0.875rem 1.5rem;
+            color: $text-dark;
+            text-decoration: none;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border-left: 3px solid transparent;
+            font-weight: 500;
+            font-size: 0.95rem;
+            position: relative;
+            border-radius: 0 8px 8px 0;
+            margin-right: 0.75rem;
+
+            /* Container pour l'icône avec fond coloré */
+            i {
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              width: 36px;
+              height: 36px;
+              margin-right: 0.875rem;
+              font-size: 1.1rem;
+              color: $text-gray;
+              background: rgba(107, 114, 128, 0.08);
+              border-radius: 8px;
+              transition: all 0.3s ease;
+            }
+
+            .layout-menuitem-text {
+              flex: 1;
+              font-weight: 600; /* ⭐ SEMI-BOLD pour sous-titres (items du menu) */
+              transition: all 0.3s ease;
+            }
+
+            /* Indicateur de badge/notification */
+            .layout-menuitem-badge {
+              margin-left: auto;
+              background: linear-gradient(135deg, $orange-primary, $orange-light);
+              color: $white;
+              padding: 0.25rem 0.625rem;
+              border-radius: 12px;
+              font-size: 0.7rem;
+              font-weight: 700;
+              box-shadow: 0 2px 4px rgba(255, 140, 66, 0.3);
+            }
+
+            /* ============================= */
+            /* ÉTAT HOVER - ANIMATION FLUIDE */
+            /* ============================= */
+            &:hover {
+              background: $bg-hover;
+              transform: translateX(4px);
+              
+              i {
+                background: linear-gradient(135deg, 
+                  rgba(255, 140, 66, 0.15), 
+                  rgba(255, 140, 66, 0.25)
+                );
+                color: $orange-primary;
+                transform: scale(1.05);
+              }
+
+              .layout-menuitem-text {
+                color: $orange-primary;
+                font-weight: 700; /* ⭐ BOLD au hover */
+              }
+            }
+          }
+
+          /* ============================= */
+          /* ITEM ACTIF - DESIGN DISTINCTIF */
+          /* ============================= */
+          &.active-menuitem,
+          &.active-route {
+            > a {
+              background: $bg-active;
+              border-left-color: $orange-primary;
+              box-shadow: 0 2px 8px rgba(255, 140, 66, 0.15);
+
+              i {
+                background: linear-gradient(135deg, 
+                  rgba(255, 140, 66, 0.2), 
+                  rgba(255, 140, 66, 0.3)
+                );
+                color: $orange-primary;
+                box-shadow: 0 0 0 4px rgba(255, 140, 66, 0.1);
+              }
+
+              .layout-menuitem-text {
+                color: $orange-primary;
+                font-weight: 700; /* ⭐ BOLD pour item actif */
+              }
+
+              // Indicateur animé pour item actif
+              &::before {
+                content: '';
+                position: absolute;
+                right: 0.75rem;
+                top: 50%;
+                transform: translateY(-50%);
+                width: 6px;
+                height: 6px;
+                background: $orange-primary;
+                border-radius: 50%;
+                box-shadow: 0 0 0 3px rgba(255, 140, 66, 0.2);
+                animation: pulse 2s infinite;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+/* ============================= */
+/* ANIMATIONS */
+/* ============================= */
+@keyframes pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 3px rgba(255, 140, 66, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(255, 140, 66, 0.1);
+  }
+}
+
+/* ============================= */
+/* OPTION ALTERNATIVE - TITRES ENCORE PLUS VISIBLES */
+/* ============================= */
+/* Décommentez ce bloc si vous voulez un contraste encore plus fort */
+
+/*
+:host ::ng-deep .layout-menu > li > .layout-menuitem-root-text {
+  // Version avec fond plus prononcé
+  background: linear-gradient(
+    90deg,
+    rgba(255, 140, 66, 0.15) 0%,
+    rgba(255, 140, 66, 0.08) 70%,
+    transparent 100%
+  ) !important;
+  
+  // Bordure gauche colorée
+  border-left: 3px solid rgba(255, 140, 66, 0.4);
+  padding-left: 1.25rem;
+  
+  // Couleur encore plus foncée
+  color: #0F172A !important;
+  
+  // Ombre plus prononcée
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.15) !important;
+}
+*/

@@ -1,0 +1,341 @@
+/* =========================
+   VARIABLES GLOBALES
+   ========================= */
+/* Variables CSS maintenant définies dans style-tab.scss via _variables.scss */
+
+/* =========================
+   MIXINS RÉUTILISABLES
+   ========================= */
+@mixin glass-effect($opacity: 0.3) {
+  background: rgba(255, 255, 255, $opacity);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  transition: all 0.3s ease;
+}
+
+@mixin hover-lift {
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px var(--glass-shadow);
+  }
+}
+
+@mixin button-base {
+  border: none !important;
+  border-radius: 12px !important;
+  font-weight: 600 !important;
+  transition: all 0.3s ease !important;
+  cursor: pointer;
+}
+
+@mixin button-orange {
+  @include button-base;
+  background: var(--orange-gradient) !important;
+  color: #fff !important;
+  box-shadow: 0 4px 16px rgba(255, 140, 66, 0.3) !important;
+  
+  &:hover {
+    background: var(--orange-hover) !important;
+    transform: translateY(-2px) !important;
+    box-shadow: 0 6px 20px rgba(255, 140, 66, 0.4) !important;
+  }
+}
+
+@mixin input-glass {
+  @include glass-effect(0.4);
+  border-radius: 12px !important;
+  padding: 0.65rem 1rem !important;
+  color: var(--text-dark) !important;
+  font-weight: 500 !important;
+  
+  &::placeholder {
+    color: rgba(107, 107, 107, 0.6) !important;
+  }
+  
+  &:hover {
+    background: rgba(255, 255, 255, 0.5) !important;
+    border-color: rgba(255, 255, 255, 0.5) !important;
+  }
+  
+  &:focus {
+    background: rgba(255, 255, 255, 0.6) !important;
+    border-color: var(--orange-primary) !important;
+    box-shadow: 0 0 0 3px rgba(255, 140, 66, 0.15) !important;
+    outline: none !important;
+  }
+}
+
+/* =========================
+   BACKGROUND & LAYOUT
+   ========================= */
+:host {
+  display: block;
+  position: relative;
+  min-height: 100vh;
+  
+  &::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    background: url('/assets/layout/images/exportation.webp') no-repeat center center;
+    background-size: cover;
+    background-color: #f8f5f0;
+    z-index: -1;
+    pointer-events: none;
+    will-change: transform;
+    transform: translateZ(0);
+    contain: strict;
+  }
+}
+
+.export-page {
+  position: relative;
+  min-height: 100vh;
+}
+
+/* =========================
+   FILTRES
+   ========================= */
+.filters-glass {
+  padding: 0 2rem 2rem;
+}
+
+.filters-row-glass {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+.filters-left {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  
+  label {
+    color: var(--text-dark);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+}
+
+.filters-right-glass {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-left: auto;
+}
+
+/* =========================
+   RECHERCHE
+   ========================= */
+.search-glass {
+  position: relative;
+  
+  i {
+    color: var(--text-light) !important;
+  }
+}
+
+:host ::ng-deep {
+  .input-glass {
+    @include input-glass;
+    padding-left: 2.5rem !important;
+    min-width: 250px;
+  }
+  
+  .p-button-orange-glass {
+    @include button-orange;
+    padding: 0.75rem 1.5rem !important;
+  }
+}
+
+/* =========================
+   FILTER CHIPS
+   ========================= */
+.filter-chips {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.chip-btn {
+  @include glass-effect(0.3);
+  border-radius: 20px;
+  padding: 0.5rem 1rem;
+  color: var(--text-dark);
+  font-weight: 500;
+  font-size: 0.9rem;
+  cursor: pointer;
+  
+  &:hover {
+    background: rgba(255, 255, 255, 0.5);
+    transform: translateY(-1px);
+  }
+  
+  &.active {
+    background: rgba(255, 255, 255, 0.7);
+    border-color: rgba(255, 140, 66, 0.5);
+    color: var(--orange-primary);
+    font-weight: 600;
+  }
+}
+
+/* =========================
+   SWITCH TABLE/CARD
+   ========================= */
+.view-switch {
+  display: inline-flex;
+  background: rgba(255, 255, 255, 0.95);
+  border: 2px solid rgba(255, 255, 255, 0.6);
+  border-radius: 12px;
+  padding: 0.3rem;
+  gap: 0.3rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+  
+  @include hover-lift;
+  
+  &:hover {
+    border-color: rgba(255, 255, 255, 0.8);
+  }
+}
+
+:host ::ng-deep .view-switch button {
+  @include button-base;
+  background: transparent !important;
+  color: #6B7280 !important;
+  padding: 0.6rem 1.2rem !important;
+  border-radius: 10px !important;
+  font-size: 0.9rem !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 0.5rem !important;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  
+  .pi {
+    font-size: 1rem !important;
+  }
+  
+  &:hover:not(.is-active) {
+    background: rgba(249, 115, 22, 0.08) !important;
+    color: #F97316 !important;
+    transform: translateY(-1px);
+  }
+  
+  &.is-active {
+    background: linear-gradient(135deg, #efd1a3 0%, #dbd0bc 100%) !important;
+    color: #fff !important;
+    box-shadow: 
+      0 4px 12px rgb(163, 124, 24),
+      inset 0 2px 0 rgba(212, 176, 130, 0.992) !important;
+    transform: translateY(-2px);
+    
+    &:hover {
+      box-shadow: 
+        0 6px 16px rgb(247, 212, 158),
+        inset 0 2px 0 rgb(197, 174, 125) !important;
+      transform: translateY(-2px) scale(1.02);
+    }
+  }
+  
+  &:active {
+    transform: translateY(0) !important;
+  }
+}
+
+/* =========================
+   VARIANT - ORANGE THEME
+   ========================= */
+:host ::ng-deep .view-switch.orange-variant button.is-active {
+  background: var(--orange-gradient) !important;
+  box-shadow: 
+    0 4px 12px rgba(249, 115, 22, 0.3),
+    inset 0 2px 0 rgba(255, 255, 255, 0.2) !important;
+  
+  &:hover {
+    box-shadow: 
+      0 6px 16px rgba(249, 115, 22, 0.4),
+      inset 0 2px 0 rgba(255, 255, 255, 0.2) !important;
+  }
+}
+
+/* =========================
+   VARIANT - STRONG GLASS
+   ========================= */
+:host ::ng-deep .view-switch.glass-strong {
+  background: rgba(255, 255, 255, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow: 
+    0 8px 32px rgba(0, 0, 0, 0.08),
+    inset 0 2px 4px rgba(255, 255, 255, 0.5);
+}
+
+/* =========================
+   RESPONSIVE
+   ========================= */
+@media (max-width: 768px) {
+  .filters-glass {
+    padding: 0 1rem 1rem;
+  }
+  
+  .filters-row-glass {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .filters-left,
+  .filters-right-glass {
+    width: 100%;
+    margin-left: 0;
+  }
+  
+  .filters-left {
+    flex-direction: column;
+    align-items: stretch;
+    
+    label {
+      margin-bottom: 0.5rem;
+    }
+  }
+  
+  .view-switch {
+    padding: 0.25rem;
+    gap: 0.25rem;
+  }
+  
+  :host ::ng-deep {
+    .input-glass {
+      width: 100%;
+      min-width: unset;
+    }
+    
+    .view-switch button {
+      padding: 0.5rem 1rem !important;
+      font-size: 0.85rem !important;
+      
+      .pi {
+        font-size: 0.9rem !important;
+      }
+    }
+  }
+}
+
+@media (max-width: 576px) {
+  .view-switch {
+    width: 100%;
+  }
+  
+  :host ::ng-deep .view-switch button {
+    flex: 1;
+    justify-content: center !important;
+  }
+  
+  .filters-right-glass {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.75rem;
+  }
+}

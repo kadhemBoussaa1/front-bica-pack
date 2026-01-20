@@ -1,0 +1,440 @@
+<p-toast></p-toast>
+
+
+<div class="content-wrapper bounce-animation glass-container">
+
+<!-- AJOUT : Background Image -->
+<div class="background-image-wrapper">
+<div class="content-wrapper glass-container">
+<div class="grid commande-page">
+  <div class="col-12">
+     <div class="card-glass px-6 py-6">
+
+     <div class="page-hero-glass">
+  <div class="hero-content">
+    <div class="hero-header">
+      
+      <!-- Date à gauche - Design simplifié -->
+      <div class="date-container-left">
+        <div class="date-simple">
+          <i class="pi pi-calendar"></i>
+          <div class="date-text">
+            <span class="date-day">{{ dateModel | date: 'EEEE' | uppercase }}</span>
+            <span class="date-full">{{ dateModel | date: 'd MMMM y' | uppercase }}</span>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Titre centré -->
+      <div class="hero-title-wrapper-center">
+        <h1 class="hero-title">FICHE PRÉSENCE</h1>
+        <div class="title-underline"></div>
+      </div>
+      
+      <!-- Nom entreprise à droite -->
+      <div class="company-name-wrapper">
+        <span class="company-letter orange">B</span><span class="company-text black">ica</span>
+        <span class="company-letter orange">P</span><span class="company-text black">ack</span>
+      </div>
+      
+    </div>
+  </div>  
+</div>
+
+
+
+<!-- KPI CARDS - VERSION ULTRA COMPACTE -->
+<div class="flex flex-wrap gap-4">
+      <!-- Effectif -->
+      <div class="kpi-card flex-1 surface-ground border-round p-3 shadow-1">
+        <div class="flex justify-content-between align-items-center">
+          <span class="kpi-label text-600">Effectif Total</span>
+<div class="kpi-icon-wrapper">
+  <i class="pi pi-users"></i>
+</div>        </div>
+        <div class="kpi-value text-3xl font-bold text-blue-700">{{ summary?.effectifActif ?? 0 }}</div>
+      </div>
+
+      <!-- Présents -->
+      <div class="kpi-card flex-1 surface-ground border-round p-3 shadow-1">
+        <div class="flex justify-content-between align-items-center mb-2">
+          <span class="kpi-label text-600">Présents</span>
+          <div class="kpi-icon-wrapper">
+  <i class="pi pi-check-circle"></i>
+</div>
+        </div>
+        <div class=" text-3xl font-bold text-green-600">{{ summary?.presents ?? 0 }}</div>
+        <p-progressBar [value]="presenceRate" [showValue]="true" styleClass="mt-3 pb-presence"></p-progressBar>
+      </div>
+
+      <!-- Absents -->
+      <div class="kpi-card flex-1 surface-ground border-round p-3 shadow-1" (click)="openAbsencesEmployees()">
+        <div class="flex justify-content-between align-items-center mb-2">
+          <span class="kpi-label text-600">Absents</span>
+          <div class="kpi-icon-wrapper">
+  <i class="pi pi-exclamation-circle"></i>
+</div>
+        </div>
+        <div class="text-3xl font-bold text-red-500">{{ summary?.absents ?? 0 }}</div>
+        <p-progressBar [value]="absenceRate" [showValue]="true" styleClass="mt-3 pb-absence"></p-progressBar>
+
+      </div>
+
+      <!-- Taux d’absentéisme -->
+      <div class="kpi-card flex-1 surface-ground border-round p-3 shadow-1">
+        <div class="flex justify-content-between align-items-center mb-2">
+          <span class="kpi-label text-600">Taux d'absentéisme</span>
+          <div class="kpi-icon-wrapper">
+  <i class="pi pi-gauge"></i>
+</div>
+
+        </div>
+        <div class="text-3xl font-bold text-red-500">{{ absenteeismRate }}%</div>
+        <!-- <p-progressBar [value]="absenteeismRate" [showValue]="true" styleClass="mt-3 pb-absence"></p-progressBar> -->
+      </div>
+    </div>
+
+    <br>
+<!-- TOOLBAR MODERNE - GAUCHE | CENTRE | DROITE -->
+<p-toolbar styleClass="mb-3">
+  
+  <!-- GAUCHE : Boutons d'action -->
+  <ng-template pTemplate="start">
+    <div class="flex gap-2">
+      <button 
+        pButton 
+        label="Marquer Absents" 
+        icon="pi pi-user-minus" 
+        severity="warning"
+        (click)="markSelectedAbsent()" 
+        [disabled]="!hasPresentSelected || loading">
+      </button>
+
+      <button 
+        pButton 
+        label="Annuler Absence" 
+        icon="pi pi-user-plus" 
+        severity="success" 
+        (click)="unmarkSelected()"
+        [disabled]="!hasAbsentSelected || loading">
+      </button>
+
+      <button 
+        pButton 
+        label="Rafraîchir" 
+        icon="pi pi-refresh" 
+        [text]="true" 
+        (click)="refresh()"
+        [disabled]="loading">
+      </button>
+    </div>
+  </ng-template>
+
+  <!-- CENTRE : Zone de recherche/filtre -->
+  <ng-template pTemplate="center">
+    <div class="search-filter-container">
+      <i class="pi pi-search"></i>
+      <input 
+        #searchInput
+        type="text" 
+        placeholder="Rechercher un employé..."
+        (input)="onGlobalFilter(dt, $event)"
+      />
+    </div>
+  </ng-template>
+
+  <!-- DROITE : Calendrier -->
+ <ng-template pTemplate="end">
+  <p-calendar 
+    name="attendanceDate" 
+    [(ngModel)]="dateModel" 
+    (onSelect)="onDateChange($event)" 
+    [showIcon]="true"
+    dateFormat="yy-mm-dd"
+    placeholder="Sélectionner une date"
+    [appendTo]="'body'"
+    [showButtonBar]="true"
+    [readonlyInput]="true">
+  </p-calendar>
+</ng-template>
+  
+</p-toolbar>
+
+
+  <!-- 🔍 Barre de recherche -->
+    <ng-template pTemplate="caption">
+      <div class="flex justify-content-between align-items-center">
+        <h5 class="m-0">Liste des employés</h5>
+        <span class="p-input-icon-left">
+          <i class="pi pi-search"></i>
+          <input pInputText type="text" (input)="onGlobalFilter(dt, $event)" placeholder="Search..."
+            class="w-full sm:w-auto mr-2" />
+        </span>
+      </div>
+    </ng-template>
+
+
+
+
+   <!-- ===== TABLE ===== -->
+    <div class="table-glass-wrap">
+        <p-table #dt
+                 [value]="rows"
+                 [rows]="20"
+                 [paginator]="true"
+                 [(selection)]="selectedRows"
+                 selectionMode="multiple"
+                 dataKey="employeeId"
+                 [rowHover]="true" 
+                 responsiveLayout="scroll"
+                 [rowHover]="true"
+                 [showLoader]="true" 
+                 [autoLayout]="true"
+                    [rowsPerPageOptions]="[10, 20, 30]"
+                    [showCurrentPageReport]="true"
+                     currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries"
+                      [globalFilterFields]="['name','matricule','jobTitle','phoneNumber','status']"
+                     styleClass="glass-table">
+
+          <!-- Caption -->
+          <!-- <ng-template pTemplate="caption">
+            <div class="table-caption">
+              <div class="flex align-items-center gap-2">
+                <i class="pi pi-list text-700"></i>
+                <span class="font-semibold">Liste des Importations</span>
+              </div>
+              <div class="text-600 text-sm" *ngIf="selectedImports?.length" aria-live="polite">
+                {{ selectedImports.length }} sélectionnée(s)
+              </div>
+            </div>
+          </ng-template> -->
+
+          <!-- Header -->
+          <ng-template pTemplate="header">
+                <tr>
+                  <th class="th-glass">
+                              <p-tableHeaderCheckbox></p-tableHeaderCheckbox>
+                  </th>
+                  <th class="th-glass "> <i class="pi pi-hashtag"></i>Employé</th>
+                  <th class="th-glass text-center">Matricule</th>
+                  <th class="th-glass text-center">Poste</th>
+                  <th class="th-glass text-center">Téléphone</th>
+                  <th class="th-glass text-center">Statut</th>
+                  <th></th>
+                </tr>
+              </ng-template>
+
+          <!-- Body -->
+          <ng-template pTemplate="body" let-r>
+            <tr [pSelectableRow]="r" class="tr-glass">
+              <td class="td-glass">
+                <p-tableCheckbox [value]="r"></p-tableCheckbox>
+              </td>
+
+
+              <!-- Employé  -->
+              <td class="td-glass">
+                    <span class="font-medium mono">{{ r.name | uppercase }}</span>
+              </td>
+              <td class="td-glass text-center">{{ r.matricule || '-' }}</td>
+              <td class="td-glass text-center">{{ r.jobTitle?.toUpperCase() || '-' }}</td>
+              <td class="td-glass text-center">{{ r.phoneNumber || '-' }}</td>
+              <td class="td-glass text-center">
+                 <span *ngIf="r.status==='ABSENT'">{{ r.status }}</span>
+          <span *ngIf="r.status==='PRESENT'">-</span>
+              </td>
+
+              <td class="td-glass text-center">
+  <p-inputSwitch 
+    [ngModel]="r.status === 'PRESENT'" 
+    (ngModelChange)="toggle(r)" 
+    [disabled]="loading"
+    [styleClass]="r.status === 'PRESENT' ? 'switch-present' : 'switch-absent'">
+  </p-inputSwitch>
+</td>
+            </tr>
+          </ng-template>
+
+          <!-- Empty -->
+          <ng-template pTemplate="emptymessage">
+            <tr>
+              <td colspan="6" class="text-center py-6">
+                <i class="pi pi-inbox text-400 mr-2"></i> Aucune donnée à afficher
+              </td>
+            </tr>
+          </ng-template>
+        </p-table>
+      </div>
+
+</div>
+
+
+
+
+
+
+<p-dialog 
+  [header]="'ABSENCES – ' + (dateModel | date:'dd/MM/yyyy')" 
+  [(visible)]="showAbsencesEmployee" 
+  [maximizable]="true"
+  [modal]="true" 
+  [style]="{ width: '85vw', maxWidth: '1400px' }"
+  [contentStyle]="{ 
+    maxHeight: '70vh', 
+    overflow: 'hidden',
+    padding: '0'
+  }"
+  [baseZIndex]="9999"
+  [appendTo]="'body'"
+  [dismissableMask]="true"
+  [closable]="true"
+  styleClass="absences-dialog-custom">
+  
+  <ng-template pTemplate="header">
+    <div class="dialog-header-custom">
+      <span class="header-title">ABSENCES</span>
+      <span class="header-separator"> – </span>
+      <span class="header-date">{{ dateModel | date:'dd/MM/yyyy' }}</span>
+    </div>
+  </ng-template>
+  
+  <!-- ✅ AJOUT: Wrapper avec scroll personnalisé -->
+<div class="dialog-scroll-container">
+  
+  <!-- DataView avec employés absents -->
+  <p-dataView 
+    [value]="absences" 
+    *ngIf="absences.length > 0" 
+    [layout]="'grid'" 
+    [paginator]="false"
+    styleClass="absences-dataview">
+    
+    <ng-template let-employee pTemplate="grid" let-absences>
+      <div class="absences-grid-container">
+        <div class="employee-card-wrapper" 
+             *ngFor="let emp of absences; trackBy: trackByAbsenceId; let i = index">
+          <div class="employee-card-absence">
+            
+            <!-- Badge ABSENT -->
+            <div class="absence-badge">
+              <i class="pi pi-exclamation-circle mr-1"></i> Absent
+            </div>
+            
+            <!-- PHOTO -->
+            <div class="employee-photo-wrapper">
+              <div class="employee-photo">
+                <img 
+                  *ngIf="emp?.employee.photo" 
+                  [src]="emp.employee.photo" 
+                  alt="Photo" />
+                <i *ngIf="!emp.employee.photo" class="pi pi-user"></i>
+              </div>
+            </div>
+            
+            <!-- Séparateur -->
+            <div class="card-divider"></div>
+
+            <!-- INFOS -->
+            <div class="employee-info">
+              <div class="employee-name">
+                {{ (emp.employee.firstname + ' ' + emp.employee.lastname) | uppercase }}
+              </div>
+              
+              <div class="info-item">
+                <i class="pi pi-id-card"></i>
+                <span><strong>CIN:</strong> {{ emp?.employee.cin || 'N/A' }}</span>
+              </div>
+              
+              <div class="info-item">
+                <i class="pi pi-briefcase"></i>
+                <span><strong>Poste:</strong> {{ emp?.employee.jobTitle?.toUpperCase() || 'N/A' }}</span>
+              </div>
+              
+              <div class="info-item">
+                <i class="pi pi-tag"></i>
+                <span><strong>Catégorie:</strong> {{ emp?.employee.categorie || 'N/A' }}</span>
+              </div>
+              
+              <!-- Raison d'absence -->
+              <div *ngIf="emp.reason" class="absence-reason">
+                <i class="pi pi-info-circle"></i>
+                <span><strong>Raison:</strong> {{ emp.reason }}</span>
+              </div>
+              
+              <!-- Note -->
+              <div *ngIf="emp.note" class="absence-note">
+                <i class="pi pi-comment"></i>
+                <span>{{ emp.note }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </ng-template>
+  </p-dataView>
+  
+  <!-- MESSAGE SI AUCUN ABSENT -->
+  <div *ngIf="absences.length === 0" class="no-absences-message">
+    <i class="pi pi-users"></i>
+    <p class="message-title">Aucun employé absent</p>
+    <p class="message-subtitle">Tous les employés sont présents aujourd'hui 🎉</p>
+  </div>
+  
+</div>
+</p-dialog>
+
+
+
+
+
+<p-dialog [(visible)]="absDialog.visible" 
+[modal]="true" 
+[closable]="!absDialog.saving" 
+[style]="{width:'430px'}"
+  header="Enregistrer une absence"
+  styleClass="absences-dialog-custom">
+  <div class="p-fluid">
+    <div class="field">
+      <label>Type d'absence</label>
+      <div class="flex gap-3">
+        <p-radioButton name="type" inputId="auth" value="AUTORISEE" [(ngModel)]="absDialog.model.type"></p-radioButton>
+        <label for="auth" class="mr-4">Autorisée</label>
+        <p-radioButton name="type" inputId="na" value="NON_AUTORISEE"
+          [(ngModel)]="absDialog.model.type"></p-radioButton>
+        <label for="na">Non autorisée</label>
+      </div>
+    </div>
+<!-- 
+    <div class="field" *ngIf="absDialog.model.type==='AUTORISEE'">
+      <label for="reason">Raison</label>
+      <p-dropdown inputId="reason" [options]="authorizedReasons" optionLabel="label" optionValue="value"
+        [(ngModel)]="absDialog.model.reason" placeholder="Choisir une raison"></p-dropdown>
+    </div> -->
+    <div class="field" *ngIf="absDialog.model.type==='AUTORISEE'">
+  <label for="reason">Raison</label>
+  <p-dropdown 
+    inputId="reason" 
+    [options]="authorizedReasons" 
+    optionLabel="label" 
+    optionValue="value"
+    [(ngModel)]="absDialog.model.reason" 
+    placeholder="Choisir une raison"
+    [appendTo]="'body'"
+    [showClear]="true"
+    [filter]="false">
+  </p-dropdown>
+</div>
+
+    <div class="field">
+      <label for="note">Note (facultatif)</label>
+      <textarea id="note" pInputTextarea rows="3" [(ngModel)]="absDialog.model.note"></textarea>
+    </div>
+  </div>
+
+  <ng-template pTemplate="footer">
+    <button pButton label="Annuler" class="p-button-text" (click)="closeAbsDialog()"
+      [disabled]="absDialog.saving"></button>
+    <button pButton label="Enregistrer" icon="pi pi-check" (click)="confirmAbsence()"
+      [disabled]="absDialog.saving || !canSaveAbsDialog()"></button>
+  </ng-template>
+</p-dialog>

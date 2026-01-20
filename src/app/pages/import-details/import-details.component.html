@@ -1,0 +1,756 @@
+<!-- HEADER -->
+
+<ng-container *ngIf="loading">
+    <div class="spinner-overlay">
+        <p-progressSpinner styleClass="w-6rem h-6rem" strokeWidth="2" fill="var(--surface-ground)"
+            animationDuration=".5s"></p-progressSpinner>
+    </div>
+</ng-container>
+
+<p-toast></p-toast>
+
+
+
+<div class="content-wrapper bounce-animation glass-container">
+<!-- AJOUT : Background Image -->
+<div class="background-image-wrapper">
+<div class="content-wrapper glass-container">
+<div class="grid import-detail-page">
+  <div class="col-12">
+    <div class="card-glass px-6 py-6">
+
+
+        <!-- ===== HERO ===== -->
+        <div class="page-hero-glass">
+  <div class="hero-content">
+    <div class="hero-header">
+      
+      <!-- Titre centré -->
+      <div class="hero-title-wrapper-center">
+        <h1 class="hero-title">{{ importData.nomProduit || 'Nouveau produit' }}</h1>
+        <div class="title-underline"></div>
+        <p class="hero-subtitle">{{ importData.numeroImport || 'N° non défini' }}</p>
+      </div>
+
+
+
+      <!-- certification badges-->
+      <div class="certification-badges">
+  <div class="badge-circle" pTooltip="FSC Certified" tooltipPosition="bottom">
+    <img src="assets/layout/images/badge-logo-fsc.png" alt="FSC">
+  </div>
+  <div class="badge-circle" pTooltip="Recyclable" tooltipPosition="bottom">
+    <img src="assets/layout/images/badge-logo-recyclage.png" alt="Recyclage">
+  </div>
+  <div class="badge-circle" pTooltip="Eco-Friendly" tooltipPosition="bottom">
+    <img src="assets/layout/images/badge-logo-poubelle.png" alt="Eco">
+  </div>
+  <div class="badge-circle" pTooltip="Quality Certified" tooltipPosition="bottom">
+    <img src="assets/layout/images/badge-logo-men.png" alt="Quality">
+  </div>
+</div>
+      
+    </div>
+  </div>  
+</div>
+
+
+
+  
+  <!-- En-tête avec actions -->
+  <div>
+    <!-- <div class="header-left">
+      <div class="import-badge">
+        <i class="pi pi-file-import"></i>
+      </div>
+      <div>
+        <h2>{{ importData.nomProduit || 'Nouveau produit' }}</h2>
+        <span class="import-ref">{{ importData.numeroImport || 'N° non défini' }}</span>
+      </div>
+    </div> -->
+    
+<div class="header-actions">
+  <button pButton type="button" icon="pi pi-arrow-left" label="Retour" 
+          class="btn-secondary" (click)="goBackToImport()"></button>
+
+  <button pButton type="button" icon="pi pi-check" label="Enregistrer" 
+          class="btn-primary" (click)="saveImportHeader()"></button>
+</div>
+
+
+    
+  </div>
+
+  <!-- Formulaire -->
+  <div class="import-form">
+    
+    <!-- Section 1: Informations de base -->
+    <div class="form-section">
+      <h3 class="section-title">
+        <i class="pi pi-info-circle"></i>
+        Informations générales
+      </h3>
+      
+      <div class="form-row">
+        <div class="form-field">
+          <label for="numeroImport">Numéro d'import <span class="required" >*</span></label>
+          <input id="numeroImport" pInputText [(ngModel)]="importData.numeroImport" 
+                 placeholder="Ex: IMP-2024-001" />
+        </div>
+
+        <div class="form-field">
+          <label for="nomProduit">Produit <span class="required">*</span></label>
+          <input id="nomProduit" pInputText [(ngModel)]="importData.nomProduit" 
+                 placeholder="Nom du produit" />
+        </div>
+
+        <div class="form-field">
+          <label for="dateImport">Date d'import</label>
+          <p-calendar inputId="dateImport" [(ngModel)]="importData.dateImport"
+                      [showIcon]="true" dateFormat="dd/mm/yy" 
+                      placeholder="Sélectionner" appendTo="body"></p-calendar>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-field">
+          <label for="fournisseur">Fournisseur</label>
+          <input id="fournisseur" pInputText [(ngModel)]="importData.fournisseur" 
+                 placeholder="Nom du fournisseur" />
+        </div>
+
+        <div class="form-field">
+          <label for="poidsTotal">Poids total</label>
+          <div class="input-unit">
+            <input id="poidsTotal" pInputText [value]="calculPoidsTotal()" readonly />
+            <span class="unit">Kg</span>
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="prixTotal">Prix total import</label>
+          <div class="input-unit">
+            <input id="prixTotal" pInputText [value]="prixTotalImport" readonly />
+            <span class="unit">EUR</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Section 2: Informations financières -->
+    <!-- Section Transport - Full Width -->
+    <div class="form-section transport-section">
+    <div class="transport-header">
+      <label>
+        <i class="pi pi-truck"></i>
+        Transport
+      </label>
+    </div>
+    
+    <div class="transport-options">
+      <div class="radio-group">
+        <div class="radio-option">
+          <p-radioButton 
+            inputId="transportOui"
+            name="transport" 
+            [value]="true" 
+            [(ngModel)]="importData.transportInclus" 
+            (onChange)="calculerPrixTotalAvecTransport()">
+          </p-radioButton>
+          <label for="transportOui" class="radio-label">
+            <i class="pi pi-check-circle"></i>
+            Transport inclus
+          </label>
+        </div>
+
+        <div class="radio-option">
+          <p-radioButton 
+            inputId="transportNon"
+            name="transport" 
+            [value]="false" 
+            [(ngModel)]="importData.transportInclus" 
+            (onChange)="calculerPrixTotalAvecTransport()">
+          </p-radioButton>
+          <label for="transportNon" class="radio-label">
+            <i class="pi pi-times-circle"></i>
+            Transport non inclus
+          </label>
+        </div>
+      </div>
+
+      <div class="transport-price" *ngIf="importData.transportInclus === false">
+        <div class="info-group">
+          <label for="prixTransport">Prix de transport</label>
+          <p-inputNumber
+            inputId="prixTransport"
+            [(ngModel)]="importData.prixTransport"
+            mode="decimal"
+            locale="fr-FR"
+            [min]="0"
+            [minFractionDigits]="2"
+            [maxFractionDigits]="3"
+            suffix=" EUR"
+            placeholder="0.00"
+          ></p-inputNumber>
+        </div>
+
+        <div class="info-group">
+          <label for="prixTotalTransport">Prix total avec transport</label>
+          <div class="input-with-badge highlight">
+            <input 
+              id="prixTotalTransport"
+              pInputText 
+              [value]="calculerPrixTotalAvecTransport()" 
+              readonly 
+            />
+            <span class="input-badge">EUR</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+    <!-- Section 3: Documents -->
+    <div class="form-section">
+    <h3 class="section-title">
+      <i class="pi pi-paperclip"></i>
+      Documents
+    </h3>
+    
+    <div class="form-row">
+      <div class="form-field">
+        <label for="factureImport">Facture d'import</label>
+        <p-fileUpload #uploaderFacture 
+                      mode="basic" 
+                      [customUpload]="true" 
+                      [auto]="true"
+                      accept=".pdf" 
+                      chooseLabel="Parcourir" 
+                      chooseIcon="pi pi-upload"
+                      (uploadHandler)="onFileUpload($event, uploaderFacture)">
+        </p-fileUpload>
+        <div *ngIf="importData.fichierImport" class="file-link">
+          <i class="pi pi-file-pdf"></i>
+          <a [href]="importData.fichierImport" target="_blank">Voir le fichier</a>
+        </div>
+      </div>
+
+      <div class="form-field">
+        <label for="packingList">Packing List</label>
+        <p-fileUpload #uploaderPacking 
+                      mode="basic" 
+                      [customUpload]="true" 
+                      [auto]="true"
+                      accept=".pdf" 
+                      chooseLabel="Parcourir" 
+                      chooseIcon="pi pi-upload"
+                      (uploadHandler)="onFileUploadPackingList($event, uploaderPacking)">
+        </p-fileUpload>
+        <div *ngIf="importData.packingList" class="file-link">
+          <i class="pi pi-file-pdf"></i>
+          <a [href]="importData.packingList" target="_blank">Voir le fichier</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+    <!-- Section 4: Observations -->
+    <div class="form-section">
+      <h3 class="section-title">
+        <i class="pi pi-comment"></i>
+        Observations
+      </h3>
+      
+      <div class="form-row">
+        <div class="form-field full">
+          <textarea id="observations" pInputTextarea [(ngModel)]="importData.observations"
+                    rows="4" placeholder="Ajoutez vos remarques..."></textarea>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+
+<!-- FORM AJOUT ROULEAU -->
+<!-- ============================================
+     DIALOG 1: AJOUT/MODIFICATION ROULEAU
+     ============================================ -->
+<p-dialog 
+  [(visible)]="addRouleauDialog" 
+  [header]="rouleauEnCours ? 'Modifier Rouleau' : 'Nouveau Rouleau'" 
+  [modal]="true" 
+  [style]="{ width: '600px', maxWidth: '95vw' }" 
+  styleClass="bica-dialog bica-dialog-add-rouleau" 
+  [dismissableMask]="true"
+  [closable]="true"
+  [blockScroll]="true">
+  
+  <ng-template pTemplate="content">
+    <div class="dialog-form-grid">
+      
+      <!-- N° Rouleau -->
+      <div class="form-field">
+        <label for="numero">
+          N° Rouleau 
+          <span class="required">*</span>
+        </label>
+        <input 
+          id="numero" 
+          pInputText 
+          [(ngModel)]="newRouleau.numero"
+          placeholder="Ex: 1" 
+          required />
+      </div>
+
+      <!-- Code -->
+      <div class="form-field">
+        <label for="code">Code</label>
+        <input 
+          id="code" 
+          pInputText 
+          [(ngModel)]="newRouleau.code"
+          placeholder="Ex: KRT-001" />
+      </div>
+
+
+
+    <!-- N° Rouleau -->
+    <div class="field col-6 md:col-2">
+      <label for="numero">N° de Rouleau</label>
+      <input id="numero" pInputText [(ngModel)]="newRouleau.numero" />
+    </div>
+
+      <!-- Grammage -->
+      <div class="form-field">
+        <label for="grammage">Grammage</label>
+        <p-inputNumber
+          inputId="grammage"
+          [(ngModel)]="newRouleau.grammage"
+          [min]="0"
+          [useGrouping]="false"
+          [minFractionDigits]="0"
+          [maxFractionDigits]="2"
+          suffix=" gr"
+          placeholder="80">
+        </p-inputNumber>
+      </div>
+
+      <!-- Laize -->
+      <div class="form-field">
+        <label for="laize">Laize</label>
+        <p-inputNumber
+          inputId="laize"
+          [(ngModel)]="newRouleau.laize"
+          [min]="0"
+          [useGrouping]="false"
+          [minFractionDigits]="0"
+          [maxFractionDigits]="2"
+          suffix=" mm"
+          placeholder="920">
+        </p-inputNumber>
+      </div>
+
+      <!-- Poids -->
+      <div class="form-field">
+        <label for="poids">Poids</label>
+        <p-inputNumber
+          inputId="poids"
+          [(ngModel)]="newRouleau.poids"
+          mode="decimal"
+          locale="fr-FR"
+          [min]="0"
+          [minFractionDigits]="2"
+          [maxFractionDigits]="3"
+          suffix=" kg"
+          placeholder="504.00">
+        </p-inputNumber>
+      </div>
+
+      <!-- Prix -->
+      <div class="form-field">
+        <label for="prix">Prix unitaire</label>
+        <p-inputNumber
+          inputId="prix"
+          [(ngModel)]="newRouleau.prix"
+          mode="decimal"
+          locale="fr-FR"
+          [min]="0"
+          [minFractionDigits]="2"
+          [maxFractionDigits]="3"
+          suffix=" EUR"
+          placeholder="0.543">
+        </p-inputNumber>
+      </div>
+
+      <!-- Description (full width) -->
+      <div class="form-field full-width">
+        <label for="description">Description</label>
+        <textarea
+          id="description"
+          pInputTextarea
+          [(ngModel)]="newRouleau.description"
+          [autoResize]="false"
+          rows="3"
+          placeholder="Ex: NATURAL KRAFT PAPER">
+        </textarea>
+      </div>
+
+    </div>
+  </ng-template>
+
+  <ng-template pTemplate="footer">
+    <button 
+      pButton 
+      label="Annuler" 
+      icon="pi pi-times" 
+      class="p-button-text" 
+      (click)="closeAddRouleauDialog()">
+    </button>
+    <button 
+      pButton 
+      [label]="rouleauEnCours ? 'Modifier' : 'Ajouter'" 
+      icon="pi pi-check" 
+      class="p-button-text" 
+      (click)="addRouleau()">
+    </button>
+  </ng-template>
+</p-dialog>
+
+
+<!-- TABLEAU DES ROULEAUX -->
+
+  <br>
+<div class="table-toolbar">
+  <button pButton pRipple label="Nouveau rouleau" icon="pi pi-plus"
+          class="p-button-success p-button-sm"
+          (click)="openAddRouleauDialog()"></button>
+
+  <div class="filters-left">
+    <span class="p-input-icon-left w-full">
+      <i class="pi pi-search"></i>
+      <input pInputText type="search"
+             (input)="onGlobalFilter($event, dt)"
+             placeholder="Rechercher...…"
+             class="w-full" />
+    </span>
+  </div>
+</div>
+
+    <!-- ===== TABLE ===== -->
+   <!-- TABLEAU DES ROULEAUX - VERSION CORRIGÉE -->
+<br>
+<div class="table-glass-wrap">
+  <p-table #dt
+           [value]="importData?.rouleaux ?? []"
+           [rows]="10"
+           [paginator]="true"
+           [rowsPerPageOptions]="[5,10,20]"
+           [globalFilterFields]="['numero','code','description', 'laize', 'grammage', 'poids', 'prix', 'prixAvecTransport']"
+           selectionMode="multiple"
+           dataKey="id"
+           responsiveLayout="scroll"
+           [rowHover]="true"
+           styleClass="glass-table">
+
+    <!-- Header -->
+    <ng-template pTemplate="header">
+      <tr>
+        <th class="th-glass">
+          <div class="th-line">
+            <span class="th-title"><i class="pi pi-hashtag"></i> N° Rouleau</span>
+          </div>
+        </th>
+
+        <th class="th-glass text-center">
+          <div class="th-line">
+            <span class="th-title"><i class="pi pi-tag"></i> Code</span>
+          </div>
+        </th>
+
+        <th class="th-glass text-center">
+          <div class="th-line">
+            <span class="th-title">Description</span>
+          </div>
+        </th>
+
+        <th class="th-glass text-center">
+          <div class="th-line is-right">
+            <span class="th-title">Laize</span>
+          </div>
+        </th>
+
+        <th class="th-glass text-center">
+          <div class="th-line is-right">
+            <span class="th-title">Grammage</span>
+          </div>
+        </th>
+
+        <th class="th-glass text-center">
+          <div class="th-line is-right">
+            <span class="th-title">Poids (Kg)</span>
+          </div>
+        </th>
+
+        <th class="th-glass text-center">
+          <div class="th-line is-right">
+            <span class="th-title">Prix (€)</span>
+          </div>
+        </th>
+
+        <th class="th-glass text-center" *ngIf="isColVisible('dispo')">
+          <div class="th-line is-right">
+            <span class="th-title">Disponibilité</span>
+          </div>
+        </th>
+
+        <th class="th-glass text-center">
+          <div class="th-line th-actions-center">
+            <span class="th-title">Actions</span>
+          </div>
+        </th>
+      </tr>
+    </ng-template>
+
+    <!-- Body -->
+    <ng-template pTemplate="body" let-r>
+      <tr class="tr-glass">
+        <!-- N° Rouleau -->
+        <td class="td-glass">
+          <span class="font-medium mono">{{ r.numero }}</span>
+        </td>
+
+        <!-- Code -->
+        <td class="td-glass text-center">{{ r.code || '—' }}</td>
+
+        <!-- Description -->
+        <td class="td-glass text-center">{{ r.description || '—' }}</td>
+
+        <!-- Laize -->
+        <td class="td-glass text-center">{{ r.laize || '—' }}</td>
+
+        <!-- Grammage -->
+        <td class="td-glass text-center">{{ r.grammage || '—' }}</td>
+
+        <!-- Poids -->
+        <td class="td-glass text-center">{{ r.poids | number: '1.2-2' }} kg</td>
+
+        <!-- Prix -->
+        <td class="td-glass text-center">
+          <div class="price-container">
+            <span class="price-large">{{ r.prix | number: '1.2-2' }} EUR</span>
+            <span class="price-small" *ngIf="!importData.transportInclus">
+              Prix avec transport : {{ r?.prixAvecTransport | number: '1.2-2' }} EUR
+            </span>
+          </div>
+        </td>
+
+        <!-- Disponibilité -->
+        <td class="td-glass text-center" *ngIf="isColVisible('dispo')">
+          <p-tag 
+            [value]="r.disponible ? 'Disponible' : 'Indisponible'" 
+            [styleClass]="r.disponible ? 'custom-dispo' : 'custom-non-dispo'">
+          </p-tag>
+        </td>
+
+        <!-- Actions -->
+        <td class="td-glass text-center">
+          <div class="actions-glass">
+            <button pButton pRipple 
+                    icon="pi pi-pencil"
+                    class="p-button-rounded p-button-sm btn-glass btn-success"
+                    (click)="openEditDialog(r)"
+                    pTooltip="Modifier">
+            </button>
+
+            <button pButton pRipple 
+                    icon="pi pi-trash"
+                    class="p-button-rounded p-button-sm btn-glass btn-danger"
+                    (click)="confirmDelete(r)"
+                    pTooltip="Supprimer">
+            </button>
+          </div>
+        </td>
+      </tr>
+    </ng-template>
+
+    <!-- Empty -->
+    <ng-template pTemplate="emptymessage">
+      <tr>
+        <td [attr.colspan]="isColVisible('dispo') ? 9 : 8" class="text-center py-6">
+          <i class="pi pi-inbox text-400 mr-2"></i> 
+          <span>Aucun rouleau pour cette importation</span>
+        </td>
+      </tr>
+    </ng-template>
+  </p-table>
+</div>
+
+
+
+
+<!-- ============================================
+     DIALOG 2: MODIFICATION ROULEAU EXISTANT
+     ============================================ -->
+<p-dialog 
+  [(visible)]="rouleauDialog" 
+  header="Modifier Rouleau" 
+  [modal]="true" 
+  [style]="{ width: '500px', maxWidth: '95vw' }" 
+  styleClass="bica-dialog" 
+  [dismissableMask]="true"
+  [closable]="true"
+  [blockScroll]="true">
+  
+  <ng-template pTemplate="content">
+    <div class="dialog-form-grid">
+      
+      <div class="field">
+        <label for="edit-numero">
+          N° Rouleau
+          <span class="required">*</span>
+        </label>
+        <input 
+          id="edit-numero"
+          pInputText 
+          [(ngModel)]="rouleauData.numero" 
+          required />
+      </div>
+      
+      <div class="field">
+        <label for="edit-code">Code</label>
+        <input 
+          id="edit-code" 
+          pInputText 
+          [(ngModel)]="rouleauData.code" />
+      </div>
+      
+      <div class="field">
+        <label for="edit-grammage">Grammage</label>
+        <p-inputNumber
+          inputId="edit-grammage"
+          [(ngModel)]="rouleauData.grammage"
+          [min]="0"
+          [useGrouping]="false"
+          [minFractionDigits]="0"
+          [maxFractionDigits]="2"
+          suffix=" gr">
+        </p-inputNumber>
+      </div>
+      
+      <div class="field">
+        <label for="edit-laize">Laize</label>
+        <p-inputNumber
+          inputId="edit-laize"
+          [(ngModel)]="rouleauData.laize"
+          [min]="0"
+          [useGrouping]="false"
+          [minFractionDigits]="0"
+          [maxFractionDigits]="2"
+          suffix=" mm">
+        </p-inputNumber>
+      </div>
+      
+      <div class="field">
+        <label for="edit-poids">Poids</label>
+        <p-inputNumber
+          inputId="edit-poids"
+          [(ngModel)]="rouleauData.poids"
+          mode="decimal"
+          locale="fr-FR"
+          [min]="0"
+          [minFractionDigits]="2"
+          [maxFractionDigits]="3"
+          suffix=" kg">
+        </p-inputNumber>
+      </div>
+      
+      <div class="field">
+        <label for="edit-prix">Prix unitaire</label>
+        <p-inputNumber
+          inputId="edit-prix"
+          [(ngModel)]="rouleauData.prix"
+          mode="decimal"
+          locale="fr-FR"
+          [min]="0"
+          [minFractionDigits]="2"
+          [maxFractionDigits]="3"
+          suffix=" EUR">
+        </p-inputNumber>
+      </div>
+      
+      <div class="field full-width">
+        <label for="edit-description">Description</label>
+        <textarea
+          id="edit-description"
+          pInputTextarea
+          [(ngModel)]="rouleauData.description"
+          [autoResize]="false"
+          rows="3">
+        </textarea>
+      </div>
+      
+    </div>
+  </ng-template>
+
+  <ng-template pTemplate="footer">
+    <button 
+      pButton 
+      label="Annuler" 
+      icon="pi pi-times" 
+      class="p-button-text" 
+      (click)="rouleauDialog = false">
+    </button>
+    <button 
+      pButton 
+      label="Enregistrer" 
+      icon="pi pi-check" 
+      class="p-button-text" 
+      (click)="saveRouleau()">
+    </button>
+  </ng-template>
+</p-dialog>
+
+<!-- ============================================
+     DIALOG 3: CONFIRMATION SUPPRESSION
+     ============================================ -->
+<p-dialog 
+  [(visible)]="deleteRouleauDialog" 
+  header="Confirmation" 
+  [modal]="true" 
+  [style]="{ width: '450px', maxWidth: '95vw' }" 
+  styleClass="bica-dialog"
+  [dismissableMask]="true"
+  [closable]="true"
+  [blockScroll]="true">
+  
+  <ng-template pTemplate="content">
+    <div class="confirmation-content">
+      <i class="pi pi-exclamation-triangle"></i>
+      <span>
+        Êtes-vous sûr de vouloir supprimer le rouleau 
+        <b>N° {{ rouleauToDelete?.numero }}</b> ?
+        <br><br>
+        Cette action est irréversible.
+      </span>
+    </div>
+  </ng-template>
+  
+  <ng-template pTemplate="footer">
+    <button 
+      pButton 
+      label="Non, annuler" 
+      icon="pi pi-times" 
+      class="p-button-text" 
+      (click)="deleteRouleauDialog = false">
+    </button>
+    <button 
+      pButton 
+      label="Oui, supprimer" 
+      icon="pi pi-trash" 
+      class="p-button-text p-button-danger" 
+      (click)="deleteConfirmed()">
+    </button>
+  </ng-template>
+</p-dialog>

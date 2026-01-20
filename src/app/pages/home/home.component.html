@@ -1,0 +1,154 @@
+<!-- ✨ SPLASH SCREEN - À GARDER TEL QUEL -->
+<div class="bicapack-splash" *ngIf="showSplash">
+  <div class="splash-bg"></div>
+  <div class="splash-content">
+    <div class="logo-container">
+      <img src="/assets/layout/images/logo-bicapack.png" 
+           alt="BicaPack" 
+           class="bicapack-logo">
+      <div class="loading-circle">
+        <div class="circle-segment"></div>
+        <div class="circle-segment"></div>
+        <div class="circle-segment"></div>
+      </div>
+    </div>
+    <div class="loading-text-wrapper">
+      <!-- ✅ TRADUCTION ACTIVÉE -->
+      <p class="loading-text">{{ 'HOME.LOADING' | translate }}</p>
+      <div class="loading-dots">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="home-container">
+  <!-- ⭐ HEADER MODIFIÉ AVEC DESIGN GLASS PREMIUM -->
+  <div class="header">
+    <img src="assets/layout/images/bicapack.webp" alt="Logo Bicapack" class="logo" />
+    
+    <!-- ⭐ User Box avec traduction -->
+    <div class="user-box-glass" (click)="logout()">
+      <div class="avatar-wrapper">
+        <div class="user-avatar">
+          {{ (user?.firstname?.charAt(0) || '') + (user?.lastname?.charAt(0) || '') }}
+        </div>
+        <div class="user-badge"></div>
+      </div>
+      <div class="user-info">
+        <span class="username">{{ user?.firstname + ' ' + user?.lastname }}</span>
+        <!-- ✅ TRADUCTION ACTIVÉE -->
+        <span class="user-role">{{ 'HOME.USER.ROLE_ADMIN' | translate }}</span>
+      </div>
+      <span class="separator"></span>
+      <button class="logout-icon">
+        <i class="pi pi-sign-out"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- ✨ WELCOME SECTION - TITRE SIMPLIFIÉ SANS SLICE -->
+  <section class="welcome-section">
+    <h1 class="welcome-title">
+      {{ 'HOME.WELCOME_TITLE' | translate }} 
+      <span class="orange-letter">B</span>ICA 
+      <span class="orange-letter">P</span>ACK
+    </h1>
+  </section>
+
+  <!-- 🎴 MODULE CARDS GRID avec traductions -->
+  <div class="card-grid">
+    <div class="module-card" (click)="navigateTo('pages/commandes')">
+      <div class="card-background">
+        <img src="assets/layout/images/production.webp" alt="Background" />
+      </div>
+      <div class="card-content">
+        <div class="card-icon">
+          <i class="pi pi-shopping-cart"></i>
+        </div>
+        <div class="module-label">{{ 'HOME.MODULES.COMMANDS' | translate }}</div>
+      </div>
+    </div>
+
+    <div class="module-card" (click)="navigateTo('pages/fournisseurs')">
+      <div class="card-background">
+        <img src="assets/layout/images/fournisseurs.webp" alt="Background" />
+      </div>
+      <div class="card-content">
+        <div class="card-icon">
+          <i class="pi pi-truck"></i>
+        </div>
+        <div class="module-label">{{ 'HOME.MODULES.SUPPLIERS' | translate }}</div>
+      </div>
+    </div>
+
+    <div class="module-card" (click)="navigateTo('pages/factures-vente')">
+      <div class="card-background">
+        <img src="assets/layout/images/exportt.webp" alt="Background" />
+      </div>
+      <div class="card-content">
+        <div class="card-icon">
+          <i class="pi pi-send"></i>
+        </div>
+        <div class="module-label">{{ 'HOME.MODULES.BILLING_EXPORT' | translate }}</div>
+      </div>
+    </div>
+
+    <div class="module-card" (click)="navigateTo('pages/employees')">
+      <div class="card-background">
+        <img src="assets/layout/images/emploe.webp" alt="Background" />
+      </div>
+      <div class="card-content">
+        <div class="card-icon">
+          <i class="pi pi-users"></i>
+        </div>
+        <div class="module-label">{{ 'HOME.MODULES.HRM' | translate }}</div>
+      </div>
+    </div>
+
+    <div class="module-card" (click)="navigateTo('pages/stock')">
+      <div class="card-background">
+        <img src="assets/layout/images/stockk.webp" alt="Background" />
+      </div>
+      <div class="card-content">
+        <div class="card-icon">
+          <i class="pi pi-box"></i>
+        </div>
+        <div class="module-label">{{ 'HOME.MODULES.STOCK' | translate }}</div>
+      </div>
+    </div>
+
+    <div class="module-card" (click)="navigateTo('pages/import')">
+      <div class="card-background">
+        <img src="assets/layout/images/importt.webp" alt="Background" />
+      </div>
+      <div class="card-content">
+        <div class="card-icon">
+          <i class="pi pi-upload"></i>
+        </div>
+        <div class="module-label">{{ 'HOME.MODULES.IMPORT' | translate }}</div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <span>
+      {{ 'HOME.FOOTER.COPYRIGHT' | translate }} 
+      <b><img src="assets/layout/images/bicapack.webp" class="footer-logo" /></b> 
+      {{ 'HOME.FOOTER.YEAR' | translate }}
+    </span>
+    
+    <!-- 🌍 Language selector avec traduction -->
+    <div class="footer-language-selector">
+      <i class="pi pi-globe"></i>
+      <select class="language-dropdown" 
+              [value]="currentLang" 
+              (change)="changeLanguage($event)">
+        <option value="fr">{{ 'LANGUAGE.FRENCH' | translate }}</option>
+        <option value="en">{{ 'LANGUAGE.ENGLISH' | translate }}</option>
+      </select>
+    </div>
+  </footer>
+</div>

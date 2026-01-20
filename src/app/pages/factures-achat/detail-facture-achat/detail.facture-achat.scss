@@ -1,0 +1,1473 @@
+/* =========================
+   Background spécifique - Commandes
+   ========================= */
+
+// ::ng-deep body {
+//   background: url('/assets/layout/images/matiere-fini.webp') no-repeat center center fixed !important;
+//   background-size: cover !important;
+//   background-color: #f8f5f0 !important;
+//   // background: red !important; // Test : vous devriez voir du rouge
+// }
+
+
+
+:host {
+  display: block;
+  position: relative;
+  min-height: 100vh;
+  
+  // Background layer that covers entire viewport
+  &::before {
+    content: '';
+    position: fixed; // Fixed to viewport
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100vw;
+    height: 100vh;
+    background: url('/assets/layout/images/matiere-fini.webp') no-repeat center center;
+    background-size: cover;
+    background-color: #f8f5f0;
+    background-attachment: scroll; // Changed from 'fixed'
+    z-index: -1;
+    pointer-events: none;
+    
+    // Performance optimizations
+    will-change: transform;
+    transform: translateZ(0); // GPU acceleration
+    contain: strict; // Maximum containment
+  }
+}
+
+.achat-page {
+  position: relative;
+  min-height: 100vh;
+  
+  &::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    // background: linear-gradient(135deg, 
+    //   rgba(255, 255, 255, 0.75) 0%, 
+    //   rgba(248, 250, 252, 0.85) 100%);
+    z-index: -1;
+    pointer-events: none;
+  }
+}
+
+/* =========================
+   GLASSMORPHISM - Palette Neutre avec Orange
+   ========================= */
+
+:host {
+  --glass-bg: rgba(255, 255, 255, 0.25);
+  --glass-border: rgba(255, 255, 255, 0.18);
+  --glass-shadow: rgba(0, 0, 0, 0.1);
+  --orange-primary: #FF8C42;
+  --orange-hover: #FF7425;
+  --text-dark: #2D2D2D;
+  --text-light: #6B6B6B;
+  --success-glass: rgba(34, 197, 94, 0.85);
+  --warning-glass: rgba(251, 146, 60, 0.85);
+  --danger-glass: rgba(239, 68, 68, 0.85);
+  --info-glass: rgba(59, 130, 246, 0.85);
+}
+
+/* =========================
+   FOND FLOU (Background blur)
+   ========================= */
+.background-blur {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  background: linear-gradient(135deg, #E8E8E8 0%, #FFFFFF 50%, #F5F5F5 100%);
+  
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+      radial-gradient(circle at 20% 30%, rgba(255, 140, 66, 0.15) 0%, transparent 50%),
+      radial-gradient(circle at 80% 70%, rgba(59, 130, 246, 0.1) 0%, transparent 50%);
+    filter: blur(60px);
+  }
+}
+
+/* Container principal avec effet verre */
+.glass-container {
+  position: relative;
+  z-index: 1;
+}
+
+.card-glass {
+  background: rgba(255, 255, 255, 0.6) !important;
+  // backdrop-filter: blur(5px) saturate(180%);
+  // -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
+  border-radius: 24px !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08) !important;
+   padding: 1.5rem 1rem !important; /* ✅ Padding horizontal réduit */
+}
+
+/* =========================
+   HERO SIMPLIFIÉ
+   ========================= */
+.page-hero-glass {
+  background: transparent;
+  padding: 1rem 1rem 0.75rem; /* ✅ Padding minimal */
+  text-align: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  margin-bottom: 1rem; /* ✅ Marge réduite */
+
+  .hero-title {
+      font-size: 2.25rem; /* ✅ Légèrement réduit */
+    font-weight: 700;
+    color: var(--text-dark);
+    margin: 0 0 0.5rem;
+    letter-spacing: -0.02em;
+  }
+
+  .hero-subtitle {
+    font-size: 1.1rem;
+    color: var(--text-light);
+    margin: 0;
+    font-weight: 400;
+  }
+  /* ✅ Masquer les KPI cards si elles existent encore */
+  .kpi-card {
+    display: none !important;
+  }
+}
+
+/* =========================
+   FILTRES GLASSMORPHISM
+   ========================= */
+.filters-glass {
+  padding: 0 1rem 1rem;
+}
+
+.filters-row-glass {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+/* Bouton "Nouvelle commande" */
+:host ::ng-deep .p-button-orange-glass {
+  background: var(--orange-primary) !important;
+  border: none !important;
+  color: #fff !important;
+  padding: 0.75rem 1.5rem !important;
+  border-radius: 12px !important;
+  font-weight: 600 !important;
+  box-shadow: 0 4px 16px rgba(255, 140, 66, 0.3) !important;
+  transition: all 0.3s ease !important;
+
+  &:hover {
+    background: var(--orange-hover) !important;
+    transform: translateY(-2px) !important;
+    box-shadow: 0 6px 20px rgba(255, 140, 66, 0.4) !important;
+  }
+}
+
+/* Chips de filtres (Toutes, En Attente, Urgentes) */
+.filter-chips {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.chip-btn {
+  background: rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 20px;
+  padding: 0.5rem 1rem;
+  color: var(--text-dark);
+  font-weight: 500;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.5);
+    transform: translateY(-1px);
+  }
+
+  &.active {
+    background: rgba(255, 255, 255, 0.7);
+    border-color: rgba(255, 140, 66, 0.5);
+    color: var(--orange-primary);
+    font-weight: 600;
+  }
+}
+
+/* Filtres droite */
+.filters-right-glass {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-left: auto;
+}
+
+/* Recherche glassmorphism */
+.search-glass {
+  position: relative;
+
+  i {
+    color: var(--text-light) !important;
+  }
+}
+
+:host ::ng-deep .input-glass {
+  background: rgba(255, 255, 255, 0.4) !important;
+  backdrop-filter: blur(10px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
+  border-radius: 12px !important;
+  padding: 0.65rem 1rem 0.65rem 2.5rem !important;
+  color: var(--text-dark) !important;
+  font-weight: 500 !important;
+  min-width: 220px; /* Réduit de 250px */
+  transition: all 0.3s ease !important;
+
+  &::placeholder {
+    color: rgba(107, 107, 107, 0.6) !important;
+  }
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.5) !important;
+    border-color: rgba(255, 255, 255, 0.5) !important;
+  }
+
+  &:focus {
+    background: rgba(255, 255, 255, 0.6) !important;
+    border-color: var(--orange-primary) !important;
+    box-shadow: 0 0 0 3px rgba(255, 140, 66, 0.15) !important;
+    outline: none !important;
+  }
+}
+
+/* Switch Table/Card glassmorphism */
+/* =========================
+   SWITCH TABLE/CARD - STYLE MODERNE ASSORTI
+   ========================= */
+
+/* Container du switch */
+.view-switch {
+  display: inline-flex;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(12px);
+  border: 2px solid rgba(255, 255, 255, 0.6);
+  border-radius: 12px;
+  padding: 0.3rem;
+  gap: 0.3rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+  
+  &:hover {
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+    border-color: rgba(255, 255, 255, 0.8);
+  }
+}
+
+/* Boutons du switch */
+:host ::ng-deep .view-switch {
+  button {
+    position: relative;
+    background: transparent !important;
+    border: none !important;
+    color: #6B7280 !important;
+    padding: 0.6rem 1.2rem !important;
+    border-radius: 10px !important;
+    font-weight: 600 !important;
+    font-size: 0.9rem !important;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 0.5rem !important;
+    min-width: auto !important;
+    
+    /* Icônes */
+    .pi {
+      font-size: 1rem !important;
+    }
+    
+    /* État normal - hover */
+    &:hover:not(.is-active) {
+      background: rgba(249, 115, 22, 0.08) !important;
+      color: #F97316 !important;
+      transform: translateY(-1px);
+    }
+    
+    /* État actif */
+    &.is-active {
+      background: linear-gradient(135deg, #efd1a3 0%, #dbd0bc 100%) !important;
+      color: #fff !important;
+      box-shadow: 
+        0 4px 12px rgb(163, 124, 24),
+        inset 0 2px 0 rgba(212, 176, 130, 0.992) !important;
+      transform: translateY(-2px);
+      
+      &:hover {
+        box-shadow: 
+          0 6px 16px rgb(247, 212, 158),
+          inset 0 2px 0 rgb(197, 174, 125) !important;
+        transform: translateY(-2px) scale(1.02);
+      }
+    }
+    
+    /* Animation au clic */
+    &:active {
+      transform: translateY(0) !important;
+    }
+  }
+}
+
+/* Alternative avec palette orange si vous préférez */
+:host ::ng-deep .view-switch.orange-variant {
+  button {
+    &.is-active {
+      background: linear-gradient(135deg, #F97316 0%, #FB923C 100%) !important;
+      box-shadow: 
+        0 4px 12px rgba(249, 115, 22, 0.3),
+        inset 0 2px 0 rgba(255, 255, 255, 0.2) !important;
+      
+      &:hover {
+        box-shadow: 
+          0 6px 16px rgba(249, 115, 22, 0.4),
+          inset 0 2px 0 rgba(255, 255, 255, 0.2) !important;
+      }
+    }
+  }
+}
+
+/* Style moderne avec effet glassmorphism fort */
+:host ::ng-deep .view-switch.glass-strong {
+  background: rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow: 
+    0 8px 32px rgba(0, 0, 0, 0.08),
+    inset 0 2px 4px rgba(255, 255, 255, 0.5);
+}
+
+/* ===================================
+   RESPONSIVE
+   =================================== */
+@media (max-width: 768px) {
+  .view-switch {
+    padding: 0.25rem;
+    gap: 0.25rem;
+  }
+  
+  :host ::ng-deep .view-switch {
+    button {
+      padding: 0.5rem 1rem !important;
+      font-size: 0.85rem !important;
+      
+      .pi {
+        font-size: 0.9rem !important;
+      }
+    }
+  }
+}
+
+@media (max-width: 576px) {
+  .view-switch {
+    width: 100%;
+  }
+  
+  :host ::ng-deep .view-switch {
+    button {
+      flex: 1;
+      justify-content: center !important;
+    }
+  }
+}
+
+/* =========================
+   TABLE GLASSMORPHISM
+   ========================= */
+.table-glass-wrap {
+  margin: 0 2rem;
+  border-radius: 20px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.35);
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.06);
+}
+
+:host ::ng-deep .glass-table {
+  background: transparent !important;
+
+  .p-datatable-wrapper {
+    border-radius: 20px;
+  }
+
+  /* Header */
+  .p-datatable-thead > tr > th {
+    background: rgba(255, 255, 255, 0.4) !important;
+    backdrop-filter: blur(10px) !important;
+    border: none !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3) !important;
+    padding: 1rem !important;
+    color: var(--text-dark) !important;
+    font-weight: 700 !important;
+    font-size: 0.9rem !important;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  /* Rows */
+  .p-datatable-tbody > tr {
+    background: transparent !important;
+    transition: all 0.3s ease !important;
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.5) !important;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+    }
+
+    > td {
+      border: none !important;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.2) !important;
+      padding: 1rem !important;
+      color: var(--text-dark) !important;
+      font-weight: 500;
+    }
+  }
+}
+
+/* Cellule avec image */
+.cell-with-image {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+
+  .mini-image {
+    width: 70px;
+    height: 70px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    i {
+      color: var(--text-light);
+      font-size: 1.2rem;
+    }
+  }
+
+  .cmd-number {
+    font-weight: 600;
+    color: var(--text-dark);
+  }
+}
+
+/* Badges de quantité */
+.quantity-badge {
+  display: inline-block;
+  padding: 0.4rem 1rem;
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  color: var(--text-dark);
+
+  &.success {
+    background: var(--success-glass);
+    color: #fff;
+    border-color: rgba(34, 197, 94, 0.3);
+  }
+
+  &.warning {
+    background: var(--warning-glass);
+    color: #fff;
+    border-color: rgba(251, 146, 60, 0.3);
+  }
+}
+
+/* =========================
+   BOUTONS D'ACTION DU TABLEAU - STYLE MODERNE IOS IPHONE
+   ========================= */
+
+/* Actions glassmorphism - NOUVEAU STYLE */
+.actions-glass {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+:host ::ng-deep .btn-glass {
+  width: 40px !important;
+  height: 40px !important;
+  padding: 0 !important;
+  border: 1px solid rgba(255, 255, 255, 0.5) !important;
+  border-radius: 50% !important;  /* Boutons parfaitement ronds */
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  position: relative;
+  
+  /* GLASSMORPHISM iOS STYLE */
+  background: rgba(255, 255, 255, 0.4) !important;
+  backdrop-filter: blur(20px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+  box-shadow: 
+    0 2px 8px rgba(0, 0, 0, 0.08),
+    0 8px 16px rgba(0, 0, 0, 0.04),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6) !important;
+  
+  /* Icône à l'intérieur */
+  .pi {
+    font-size: 16px !important;
+    position: relative;
+    z-index: 1;
+  }
+  
+  &:hover {
+    transform: translateY(-3px) scale(1.08) !important;
+    background: rgba(255, 255, 255, 0.5) !important;
+    box-shadow: 
+      0 6px 16px rgba(0, 0, 0, 0.12),
+      0 12px 24px rgba(0, 0, 0, 0.08),
+      inset 0 1px 0 rgba(255, 255, 255, 0.7) !important;
+    border-color: rgba(255, 255, 255, 0.6) !important;
+  }
+  
+  &:active {
+    transform: translateY(-1px) scale(1.02) !important;
+    background: rgba(255, 255, 255, 0.6) !important;
+  }
+}
+
+/* Alternative plus précise - Couleurs des ICÔNES uniquement */
+:host ::ng-deep .actions-glass {
+  /* Bouton 1 - Œil (Détails) - Icône bleue */
+  > button:nth-child(1) {
+    .pi {
+      color: #0284C7 !important;
+    }
+  }
+  
+  /* Bouton 2 - Graphique (Production) - Icône verte */
+  > button:nth-child(2) {
+    .pi {
+      color: #059669 !important;
+    }
+  }
+  
+  /* Bouton 3 - Crayon (Modifier) - Icône orange */
+  > button:nth-child(3) {
+    .pi {
+      color: #D97706 !important;
+    }
+  }
+  
+  /* Bouton 4 - Téléchargement (Facturation) - Icône violette */
+  // > button:nth-child(4) {
+  //   .pi {
+  //     color: #7C3AED !important;
+  //   }
+  // }
+  
+  /* Bouton 5 - Corbeille (Supprimer) - Icône rouge */
+  // > button:nth-child(5) {
+  //   .pi {
+  //     color: #DC2626 !important;
+  //   }
+  // }
+}
+/* ===================================
+   RESPONSIVE - Boutons du tableau
+   =================================== */
+@media (max-width: 768px) {
+  :host ::ng-deep .btn-glass {
+    width: 36px !important;
+    height: 36px !important;
+    
+    .pi {
+      font-size: 14px !important;
+    }
+  }
+  
+  .actions-glass {
+    gap: 0.4rem;
+  }
+}
+
+/* =========================
+   RESPONSIVE
+   ========================= */
+@media (max-width: 768px) {
+  .page-hero-glass .hero-title {
+    font-size: 2rem;
+  }
+
+  .filters-row-glass {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .filters-right-glass {
+    width: 100%;
+    flex-direction: column;
+    margin-left: 0;
+  }
+
+  :host ::ng-deep .input-glass {
+    width: 100%;
+  }
+
+  .table-glass-wrap {
+    margin: 0 1rem;
+  }
+}
+
+/* Animation d'apparition */
+@keyframes fadeInGlass {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.card-glass {
+  animation: fadeInGlass 0.6s ease-out;
+}
+
+
+
+
+
+
+
+/* =========================
+   PALETTE BEIGE/ORANGE MODERNE
+   ========================= */
+:host {
+  --primary-orange: #F97316;
+  --primary-beige: #FEF3E2;
+  --beige-dark: #FAE8C8;
+  --brown-text: #92400E;
+  --brown-light: #78350F;
+  --border-color: #E5D4B8;
+  --white: #FFFFFF;
+  --gray-50: #F9FAFB;
+  --shadow-sm: 0 2px 8px rgba(249, 115, 22, 0.08);
+  --shadow-md: 0 4px 16px rgba(249, 115, 22, 0.12);
+  --shadow-lg: 0 8px 24px rgba(249, 115, 22, 0.16);
+}
+
+/* =========================
+   DIALOG PRINCIPAL - Layout moderne en sections
+   ========================= */
+:host ::ng-deep .p-dialog {
+  border-radius: 20px !important;
+  overflow: hidden !important;
+  box-shadow: var(--shadow-lg) !important;
+}
+
+:host ::ng-deep .p-dialog .p-dialog-header {
+  // background-color:  rgba(253, 246, 236, 100);  color: var(--white) !important;
+   color: #7E3F1B !important;
+  padding: 1.5rem 2rem !important;
+  border-bottom: none !important;
+  font-weight: 700 !important;
+  font-size: 1.35rem !important;
+  letter-spacing: 0.5px !important;
+    margin: 0;
+}
+
+:host ::ng-deep .p-dialog .p-dialog-content {
+  background: var(--gray-50) !important;
+  padding: 0 !important;
+}
+
+/* =========================
+   SECTIONS ORGANISÉES
+   ========================= */
+
+/* Section wrapper principal */
+.form-sections-wrapper {
+   display: flex;
+  flex-direction: column;
+  gap: 1rem !important; /* Réduit de 1.5rem à 1rem */
+  padding: 1rem 1.5rem !important; /* Réduit le padding */
+  background: var(--gray-50);
+}
+
+/* Card de section moderne */
+.section-card {
+  background: var(--white) !important;
+  border: 2px solid var(--border-color) !important;
+  border-radius: 16px !important;
+  padding: 1rem !important; /* Réduit de 1.5rem à 1rem */
+  box-shadow: var(--shadow-sm) !important;
+  transition: all 0.3s ease !important;
+}
+
+.section-card:hover {
+  box-shadow: var(--shadow-md) !important;
+  border-color: var(--primary-orange) !important;
+}
+
+/* Header de section avec icône */
+.section-header {
+    display: flex;
+  align-items: center;
+  gap: 0.6rem !important; /* Réduit */
+  margin-bottom: 0.8rem !important; /* Réduit */
+  padding-bottom: 0.6rem !important; /* Réduit */
+  border-bottom: 2px solid var(--beige-dark);
+}
+
+.section-icon {
+  width: 2rem !important; /* Réduit de 2.5rem à 2rem */
+  height: 2rem !important;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--primary-orange) 0%, #F59E0B 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--white);
+  font-size: 0.95rem !important; /* Réduit */
+  box-shadow: 0 4px 12px rgba(249, 115, 22, 0.3);
+}
+
+.section-title {
+   font-size: 1rem !important; /* Réduit de 1.1rem */
+  font-weight: 700;
+  color: var(--brown-text);
+  margin: 0;
+  letter-spacing: 0.3px;
+}
+
+
+
+
+
+
+/* Réduction de l'espacement entre les champs */
+:host ::ng-deep .field {
+  margin-bottom: 0.75rem !important; /* Réduit l'espace vertical */
+}
+
+:host ::ng-deep .field label {
+  display: block;
+  margin-bottom: 0.4rem !important; /* Réduit */
+  font-weight: 600;
+  color: var(--brown-text);
+  font-size: 0.85rem !important; /* Légèrement réduit */
+  letter-spacing: 0.3px;
+}
+
+
+
+/* =========================
+   DIALOGS SECONDAIRES - Style unifié
+   ========================= */
+:host ::ng-deep .p-dialog.p-dialog-maximized {
+  border-radius: 0 !important;
+}
+
+/* Header dialogs secondaires */
+:host ::ng-deep p-dialog .p-dialog-header {
+  background-color:  rgba(253, 246, 236, 100);  color: var(--white) !important;
+  padding: 1.25rem 1.75rem !important;
+  border-bottom: none !important;
+  font-weight: 700 !important;
+  font-size: 1.15rem !important;
+  letter-spacing: 0.5px !important;
+}
+
+/* Icônes header (maximize, close) */
+:host ::ng-deep .p-dialog-header-icons {
+  gap: 0.5rem !important;
+}
+
+:host ::ng-deep .p-dialog-header-icon {
+  width: 2.2rem !important;
+  height: 2.2rem !important;
+  background: rgba(180, 124, 34, 0.2) !important;
+  border: 2px solid rgba(255, 255, 255, 0.3) !important;
+  border-radius: 8px !important;
+  color: var(--white) !important;
+  transition: all 0.2s ease !important;
+}
+
+:host ::ng-deep .p-dialog-header-icon:hover {
+  background: rgba(255, 255, 255, 0.3) !important;
+  border-color: rgba(255, 255, 255, 0.5) !important;
+  transform: scale(1.05) !important;
+}
+
+/* Content dialogs secondaires */
+:host ::ng-deep p-dialog .p-dialog-content {
+  background: var(--gray-50) !important;
+  padding: 1.5rem !important;
+}
+
+/* Footer dialogs secondaires */
+:host ::ng-deep p-dialog .p-dialog-footer {
+  background: var(--white) !important;
+  border-top: 2px solid var(--border-color) !important;
+  padding: 1rem 1.75rem !important;
+  display: flex !important;
+  justify-content: flex-end !important;
+  gap: 0.75rem !important;
+}
+
+/* =========================
+   BOUTONS - Style unifié et professionnel
+   ========================= */
+
+/* Bouton Annuler */
+:host ::ng-deep .p-button.p-button-text,
+:host ::ng-deep button[label="Annuler"],
+:host ::ng-deep button[label="Non"] {
+  background: transparent !important;
+  border: 2px solid var(--border-color) !important;
+  color: var(--brown-text) !important;
+  border-radius: 10px !important;
+  padding: 0.65rem 1.5rem !important;
+  font-weight: 600 !important;
+  transition: all 0.2s ease !important;
+}
+
+:host ::ng-deep .p-button.p-button-text:hover,
+:host ::ng-deep button[label="Annuler"]:hover,
+:host ::ng-deep button[label="Non"]:hover {
+  background: var(--beige-dark) !important;
+  border-color: var(--primary-orange) !important;
+  color: var(--brown-text) !important;
+  transform: translateY(-1px) !important;
+}
+
+/* Bouton Enregistrer/Oui - Style principal */
+:host ::ng-deep .p-button:not(.p-button-text):not(.p-button-rounded):not(.p-button-outlined),
+:host ::ng-deep button[label="Enregistrer"],
+:host ::ng-deep button[label="Oui"] {
+  background: linear-gradient(135deg, var(--primary-orange) 0%, #F59E0B 100%) !important;
+  border: none !important;
+  border-radius: 10px !important;
+  padding: 0.65rem 1.75rem !important;
+  font-weight: 700 !important;
+  color: var(--white) !important;
+  box-shadow: 0 4px 12px rgba(249, 115, 22, 0.3) !important;
+  transition: all 0.2s ease !important;
+}
+
+:host ::ng-deep .p-button:not(.p-button-text):not(.p-button-rounded):not(.p-button-outlined):hover,
+:host ::ng-deep button[label="Enregistrer"]:hover,
+:host ::ng-deep button[label="Oui"]:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 6px 18px rgba(249, 115, 22, 0.4) !important;
+}
+
+/* Icônes dans les boutons */
+:host ::ng-deep .p-button .p-button-icon {
+  font-size: 1rem !important;
+}
+
+/* =========================
+   DIALOGS PETITS - Compte, Fournisseur, Banque
+   ========================= */
+:host ::ng-deep .p-dialog[style*="width: 300px"],
+:host ::ng-deep .p-dialog[style*="height: 30%"],
+:host ::ng-deep .p-dialog[style*="height: 40%"],
+:host ::ng-deep .p-dialog[style*="height: 50%"] {
+  border-radius: 16px !important;
+  overflow: hidden !important;
+  box-shadow: 0 8px 32px rgba(249, 115, 22, 0.15) !important;
+}
+
+/* Inputs dans petits dialogs */
+:host ::ng-deep .p-dialog[style*="width: 300px"] .p-inputtext {
+  border: 2px solid var(--border-color) !important;
+  border-radius: 10px !important;
+  padding: 0.75rem !important;
+  font-size: 0.95rem !important;
+  transition: all 0.2s ease !important;
+}
+
+:host ::ng-deep .p-dialog[style*="width: 300px"] .p-inputtext:focus {
+  border-color: var(--primary-orange) !important;
+  box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.2) !important;
+}
+
+/* =========================
+   LAYOUT 2 COLONNES - Catégorisation & Banque côte à côte
+   ========================= */
+.categorisation-banque-wrapper {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 1rem !important;
+  width: 100% !important;
+}
+
+/* Sur petits écrans, revenir en 1 colonne */
+@media (max-width: 968px) {
+  .categorisation-banque-wrapper {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+
+/* =========================
+   DIALOG - Centrage et z-index élevé
+   ========================= */
+:host ::ng-deep .p-dialog {
+  border-radius: 20px !important;
+  overflow: hidden !important;
+  box-shadow: var(--shadow-lg) !important;
+  z-index: 10000 !important; /* Au-dessus de tout */
+}
+
+:host ::ng-deep .p-dialog-mask {
+  z-index: 9999 !important; /* Overlay au-dessus de la sidebar */
+}
+
+:host ::ng-deep .p-dialog .p-dialog-content {
+  background: var(--gray-50) !important;
+  padding: 0 !important;
+  max-height: 70vh !important;
+  overflow-y: auto !important;
+}
+
+/* Scrollbar personnalisée pour le contenu */
+:host ::ng-deep .p-dialog-content::-webkit-scrollbar {
+  width: 8px;
+}
+
+:host ::ng-deep .p-dialog-content::-webkit-scrollbar-track {
+  background: var(--gray-50);
+  border-radius: 10px;
+}
+
+:host ::ng-deep .p-dialog-content::-webkit-scrollbar-thumb {
+  background: var(--primary-orange);
+  border-radius: 10px;
+  transition: background 0.2s ease;
+}
+
+:host ::ng-deep .p-dialog-content::-webkit-scrollbar-thumb:hover {
+  background: #ea6f0c;
+}
+
+/* =========================
+   DIALOG AFFECTATION - Style simplifié
+   ========================= */
+:host ::ng-deep .p-dialog[style*="width: 70vw"] {
+  border-radius: 20px !important;
+  overflow: hidden !important;
+}
+
+/* Bouton "Ajouter une affectation" */
+:host ::ng-deep button[label*="Ajouter une affectation"],
+:host ::ng-deep .p-button-outlined {
+  background: transparent !important;
+  border: 2px dashed var(--primary-orange) !important;
+  color: var(--primary-orange) !important;
+  border-radius: 12px !important;
+  padding: 0.75rem 1.5rem !important;
+  font-weight: 600 !important;
+  transition: all 0.2s ease !important;
+}
+
+:host ::ng-deep button[label*="Ajouter une affectation"]:hover,
+:host ::ng-deep .p-button-outlined:hover {
+  background: rgba(249, 115, 22, 0.08) !important;
+  border-style: solid !important;
+  transform: translateY(-1px) !important;
+  box-shadow: 0 4px 12px rgba(249, 115, 22, 0.2) !important;
+}
+
+/* Cards dans dialog affectation */
+:host ::ng-deep p-card .p-card {
+  background: var(--white) !important;
+  border: 2px solid var(--border-color) !important;
+  border-radius: 14px !important;
+  box-shadow: var(--shadow-sm) !important;
+}
+
+:host ::ng-deep p-card .p-card-header {
+  background: linear-gradient(135deg, var(--beige-dark) 0%, var(--primary-beige) 100%) !important;
+  border-bottom: 2px solid var(--border-color) !important;
+  padding: 1rem 1.25rem !important;
+  font-weight: 700 !important;
+  color: var(--brown-text) !important;
+  font-size: 1rem !important;
+}
+
+:host ::ng-deep p-card .p-card-body {
+  padding: 1.25rem !important;
+}
+
+:host ::ng-deep p-card .p-card-content {
+  padding: 0 !important;
+}
+
+/* Dropdown dans affectation */
+:host ::ng-deep .p-dialog[style*="width: 70vw"] .p-dropdown {
+  border: 2px solid var(--border-color) !important;
+  border-radius: 10px !important;
+}
+
+/* Label "Aucune affectation existante" */
+:host ::ng-deep .text-gray-500 {
+  color: var(--brown-light) !important;
+  font-style: italic !important;
+  font-size: 0.9rem !important;
+}
+
+/* =========================
+   P-FOOTER - Style unifié
+   ========================= */
+:host ::ng-deep p-footer {
+  display: block !important;
+}
+
+:host ::ng-deep p-footer .p-dialog-footer {
+  background: var(--white) !important;
+  border-top: 2px solid var(--border-color) !important;
+  padding: 1rem 1.75rem !important;
+}
+
+/* =========================
+   INPUTS NUMBER - Spinners
+   ========================= */
+:host ::ng-deep .p-inputnumber {
+  width: 100% !important;
+}
+
+:host ::ng-deep .p-inputnumber .p-inputnumber-input {
+  border: 2px solid var(--border-color) !important;
+  border-radius: 10px !important;
+  padding: 0.65rem 0.85rem !important;
+  text-align: center !important;
+  font-weight: 600 !important;
+  color: var(--brown-text) !important;
+}
+
+:host ::ng-deep .p-inputnumber-button {
+  background: var(--primary-orange) !important;
+  border: none !important;
+  color: var(--white) !important;
+  width: 2rem !important;
+  transition: all 0.2s ease !important;
+}
+
+:host ::ng-deep .p-inputnumber-button:hover {
+  background: #ea6f0c !important;
+}
+
+:host ::ng-deep .p-inputnumber-button-group .p-inputnumber-button {
+  border-radius: 0 !important;
+}
+
+:host ::ng-deep .p-inputnumber-button-group .p-inputnumber-button:first-child {
+  border-radius: 10px 0 0 10px !important;
+}
+
+:host ::ng-deep .p-inputnumber-button-group .p-inputnumber-button:last-child {
+  border-radius: 0 10px 10px 0 !important;
+}
+
+/* =========================
+   RESPONSIVE DIALOGS
+   ========================= */
+@media (max-width: 640px) {
+  :host ::ng-deep .p-dialog {
+    width: 95vw !important;
+    max-height: 90vh !important;
+  }
+  
+  :host ::ng-deep .p-dialog-header {
+    padding: 1rem 1.25rem !important;
+    font-size: 1rem !important;
+  }
+  
+  :host ::ng-deep .p-dialog-footer {
+    flex-direction: column !important;
+    gap: 0.5rem !important;
+  }
+  
+  :host ::ng-deep .p-dialog-footer .p-button {
+    width: 100% !important;
+  }
+}
+
+
+
+/* =========================
+   DIALOG VIEW - Style professionnel en 2 panneaux
+   ========================= */
+:host ::ng-deep .p-dialog[style*="width: 90%"] {
+  border-radius: 20px !important;
+  overflow: hidden !important;
+}
+
+/* Layout 2 colonnes pour dialog view */
+.view-dialog-wrapper {
+  display: grid;
+  grid-template-columns: 45% 55%;
+  gap: 0;
+  height: calc(90vh - 100px);
+  background: var(--gray-50);
+}
+
+.view-left-panel {
+  background: var(--white);
+  padding: 2rem;
+  overflow-y: auto;
+  border-right: 2px solid var(--border-color);
+}
+
+.view-right-panel {
+  background: #f5f5f5;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* En-tête facture */
+.view-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 2rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 3px solid var(--border-color);
+}
+
+.view-title {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: var(--brown-text);
+  margin: 0 0 0.5rem 0;
+  letter-spacing: 0.5px;
+}
+
+.view-info-grid {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.5rem 1rem;
+  font-size: 0.95rem;
+}
+
+.view-info-label {
+  color: var(--brown-light);
+  font-weight: 600;
+}
+
+.view-info-value {
+  color: var(--brown-text);
+  font-weight: 700;
+}
+
+/* Sections avec icônes */
+.view-section {
+  margin-bottom: 2rem;
+}
+
+.view-section-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 2px solid var(--beige-dark);
+}
+
+.view-section-icon {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--primary-orange) 0%, #F59E0B 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--white);
+  font-size: 1.1rem;
+}
+
+.view-section-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--brown-text);
+  margin: 0;
+}
+
+/* Tuiles de comptes */
+.accounts-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+
+.account-tile {
+  background: linear-gradient(135deg, var(--primary-beige) 0%, var(--beige-dark) 100%);
+  border: 2px solid var(--border-color);
+  border-radius: 14px;
+  padding: 1rem;
+  transition: all 0.2s ease;
+}
+
+.account-tile:hover {
+  border-color: var(--primary-orange);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(249, 115, 22, 0.15);
+}
+
+.account-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.75rem;
+}
+
+.head-left {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--brown-text);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.head-left i {
+  font-size: 1.1rem;
+}
+
+.account-value {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--brown-text);
+  font-family: ui-monospace, monospace;
+  margin-top: 0.5rem;
+}
+
+/* Viewer PDF */
+.pdf-viewer-wrapper {
+  background: var(--white);
+  border: 2px solid var(--border-color);
+  border-radius: 14px;
+  overflow: hidden;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.pdf-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 1rem;
+  background: linear-gradient(135deg, var(--beige-dark) 0%, var(--primary-beige) 100%);
+  border-bottom: 2px solid var(--border-color);
+}
+
+.pdf-filename {
+  font-size: 0.9rem;
+  color: var(--brown-text);
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pdf-content {
+  flex: 1;
+  overflow: auto;
+  background: #f5f5f5;
+}
+
+.pdf-content iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  display: block;
+}
+
+.no-pdf-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: var(--brown-light);
+  padding: 2rem;
+}
+
+.no-pdf-state i {
+  font-size: 3.5rem;
+  color: var(--primary-orange);
+  opacity: 0.5;
+  margin-bottom: 1rem;
+}
+
+/* =========================
+   DIALOG CONFIRMATION - Style professionnel
+   ========================= */
+:host ::ng-deep .p-confirm-dialog {
+  border-radius: 16px !important;
+  overflow: hidden !important;
+  box-shadow: 0 8px 32px rgba(249, 115, 22, 0.2) !important;
+  max-width: 450px !important;
+}
+
+:host ::ng-deep .p-confirm-dialog .p-dialog-header {
+  background-color:  rgba(253, 246, 236, 100);  color: var(--white) !important;
+  padding: 1.25rem 1.5rem !important;
+}
+
+:host ::ng-deep .p-confirm-dialog .p-dialog-content {
+  padding: 2rem 1.5rem !important;
+  background: var(--white) !important;
+}
+
+:host ::ng-deep .p-confirm-dialog .p-confirm-dialog-message {
+  display: flex !important;
+  align-items: center !important;
+  gap: 1rem !important;
+  font-size: 1rem !important;
+  color: var(--brown-text) !important;
+  line-height: 1.6 !important;
+}
+
+:host ::ng-deep .p-confirm-dialog .pi-exclamation-triangle {
+  font-size: 2.5rem !important;
+  color: var(--primary-orange) !important;
+}
+
+:host ::ng-deep .p-confirm-dialog .p-dialog-footer {
+  background: var(--gray-50) !important;
+  border-top: 2px solid var(--border-color) !important;
+  padding: 1rem 1.5rem !important;
+  gap: 0.75rem !important;
+}
+
+/* Boutons dans dialog confirmation */
+:host ::ng-deep .p-confirm-dialog .p-button {
+  border-radius: 10px !important;
+  padding: 0.65rem 1.5rem !important;
+  font-weight: 600 !important;
+  transition: all 0.2s ease !important;
+}
+
+/* Bouton Non/Annuler */
+:host ::ng-deep .p-confirm-dialog .p-button-text {
+  background: transparent !important;
+  border: 2px solid var(--border-color) !important;
+  color: var(--brown-text) !important;
+}
+
+:host ::ng-deep .p-confirm-dialog .p-button-text:hover {
+  background: var(--beige-dark) !important;
+  border-color: var(--brown-text) !important;
+}
+
+/* Bouton Oui/Confirmer */
+:host ::ng-deep .p-confirm-dialog .p-button:not(.p-button-text) {
+  background: linear-gradient(135deg, #EF4444 0%, #DC2626 100%) !important;
+  border: none !important;
+  color: var(--white) !important;
+  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3) !important;
+}
+
+:host ::ng-deep .p-confirm-dialog .p-button:not(.p-button-text):hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 6px 18px rgba(239, 68, 68, 0.4) !important;
+}
+
+/* =========================
+   TOTAUX EN HAUT DE PAGE
+   ========================= */
+.page-totaux {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1.5rem;
+  padding: 1rem 2rem;
+  background: linear-gradient(135deg, var(--primary-beige) 0%, var(--beige-dark) 100%);
+  border: 2px solid var(--border-color);
+  border-radius: 14px;
+  margin-bottom: 1rem;
+}
+
+.total-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.total-label {
+  font-weight: 700;
+  color: var(--brown-text);
+  font-size: 1rem;
+}
+
+.total-value {
+  font-size: 1.2rem;
+  font-weight: 800;
+  font-family: ui-monospace, monospace;
+}
+
+.total-value.tnd {
+  color: #059669;
+}
+
+.total-value.eur {
+  color: #2563EB;
+}
+
+/* =========================
+   RESPONSIVE VIEW DIALOG
+   ========================= */
+@media (max-width: 1200px) {
+  .view-dialog-wrapper {
+    grid-template-columns: 1fr;
+  }
+  
+  .view-right-panel {
+    border-top: 2px solid var(--border-color);
+    border-right: none;
+  }
+  
+  .accounts-grid {
+    grid-template-columns: 1fr;
+  }
+}

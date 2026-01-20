@@ -1,0 +1,265 @@
+<ng-container *ngIf="loading">
+    <div class="spinner-overlay">
+        <p-progressSpinner styleClass="w-6rem h-6rem" strokeWidth="2" fill="var(--surface-ground)"
+            animationDuration=".5s"></p-progressSpinner>
+    </div>
+</ng-container>
+
+<!-- ✨ SPLASH SCREEN LOGIN -->
+<div class="bicapack-splash" *ngIf="showLoginSplash">
+  <div class="splash-bg">
+    <div class="glow-orb glow-orb-1"></div>
+    <div class="glow-orb glow-orb-2"></div>
+  </div>
+  
+  <div class="splash-content">
+    <div class="logo-container">
+      <div class="loading-circle">
+        <div class="circle-segment"></div>
+        <div class="circle-segment"></div>
+        <div class="circle-segment"></div>
+      </div>
+      
+      <img src="assets/layout/images/logo-bicapack.png" 
+           alt="Bica Pack" 
+           class="bicapack-logo">
+    </div>
+    
+    <h1 class="splash-title">
+      <span class="title-white">Bienvenue chez </span>
+      <span class="title-orange">Bica Pack</span>
+    </h1>
+    
+    <p class="splash-subtitle">
+      Votre partenaire d'excellence pour des solutions d'emballage<br>
+      innovantes et durables
+    </p>
+    
+    <div class="loading-bar-container">
+      <div class="loading-bar">
+        <div class="loading-progress" [style.width]="loadingProgress + '%'"></div>
+      </div>
+      <p class="loading-text">Chargement... {{ loadingProgress | number:'1.0-0' }}%</p>
+    </div>
+  </div>
+</div>
+
+<!-- 🚪 SPLASH SCREEN LOGOUT -->
+<div class="bicapack-logout-splash" *ngIf="showLogoutSplash">
+  <div class="splash-bg">
+    <div class="glow-orb glow-orb-1"></div>
+    <div class="glow-orb glow-orb-2"></div>
+  </div>
+  
+  <div class="splash-content">
+    <div class="logo-container logout-animation">
+      <div class="loading-circle logout-circles">
+        <div class="circle-segment"></div>
+        <div class="circle-segment"></div>
+        <div class="circle-segment"></div>
+      </div>
+      
+      <img src="assets/layout/images/logo-bicapack.png" 
+           alt="Bica Pack" 
+           class="bicapack-logo logout-logo">
+    </div>
+    
+    <h1 class="logout-title">
+      <span class="title-white">À bientôt chez </span>
+      <span class="title-orange">Bica Pack</span>
+    </h1>
+    
+    <p class="logout-subtitle">
+      Merci pour votre visite
+    </p>
+    
+    <div class="loading-bar-container">
+      <div class="loading-bar">
+        <div class="logout-progress" [style.width]="(100 - loadingProgress) + '%'"></div>
+      </div>
+      <p class="loading-text">Déconnexion... {{ 100 - loadingProgress | number:'1.0-0' }}%</p>
+    </div>
+  </div>
+</div>
+
+<!-- 🎯 NOUVEAU DESIGN - INTERFACE DE CONNEXION -->
+<div class="background-container">
+    <div class="background-blur">
+         <img src="assets/layout/images/background-auth.webp" alt="Background"  />
+    </div>
+      
+    <div class="login-wrapper">
+        <div class="main-container">
+            
+            <!-- 📸 SECTION GAUCHE - CARROUSEL D'IMAGES -->
+            <div class="left-section">
+                <div class="carousel-container">
+                    <!-- Image 1 -->
+                    <div class="carousel-slide" 
+                         [class.active]="currentSlide === 0"
+                         [class.exiting]="exitingSlide === 0">
+                        <div class="slide-overlay"></div>
+                        <img src="assets/layout/images/autht.webp" 
+                             alt="Atelier BicaPack" 
+                             class="carousel-image" />
+                        <div class="slide-content">
+                            <h2 class="slide-title">BicaPack</h2>
+                            <p class="slide-description">
+                                Leader dans les solutions d'emballage innovantes, 
+                                Qualité, durabilité et excellence .
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Image 2 -->
+                    <div class="carousel-slide" 
+                         [class.active]="currentSlide === 1"
+                         [class.exiting]="exitingSlide === 1">
+                        <div class="slide-overlay"></div>
+                        <img src="assets/layout/images/emploe.webp" 
+                             alt="Production BicaPack" 
+                             class="carousel-image" />
+                        <div class="slide-content">
+                            <h2 class="slide-title">BicaPack</h2>
+                            <p class="slide-description">
+                                Leader dans les solutions d'emballage innovantes,
+                                Qualité, durabilité et excellence .
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Image 3 -->
+                    <div class="carousel-slide" 
+                         [class.active]="currentSlide === 2"
+                         [class.exiting]="exitingSlide === 2">
+                        <div class="slide-overlay"></div>
+                        <img src="assets/layout/images/machine.png" 
+                             alt="Équipe BicaPack" 
+                             class="carousel-image" />
+                        <div class="slide-content">
+                            <h2 class="slide-title">BicaPack</h2>
+                            <p class="slide-description">
+                                Leader dans les solutions d'emballage innovantes,  
+                                Qualité, durabilité et excellence .
+                            </p>
+                          
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Indicateurs de navigation -->
+                <div class="carousel-indicators">
+                    <button *ngFor="let slide of [0, 1, 2]; let i = index"
+                            class="indicator-dot"
+                            [class.active]="currentSlide === i"
+                            (click)="goToSlide(i)"
+                            [attr.aria-label]="'Aller à la slide ' + (i + 1)">
+                    </button>
+                </div>
+
+                <!-- Boutons de navigation (optionnel) -->
+                <button class="carousel-nav prev" 
+                        (click)="previousSlide()"
+                        aria-label="Image précédente">
+                    <i class="pi pi-chevron-left"></i>
+                </button>
+                <button class="carousel-nav next" 
+                        (click)="nextSlide()"
+                        aria-label="Image suivante">
+                    <i class="pi pi-chevron-right"></i>
+                </button>
+            </div>
+
+            
+           <!-- 📋 SECTION DROITE - DESIGN INNOVANT -->
+<div class="right-section">
+    <div class="login-card">
+        <p-toast></p-toast>
+
+        <!-- Logo intégré dans un cercle moderne -->
+        <div class="logo-circle">
+            <div class="circle-ring"></div>
+            <div class="circle-ring ring-2"></div>
+            <img src="assets/layout/images/bicapack.webp" 
+                 alt="Bica Pack Logo" 
+                 class="logo-center" />
+        </div>
+
+        <!-- Titre épuré -->
+        <div class="auth-header">
+            <h1 class="auth-title">Authentification</h1>
+            <div class="title-underline"></div>
+        </div>
+
+        <!-- Formulaire avec design cards -->
+      <form (ngSubmit)="login()" class="auth-form" >
+    
+   <!-- Username Input -->
+<div class="input-wrapper">
+  <label class="input-label" for="username">Username</label>
+  <div class="input-container">
+    <i class="pi pi-user input-icon"></i>
+    <input id="username" 
+           type="text" 
+           [(ngModel)]="username" 
+           name="username"
+           placeholder="Enter your username" 
+           class="input-field" />
+  </div>
+</div>
+
+  <!-- Password Input -->
+<div class="input-wrapper">
+  <label class="input-label" for="password">Password</label>
+  <div class="input-container">
+    <i class="pi pi-lock input-icon"></i>
+    <input id="password" 
+           [type]="showPassword ? 'text' : 'password'"
+           [(ngModel)]="password" 
+           name="password" 
+           placeholder="Enter your password"
+           class="input-field" />
+    <button type="button" 
+            class="toggle-password" 
+            (click)="togglePasswordVisibility()">
+      <i [class]="showPassword ? 'pi pi-eye-slash' : 'pi pi-eye'"></i>
+    </button>
+  </div>
+</div>
+    <!-- Actions Row -->
+    <div class="actions-row">
+        <label class="remember-wrapper">
+            <div class="custom-checkbox">
+                <input type="checkbox" [(ngModel)]="rememberMe" name="remember" id="remember">
+                <span class="checkbox-mark"></span>
+            </div>
+            <span class="remember-label">Keep me signed in</span>
+        </label>
+        <a href="#" class="link-forgot">Recover</a>
+    </div>
+
+    <!-- Submit Button -->
+    <button pButton 
+            pRipple 
+            label="Access Account" 
+            type="submit" 
+            class="btn-access">
+    </button>
+
+</form>
+
+        <!-- Footer Badge écologique redesigné -->
+   <div class="footer-badge-minimal">
+    <img src="assets/layout/images/recycle.png" 
+         alt="Eco" 
+         class="badge-icon" />
+    <p class="badge-text">
+        • Eco-Certified 
+    </p>
+</div>
+
+    </div>
+</div>
+        </div>
+    </div>
+</div>

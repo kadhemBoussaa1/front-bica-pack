@@ -1,0 +1,1193 @@
+// ============================================
+// 🎨 MODERN GLASSMORPHISM DESIGN
+// ============================================
+
+:host {
+  display: block;
+  position: relative;
+  min-height: 100vh;
+  
+  &::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100vw;
+    height: 100vh;
+    background: url('/assets/layout/images/importation.webp') no-repeat center center;
+    background-size: cover;
+    background-color: #f8f5f0;
+    background-attachment: scroll;
+    z-index: -1;
+    pointer-events: none;
+    will-change: transform;
+    transform: translateZ(0);
+    contain: strict;
+  }
+}
+
+.import-detail-page {
+  position: relative;
+  min-height: 100vh;
+  padding: 2rem;
+  
+  &::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, 
+      rgba(255, 255, 255, 0.1) 0%, 
+      rgba(248, 250, 252, 0.2) 100%);
+    backdrop-filter: blur(2px);
+    z-index: -1;
+    pointer-events: none;
+  }
+}
+
+// ============================================
+// 🎯 HEADER ACTIONS - RÉORGANISÉ (Retour/Enregistrer)
+// ============================================
+
+.header-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin: 2rem 0;
+  flex-wrap: wrap;
+  
+  button {
+    border-radius: 12px;
+    padding: 0.75rem 1.5rem;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+    }
+    
+    &:active {
+      transform: translateY(0);
+    }
+  }
+  
+  .btn-secondary {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(226, 232, 240, 0.8);
+    color: #475569;
+    
+    &:hover {
+      background: rgba(255, 255, 255, 1);
+      border-color: #cbd5e1;
+    }
+  }
+  
+  .btn-primary {
+    background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+    border: none;
+    color: white;
+    
+    &:hover {
+      background: linear-gradient(135deg, #ea580c 0%, #c2410c 100%);
+    }
+  }
+}
+
+// ============================================
+// 🔍 BARRE DE RECHERCHE ET NOUVEAU ROULEAU
+// ============================================
+
+.filters-left {
+  flex: 1;
+  min-width: 250px;
+  
+  .p-input-icon-left {
+    width: 100%;
+    
+    input {
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(226, 232, 240, 0.8);
+      border-radius: 12px;
+      padding: 0.75rem 1rem 0.75rem 2.5rem;
+      font-size: 0.95rem;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+      
+      &:focus {
+        background: rgba(255, 255, 255, 1);
+        border-color: #f97316;
+        box-shadow: 
+          0 4px 16px rgba(249, 115, 22, 0.15),
+          0 0 0 3px rgba(249, 115, 22, 0.1);
+        transform: translateY(-1px);
+      }
+    }
+    
+    i {
+      color: #94a3b8;
+      font-size: 1rem;
+    }
+  }
+}
+
+.p-button-success {
+  background: linear-gradient(135deg, #f97316 0%, #ea580c 100%) !important;
+  border: none !important;
+  border-radius: 12px;
+  padding: 0.75rem 1.5rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 2px 8px rgba(249, 115, 22, 0.3);
+  
+  &:hover {
+    background: linear-gradient(135deg, #ea580c 0%, #c2410c 100%) !important;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 16px rgba(249, 115, 22, 0.4);
+  }
+  
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+// ============================================
+// 📝 FORM SECTIONS - CARD STYLE
+// ============================================
+
+.import-form {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.form-section {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(20px) saturate(180%);
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  padding: 2rem;
+  box-shadow: 
+    0 4px 24px rgba(0, 0, 0, 0.06),
+    0 2px 8px rgba(0, 0, 0, 0.03),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  position: relative;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  
+  &:hover {
+    box-shadow: 
+      0 8px 32px rgba(0, 0, 0, 0.08),
+      0 4px 12px rgba(0, 0, 0, 0.04),
+      inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    transform: translateY(-2px);
+  }
+  
+  // Accent border on left
+  &::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 20%;
+    bottom: 20%;
+    width: 4px;
+    background: linear-gradient(180deg, #f97316, #fb923c);
+    border-radius: 0 2px 2px 0;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  
+  &:hover::before {
+    opacity: 1;
+  }
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #1e293b;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid #e2e8f0;
+  
+  i {
+    color: #f97316;
+    font-size: 1.3rem;
+  }
+}
+
+// ============================================
+// 🎨 FORM FIELDS - MODERN INPUT STYLE
+// ============================================
+
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  
+  &.full {
+    grid-column: 1 / -1;
+  }
+  
+  label {
+    font-weight: 600;
+    color: #334155;
+    font-size: 0.9rem;
+    letter-spacing: 0.01em;
+    
+    .required {
+      color: #ef4444;
+      margin-left: 0.25rem;
+    }
+  }
+  
+  input, textarea, ::ng-deep .p-inputtext, ::ng-deep .p-calendar {
+    background: rgba(248, 250, 252, 0.8);
+    border: 2px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 0.75rem 1rem;
+    font-size: 0.95rem;
+    color: #1e293b;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    
+    &:focus {
+      background: white;
+      border-color: #f97316;
+      box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.1);
+      outline: none;
+    }
+    
+    &:hover:not(:focus) {
+      border-color: #cbd5e1;
+      background: rgba(255, 255, 255, 0.9);
+    }
+  }
+  
+  textarea {
+    resize: vertical;
+    min-height: 100px;
+    font-family: inherit;
+  }
+}
+
+.input-unit {
+  position: relative;
+  display: flex;
+  align-items: center;
+  
+  input {
+    flex: 1;
+    padding-right: 4rem;
+  }
+  
+  .unit {
+    position: absolute;
+    right: 1rem;
+    color: #64748b;
+    font-weight: 600;
+    font-size: 0.9rem;
+    background: #f1f5f9;
+    padding: 0.25rem 0.75rem;
+    border-radius: 6px;
+  }
+}
+
+// ============================================
+// 📊 BARRE D'OUTILS TABLEAU (Nouveau Rouleau / Recherche)
+// ============================================
+
+.table-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.5rem;
+  margin: 2rem 0 1rem 0;
+  flex-wrap: wrap;
+  
+  .filters-left {
+    flex: 1;
+    max-width: 400px;
+  }
+}
+
+// ============================================
+// 🚚 TRANSPORT SECTION - MODERN ORANGE DESIGN
+// ============================================
+
+.transport-section {
+  background: linear-gradient(135deg, 
+    rgba(255, 247, 237, 0.95) 0%, 
+    rgba(254, 243, 199, 0.9) 100%);
+  border: 2px solid rgba(251, 191, 36, 0.3);
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 2rem; // Espacement avec la section suivante
+  
+  // Decorative corner accent
+  &::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 150px;
+    height: 150px;
+    background: radial-gradient(circle at top right, 
+      rgba(249, 115, 22, 0.1) 0%, 
+      transparent 70%);
+    pointer-events: none;
+  }
+  
+  .transport-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid rgba(251, 146, 60, 0.2);
+    position: relative;
+    
+    label {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #7c2d12;
+      
+      i {
+        color: #f97316;
+        font-size: 1.5rem;
+        animation: truckBounce 2s ease-in-out infinite;
+      }
+    }
+  }
+  
+  .radio-group {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+  
+  .radio-option {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.25rem 1.5rem;
+    background: white;
+    border: 2px solid #fed7aa;
+    border-radius: 16px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(249, 115, 22, 0.08);
+    
+    // Hover gradient overlay
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(135deg, 
+        rgba(249, 115, 22, 0.05) 0%, 
+        transparent 100%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    
+    &:hover {
+      border-color: #f97316;
+      background: #fffbeb;
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(249, 115, 22, 0.2);
+      
+      &::before {
+        opacity: 1;
+      }
+      
+      .radio-label i {
+        transform: scale(1.2);
+      }
+    }
+    
+    ::ng-deep .p-radiobutton {
+      .p-radiobutton-box {
+        border-color: #fb923c;
+        
+        &.p-highlight {
+          background: linear-gradient(135deg, #f97316, #ea580c);
+          border-color: #f97316;
+        }
+      }
+    }
+    
+    .radio-label {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-weight: 600;
+      color: #7c2d12;
+      cursor: pointer;
+      flex: 1;
+      
+      i {
+        font-size: 1.2rem;
+        color: #f97316;
+        transition: transform 0.3s ease;
+      }
+    }
+  }
+  
+  .transport-price {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    padding: 1.75rem;
+    background: white;
+    border-radius: 16px;
+    border: 2px solid #fed7aa;
+    box-shadow: inset 0 2px 8px rgba(249, 115, 22, 0.05);
+    position: relative;
+    
+    .info-group {
+      label {
+        display: block;
+        font-weight: 600;
+        color: #78350f;
+        margin-bottom: 0.5rem;
+        font-size: 0.9rem;
+      }
+      
+      ::ng-deep .p-inputnumber input {
+        border-color: #fed7aa;
+        
+        &:focus {
+          border-color: #f97316;
+          box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.1);
+        }
+      }
+    }
+  }
+}
+
+@keyframes truckBounce {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(5px);
+  }
+}
+
+.input-with-badge {
+  position: relative;
+  display: flex;
+  align-items: center;
+  
+  &.highlight {
+    input {
+      background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+      border-color: #fbbf24;
+      font-weight: 700;
+      color: #78350f;
+    }
+    
+    .input-badge {
+      background: #f59e0b;
+      color: white;
+    }
+  }
+  
+  input {
+    flex: 1;
+    padding-right: 5rem;
+  }
+  
+  .input-badge {
+    position: absolute;
+    right: 0.75rem;
+    background: #3b82f6;
+    color: white;
+    padding: 0.4rem 0.75rem;
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 0.05em;
+  }
+}
+
+// ============================================
+// 📎 DOCUMENTS SECTION - MODERN FILE UPLOAD
+// ============================================
+
+.file-link {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.875rem 1.25rem;
+  background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+  border: 2px solid #bbf7d0;
+  border-radius: 12px;
+  margin-top: 0.75rem;
+  transition: all 0.3s ease;
+  
+  &:hover {
+    background: linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%);
+    transform: translateX(5px);
+    box-shadow: 0 4px 12px rgba(34, 197, 94, 0.15);
+  }
+  
+  i {
+    color: #16a34a;
+    font-size: 1.4rem;
+  }
+  
+  a {
+    color: #15803d;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.2s ease;
+    flex: 1;
+    
+    &:hover {
+      color: #166534;
+      text-decoration: underline;
+    }
+  }
+}
+
+// Style pour les boutons de parcourir (FileUpload) - COULEUR TRÈS CLAIRE
+::ng-deep .p-fileupload {
+  .p-button {
+    width: 100%;
+    background: linear-gradient(135deg, #fdba74 0%, #fb923c 100%) !important;
+    border: none !important;
+    border-radius: 12px;
+    padding: 0.875rem 1.5rem !important;
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: white !important;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 2px 8px rgba(253, 186, 116, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    
+    &:hover {
+      background: linear-gradient(135deg, #fb923c 0%, #f97316 100%) !important;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 16px rgba(251, 146, 60, 0.4);
+    }
+    
+    &:active {
+      transform: translateY(0);
+    }
+    
+    .p-button-icon {
+      font-size: 1.1rem;
+    }
+    
+    .p-button-label {
+      font-weight: 600;
+    }
+  }
+}
+
+// Style pour que les documents soient alignés
+.form-row {
+  .form-field {
+    display: flex;
+    flex-direction: column;
+    
+    label {
+      margin-bottom: 0.75rem;
+    }
+    
+    ::ng-deep .p-fileupload,
+    .file-link {
+      min-height: 48px;
+    }
+  }
+}
+
+// ============================================
+// 🎨 DIALOG STYLES - MODERN ORANGE THEME
+// ============================================
+
+::ng-deep .bica-dialog {
+  .p-dialog-header {
+    background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%);
+    border-bottom: 2px solid #fed7aa;
+    
+    .p-dialog-title {
+      color: #7c2d12;
+      font-weight: 700;
+    }
+  }
+  
+  .p-dialog-content {
+    background: white;
+  }
+  
+  .p-dialog-footer {
+    background: #fffbeb;
+    border-top: 1px solid #fed7aa;
+    
+    .p-button-text {
+      &:not(:last-child) {
+        color: #64748b;
+        
+        &:hover {
+          background: #f1f5f9;
+        }
+      }
+      
+      &:last-child {
+        color: #f97316;
+        font-weight: 600;
+        
+        &:hover {
+          background: #fff7ed;
+        }
+      }
+    }
+  }
+}
+
+// ============================================
+// ✨ ANIMATIONS
+// ============================================
+
+@keyframes heroGlow {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0.6;
+  }
+  50% {
+    transform: translate(10%, 10%) scale(1.1);
+    opacity: 0.8;
+  }
+}
+
+@keyframes underlinePulse {
+  0%, 100% {
+    opacity: 0.6;
+    transform: scaleX(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scaleX(1.2);
+  }
+}
+
+// ============================================
+// 📱 RESPONSIVE
+// ============================================
+
+@media (max-width: 768px) {
+  .import-detail-page {
+    padding: 1rem;
+  }
+  
+  .page-hero-glass {
+    padding: 2rem 1.5rem;
+    
+    .hero-title {
+      font-size: 1.75rem;
+    }
+  }
+  
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+  
+  .header-actions {
+    flex-direction: column;
+    
+    button {
+      width: 100%;
+    }
+  }
+  
+  .radio-group {
+    flex-direction: column;
+  }
+}
+
+
+
+
+// ============================================
+// 🎨 MODERN DIALOG DESIGN - PALETTE SIMPLE
+// Palette: Orange (#f97316) + Blanc + Noir + Gris
+// ============================================
+
+// ============================================
+// 📦 OVERLAY & POSITIONING - CENTRE FIXE
+// ============================================
+
+::ng-deep .p-dialog-mask {
+  // ✅ CORRECTION 1: Couleur très claire au lieu de sombre
+  background: rgba(100, 116, 139, 0.15) !important;
+  backdrop-filter: blur(4px);
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  // ✅ CORRECTION 2: Position fixe pour garder le dialog centré
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+}
+
+::ng-deep .bica-dialog {
+  // ✅ CORRECTION 3: Pas de margin pour rester centré
+  margin: 0 !important;
+  position: relative !important;
+  
+  .p-dialog {
+    border-radius: 20px !important;
+    box-shadow: 
+      0 25px 50px -12px rgba(0, 0, 0, 0.25),
+      0 0 0 1px rgba(0, 0, 0, 0.05) !important;
+    overflow: hidden;
+    animation: dialogSlideIn 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    // ✅ CORRECTION 4: Position relative pour le centrage
+    position: relative !important;
+  }
+}
+
+@keyframes dialogSlideIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+// ============================================
+// 📋 DIALOG HEADER - DESIGN ÉLÉGANT
+// ============================================
+
+::ng-deep .bica-dialog {
+  .p-dialog-header {
+    background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+    border-bottom: 1px solid #e2e8f0;
+    padding: 1.75rem 2rem;
+    position: relative;
+    
+    // Accent bar sur le haut
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #f97316 0%, #fb923c 100%);
+    }
+    
+    .p-dialog-title {
+      color: #1e293b;
+      font-weight: 700;
+      font-size: 1.25rem;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      
+      // Icône décorative avant le titre
+      &::before {
+        content: '📋';
+        font-size: 1.4rem;
+      }
+    }
+    
+    .p-dialog-header-icon {
+      width: 2.5rem;
+      height: 2.5rem;
+      color: #64748b;
+      border-radius: 8px;
+      transition: all 0.2s ease;
+      
+      &:hover {
+        background: #f1f5f9;
+        color: #1e293b;
+      }
+    }
+  }
+}
+
+// ============================================
+// 📝 DIALOG CONTENT - FORMULAIRE MODERNE
+// ============================================
+
+::ng-deep .bica-dialog {
+  .p-dialog-content {
+    background: white;
+    padding: 2rem !important;
+    max-height: 70vh;
+    overflow-y: auto;
+    
+    // Scrollbar personnalisée
+    &::-webkit-scrollbar {
+      width: 8px;
+    }
+    
+    &::-webkit-scrollbar-track {
+      background: #f1f5f9;
+      border-radius: 4px;
+    }
+    
+    &::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 4px;
+      
+      &:hover {
+        background: #94a3b8;
+      }
+    }
+  }
+}
+
+// ============================================
+// 📊 FORM GRID - LAYOUT RESPONSIVE
+// ============================================
+
+.dialog-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+  
+  @media (max-width: 640px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+// ============================================
+// 🎯 FORM FIELDS - STYLE MINIMALISTE
+// ============================================
+
+::ng-deep .bica-dialog {
+  .form-field,
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    
+    &.full-width {
+      grid-column: 1 / -1;
+    }
+    
+    label {
+      font-weight: 600;
+      color: #334155;
+      font-size: 0.875rem;
+      letter-spacing: 0.01em;
+      
+      .required {
+        color: #f97316;
+        margin-left: 0.25rem;
+        font-weight: 700;
+      }
+    }
+    
+    // Inputs modernes
+    input,
+    textarea,
+    .p-inputtext,
+    .p-inputnumber input {
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 0.75rem 1rem;
+      font-size: 0.9375rem;
+      color: #1e293b;
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      
+      &::placeholder {
+        color: #94a3b8;
+      }
+      
+      &:hover {
+        border-color: #cbd5e1;
+        background: white;
+      }
+      
+      &:focus {
+        background: white;
+        border-color: #f97316;
+        box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.1);
+        outline: none;
+      }
+    }
+    
+    textarea {
+      resize: vertical;
+      min-height: 80px;
+      font-family: inherit;
+      line-height: 1.5;
+    }
+  }
+}
+
+// ============================================
+// 🎬 DIALOG FOOTER - ACTIONS BUTTONS
+// ============================================
+
+::ng-deep .bica-dialog {
+  .p-dialog-footer {
+    background: #f8fafc;
+    border-top: 1px solid #e2e8f0;
+    padding: 1.5rem 2rem;
+    display: flex;
+    gap: 1rem;
+    justify-content: flex-end;
+    
+    button {
+      min-width: 120px;
+      padding: 0.75rem 1.5rem;
+      font-weight: 600;
+      font-size: 0.9375rem;
+      border-radius: 10px;
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      border: none !important;
+      
+      // Bouton Annuler/Non (Gris)
+      &:first-child {
+        background: white !important;
+        border: 2px solid #e2e8f0 !important;
+        color: #475569 !important;
+        
+        &:hover {
+          background: #f8fafc !important;
+          border-color: #cbd5e1 !important;
+          transform: translateY(-1px);
+          box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+      }
+      
+      // ✅ CORRECTION 5: Bouton Orange avec texte BLANC
+      &:last-child {
+        background: linear-gradient(135deg, #f97316 0%, #ea580c 100%) !important;
+        border: none !important;
+        // ✅ TEXTE EN BLANC
+        color: #ffffff !important;
+        box-shadow: 0 4px 12px rgba(249, 115, 22, 0.25);
+        
+        &:hover {
+          background: linear-gradient(135deg, #ea580c 0%, #c2410c 100%) !important;
+          transform: translateY(-2px);
+          box-shadow: 0 6px 20px rgba(249, 115, 22, 0.35);
+          // ✅ TEXTE RESTE BLANC AU HOVER
+          color: #ffffff !important;
+        }
+        
+        &:active {
+          transform: translateY(0);
+        }
+        
+        // ✅ CORRECTION 6: Forcer la couleur blanche de l'icône
+        .pi {
+          color: #ffffff !important;
+        }
+      }
+    }
+  }
+}
+
+// ============================================
+// ⚠️ DIALOG SUPPRESSION - STYLE SPÉCIFIQUE
+// ============================================
+
+.confirmation-content {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.5rem;
+  background: #fef2f2;
+  border: 2px solid #fecaca;
+  border-radius: 12px;
+  
+  i {
+    color: #ef4444;
+    font-size: 2.5rem;
+    flex-shrink: 0;
+  }
+  
+  span {
+    color: #1e293b;
+    font-size: 1rem;
+    line-height: 1.6;
+    
+    b {
+      color: #ef4444;
+      font-weight: 700;
+    }
+  }
+}
+
+// ============================================
+// 🎨 VARIANTES PAR TYPE DE DIALOG
+// ============================================
+
+// Dialog Ajout/Modification
+::ng-deep .bica-dialog-add-rouleau {
+  .p-dialog-title::before {
+    content: '📦';
+  }
+}
+
+// Dialog de suppression
+::ng-deep .p-dialog {
+  &[aria-labelledby*="Confirmation"] {
+    .p-dialog-header {
+      &::before {
+        background: linear-gradient(90deg, #ef4444 0%, #dc2626 100%);
+      }
+    }
+    
+    .p-dialog-title {
+      color: #991b1b;
+      
+      &::before {
+        content: '⚠️';
+      }
+    }
+    
+    .p-dialog-footer {
+      button:last-child {
+        background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%) !important;
+        color: #ffffff !important;
+        
+        &:hover {
+          background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%) !important;
+          color: #ffffff !important;
+        }
+        
+        .pi {
+          color: #ffffff !important;
+        }
+      }
+    }
+  }
+}
+
+// ============================================
+// 📱 RESPONSIVE - MOBILE OPTIMIZATION
+// ============================================
+
+@media (max-width: 768px) {
+  ::ng-deep .bica-dialog {
+    .p-dialog {
+      width: 95% !important;
+      max-width: 500px !important;
+      margin: 0 !important;
+    }
+    
+    .p-dialog-header {
+      padding: 1.25rem 1.5rem;
+      
+      .p-dialog-title {
+        font-size: 1.1rem;
+      }
+    }
+    
+    .p-dialog-content {
+      padding: 1.5rem !important;
+    }
+    
+    .p-dialog-footer {
+      padding: 1.25rem 1.5rem;
+      flex-direction: column-reverse;
+      
+      button {
+        width: 100%;
+      }
+    }
+  }
+  
+  .dialog-form-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  
+  .confirmation-content {
+    flex-direction: column;
+    text-align: center;
+    padding: 1.25rem;
+  }
+}
+
+// ============================================
+// ✨ ANIMATIONS & MICRO-INTERACTIONS
+// ============================================
+
+::ng-deep .bica-dialog {
+  .form-field,
+  .field {
+    animation: fieldFadeIn 0.3s ease-out backwards;
+    
+    @for $i from 1 through 8 {
+      &:nth-child(#{$i}) {
+        animation-delay: #{$i * 0.05}s;
+      }
+    }
+  }
+}
+
+@keyframes fieldFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// ============================================
+// 🎯 FOCUS STATES - ACCESSIBILITÉ
+// ============================================
+
+::ng-deep .bica-dialog {
+  button:focus-visible {
+    outline: 3px solid #f97316;
+    outline-offset: 2px;
+  }
+  
+  input:focus-visible,
+  textarea:focus-visible {
+    outline: none;
+    border-color: #f97316;
+    box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.15);
+  }
+}

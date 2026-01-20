@@ -1,0 +1,2747 @@
+@import '../style-tab.scss';
+/* =========================
+   Background - Inchangé
+   ========================= */
+::ng-deep body {
+  background: url('/assets/layout/images/fscc.webp') no-repeat center center fixed !important;
+  background-size: cover !important;
+}
+.presence-page {
+  position: relative;
+  min-height: 100vh;
+}
+/* =========================
+   HERO HEADER - DESIGN PREMIUM
+   ========================= */
+.page-hero-glass {
+  position: relative;
+  overflow: hidden;
+  &::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(
+      45deg,
+      transparent 30%,
+      rgba(255, 152, 0, 0.05) 50%,
+      transparent 70%
+    );
+    animation: heroShimmer 4s infinite;
+  }
+}
+@keyframes heroShimmer {
+  0%, 100% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+  50% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+}
+.hero-content {
+  position: relative;
+  z-index: 2;
+}
+.hero-header {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 2rem;
+}
+/* =========================
+   DATE À GAUCHE - DESIGN SIMPLE
+   ========================= */
+.date-container-left {
+  justify-self: start;
+}
+.date-simple {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: rgba(255, 152, 0, 0.1);
+  padding: 0.75rem 1.25rem;
+  border-radius: 12px;
+  border: 2px solid rgba(255, 152, 0, 0.2);
+  transition: all 0.3s ease;
+  &:hover {
+    background: rgba(255, 152, 0, 0.15);
+    border-color: rgba(255, 152, 0, 0.3);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(255, 152, 0, 0.2);
+  }
+  i {
+    font-size: 1.5rem;
+    color: #ff9800;
+  }
+}
+.date-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  .date-day {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: #ff9800;
+    text-transform: uppercase;
+  }
+  .date-full {
+    font-size: 1rem;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    color: #1e293b;
+    text-transform: uppercase;
+    line-height: 1;
+  }
+}
+/* =========================
+   TITRE CENTRÉ "FICHE PRÉSENCE"
+   ========================= */
+.hero-title-wrapper-center {
+  justify-self: center;
+  text-align: center;
+  .hero-title {
+    font-size: 2.5rem !important;
+    font-weight: 900 !important;
+    letter-spacing: 2px;
+    color: #1e293b !important;
+    margin: 0 !important;
+    text-transform: uppercase;
+    background: linear-gradient(135deg, #1e293b 0%, #475569 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    position: relative;
+    display: inline-block;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+  }
+  .title-underline {
+    height: 4px;
+    background: linear-gradient(90deg, #ff9800 0%, #f57c00 100%);
+    border-radius: 2px;
+    margin: 0.5rem auto 0;
+    width: 0;
+    animation: underlineExpand 1s ease forwards 0.3s;
+    box-shadow: 0 2px 8px rgba(255, 152, 0, 0.4);
+  }
+}
+@keyframes underlineExpand {
+  to { width: 100%; }
+}
+/* =========================
+   NOM ENTREPRISE "BICA PACK" - À DROITE
+   ========================= */
+.company-name-wrapper {
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 0.125rem;
+  font-size: 2rem;
+  font-weight: 900;
+  letter-spacing: 1px;
+  position: relative;
+  filter: drop-shadow(0 2px 8px rgba(255, 152, 0, 0.15));
+  .company-letter {
+    font-size: 2.25rem;
+    font-weight: 900;
+    position: relative;
+    display: inline-block;
+    transition: transform 0.3s ease;
+    &.orange {
+      background: linear-gradient(135deg, #ff9800 0%, #f57c00 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    &:hover {
+      transform: scale(1.1) translateY(-2px);
+    }
+  }
+  .company-text {
+    font-size: 2rem;
+    font-weight: 900;
+    &.black {
+      color: #1e293b;
+    }
+  }
+}
+/* =========================
+   RESPONSIVE
+   ========================= */
+@media (max-width: 1200px) {
+  .hero-header {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    .date-container-left {
+      justify-self: center;
+    }
+    .hero-title-wrapper-center {
+      order: -1;
+    }
+    .company-name-wrapper {
+      justify-self: center;
+    }
+  }
+}
+@media (max-width: 768px) {
+  .page-hero-glass {
+    padding: 1.5rem 1.25rem !important;
+  }
+  .hero-title {
+    font-size: 1.75rem !important;
+  }
+  .date-simple {
+    padding: 0.625rem 1rem;
+    i {
+      font-size: 1.25rem;
+    }
+    .date-day {
+      font-size: 0.65rem;
+    }
+    .date-full {
+      font-size: 0.875rem;
+    }
+  }
+  .company-name-wrapper {
+    font-size: 1.5rem;
+    .company-letter {
+      font-size: 1.75rem;
+    }
+    .company-text {
+      font-size: 1.5rem;
+    }
+  }
+}
+@keyframes heroShimmer {
+  0%, 100% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+  50% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+}
+.hero-content {
+  position: relative;
+  z-index: 2;
+}
+.hero-header {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 2rem;
+}
+/* =========================
+   TITRE "FICHE PRÉSENCE"
+   ========================= */
+.hero-title-wrapper {
+  position: relative;
+  .hero-title {
+    font-size: 2.5rem !important;
+    font-weight: 900 !important;
+    letter-spacing: 2px;
+    color: #1e293b !important;
+    margin: 0 !important;
+    text-transform: uppercase;
+    background: linear-gradient(135deg, #1e293b 0%, #475569 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    position: relative;
+    display: inline-block;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+  }
+  .title-underline {
+    height: 4px;
+    background: linear-gradient(90deg, #ff9800 0%, #f57c00 100%);
+    border-radius: 2px;
+    margin-top: 0.5rem;
+    width: 0;
+    animation: underlineExpand 1s ease forwards 0.3s;
+    box-shadow: 0 2px 8px rgba(255, 152, 0, 0.4);
+  }
+}
+@keyframes underlineExpand {
+  to { width: 100%; }
+}
+/* =========================
+   DATE - DESIGN INNOVANT
+   ========================= */
+.date-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.date-badge {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: linear-gradient(135deg, #ff9800 0%, #f57c00 100%);
+  padding: 1rem 1.75rem;
+  border-radius: 50px;
+  box-shadow: 
+    0 8px 24px rgba(255, 152, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.1);
+  position: relative;
+  overflow: hidden;
+  animation: dateBadgePulse 3s ease-in-out infinite;
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.3),
+      transparent
+    );
+    animation: dateBadgeShimmer 3s infinite;
+  }
+  &::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -20%;
+    width: 150%;
+    height: 150%;
+    background: radial-gradient(
+      circle,
+      rgba(255, 255, 255, 0.15) 0%,
+      transparent 70%
+    );
+    border-radius: 50%;
+  }
+}
+@keyframes dateBadgePulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 
+      0 8px 24px rgba(255, 152, 0, 0.35),
+      inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  }
+  50% {
+    transform: scale(1.02);
+    box-shadow: 
+      0 12px 32px rgba(255, 152, 0, 0.45),
+      inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  }
+}
+@keyframes dateBadgeShimmer {
+  0%, 100% { left: -100%; }
+  50% { left: 100%; }
+}
+.date-icon {
+  width: 48px;
+  height: 48px;
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(10px);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  position: relative;
+  z-index: 2;
+  animation: iconRotate 4s ease-in-out infinite;
+  i {
+    font-size: 1.5rem;
+    color: white;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+  }
+}
+@keyframes iconRotate {
+  0%, 100% { transform: rotate(0deg) scale(1); }
+  25% { transform: rotate(-5deg) scale(1.05); }
+  75% { transform: rotate(5deg) scale(1.05); }
+}
+.date-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  position: relative;
+  z-index: 2;
+  .date-day {
+    font-size: 0.875rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: rgba(255, 255, 255, 0.9);
+    text-transform: uppercase;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+  }
+  .date-numbers {
+    font-size: 1.25rem;
+    font-weight: 900;
+    letter-spacing: 1px;
+    color: white;
+    text-transform: uppercase;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    line-height: 1;
+  }
+}
+/* =========================
+   NOM ENTREPRISE "BICA PACK" - À DROITE
+   ========================= */
+.company-name-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 0.125rem;
+  font-size: 2rem;
+  font-weight: 900;
+  letter-spacing: 1px;
+  position: relative;
+  filter: drop-shadow(0 2px 8px rgba(255, 152, 0, 0.2));
+  .company-letter {
+    font-size: 2.25rem;
+    font-weight: 900;
+    position: relative;
+    display: inline-block;
+    animation: letterBounce 2s ease-in-out infinite;
+    &.orange {
+      background: linear-gradient(135deg, #ff9800 0%, #f57c00 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      &:first-child {
+        animation-delay: 0s;
+      }
+      &:nth-child(3) {
+        animation-delay: 0.1s;
+      }
+    }
+  }
+  .company-text {
+    font-size: 2rem;
+    font-weight: 900;
+    &.black {
+      color: #1e293b;
+    }
+  }
+}
+@keyframes letterBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+/* =========================
+   RESPONSIVE
+   ========================= */
+@media (max-width: 1200px) {
+  .hero-header {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    text-align: center;
+    .hero-title-wrapper {
+      justify-self: center;
+    }
+    .date-container {
+      justify-self: center;
+    }
+    .company-name-wrapper {
+      justify-self: center;
+    }
+  }
+}
+@media (max-width: 768px) {
+  .page-hero-glass {
+    padding: 1.5rem 1.25rem !important;
+  }
+  .hero-title {
+    font-size: 1.75rem !important;
+  }
+  .date-badge {
+    padding: 0.75rem 1.25rem;
+    .date-icon {
+      width: 40px;
+      height: 40px;
+      i {
+        font-size: 1.25rem;
+      }
+    }
+    .date-day {
+      font-size: 0.75rem;
+    }
+    .date-numbers {
+      font-size: 1rem;
+    }
+  }
+  .company-name-wrapper {
+    font-size: 1.5rem;
+    .company-letter {
+      font-size: 1.75rem;
+    }
+    .company-text {
+      font-size: 1.5rem;
+    }
+  }
+}
+/* =========================
+   KPI CARDS - EFFET GLASS
+   ========================= */
+.kpi-card {
+  position: relative;
+  background: rgba(255, 255, 255, 0.7) !important;
+  backdrop-filter: blur(20px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.5) !important;
+  border-radius: 10px !important;
+  padding: 2rem 1.75rem !important;
+  transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+  overflow: hidden !important;
+  cursor: pointer;
+  /* Ombre multiple pour effet 3D avec transparence */
+  box-shadow: 
+    0 8px 32px rgba(0, 0, 0, 0.12),
+    0 2px 8px rgba(0, 0, 0, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.05) !important;
+  /* Dégradé de fond subtil pour effet glass */
+  &::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(
+      circle at top right,
+      rgba(255, 255, 255, 0.4),
+      transparent 60%
+    );
+    pointer-events: none;
+    opacity: 0.6;
+    transition: opacity 0.5s ease;
+  }
+  /* Effet de brillance diagonal */
+  &::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(
+      45deg,
+      transparent 30%,
+      rgba(255, 255, 255, 0.3) 50%,
+      transparent 70%
+    );
+    transform: translateX(-100%) translateY(-100%) rotate(45deg);
+    transition: transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+    z-index: 1;
+  }
+  /* Animation au hover */
+  &:hover {
+    transform: translateY(-12px) scale(1.03) !important;
+    background: rgba(255, 255, 255, 0.8) !important;
+    box-shadow: 
+      0 20px 50px rgba(0, 0, 0, 0.2),
+      0 8px 20px rgba(0, 0, 0, 0.12),
+      inset 0 1px 0 rgba(255, 255, 255, 1),
+      inset 0 0 60px rgba(255, 255, 255, 0.4) !important;
+    border-color: rgba(255, 255, 255, 0.7) !important;
+    &::before {
+      transform: translateX(100%) translateY(100%) rotate(45deg);
+    }
+    &::after {
+      opacity: 1;
+    }
+    .kpi-value {
+      transform: scale(1.12);
+      letter-spacing: 1px;
+    }
+    .kpi-icon-wrapper {
+      transform: rotate(360deg) scale(1.2);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+    }
+    .kpi-label {
+      transform: translateX(3px);
+    }
+  }
+  /* Animation d'apparition avec rebond */
+  animation: bounceIn 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  opacity: 0;
+  @for $i from 1 through 4 {
+    &:nth-child(#{$i}) {
+      animation-delay: #{$i * 0.15}s;
+    }
+  }
+}
+/* Wrapper pour l'icône avec design ultra-moderne */
+.kpi-icon-wrapper {
+  width: 64px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+  position: relative;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+  z-index: 2;
+  /* Effet de halo animé */
+  &::before {
+    content: '';
+    position: absolute;
+    width: 120%;
+    height: 120%;
+    border-radius: 50%;
+    background: inherit;
+    opacity: 0.3;
+    animation: pulseGlow 2.5s ease-in-out infinite;
+    z-index: -1;
+  }
+  /* Deuxième cercle pour effet de profondeur */
+  &::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.5) 0%,
+      transparent 50%
+    );
+    top: 0;
+    left: 0;
+  }
+  i {
+    font-size: 1.75rem;
+    position: relative;
+    z-index: 2;
+    color: white;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+  }
+}
+/* Styles spécifiques pour chaque carte avec dégradés premium */
+.kpi-card:nth-child(1) {
+  .kpi-icon-wrapper {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    box-shadow: 
+      0 8px 24px rgba(102, 126, 234, 0.4),
+      inset 0 -2px 8px rgba(0, 0, 0, 0.2);
+  }
+  &:hover {
+    border-color: rgba(102, 126, 234, 0.5) !important;
+    box-shadow: 
+      0 20px 50px rgba(102, 126, 234, 0.3),
+      0 8px 20px rgba(102, 126, 234, 0.15),
+      inset 0 1px 0 rgba(255, 255, 255, 0.9),
+      inset 0 0 60px rgba(102, 126, 234, 0.08) !important;
+    .kpi-value {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+  }
+}
+.kpi-card:nth-child(2) {
+  .kpi-icon-wrapper {
+    background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+    box-shadow: 
+      0 8px 24px rgba(17, 153, 142, 0.4),
+      inset 0 -2px 8px rgba(0, 0, 0, 0.2);
+  }
+  &:hover {
+    border-color: rgba(17, 153, 142, 0.5) !important;
+    box-shadow: 
+      0 20px 50px rgba(17, 153, 142, 0.3),
+      0 8px 20px rgba(17, 153, 142, 0.15),
+      inset 0 1px 0 rgba(255, 255, 255, 0.9),
+      inset 0 0 60px rgba(17, 153, 142, 0.08) !important;
+    .kpi-value {
+      background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+  }
+}
+.kpi-card:nth-child(3) {
+  .kpi-icon-wrapper {
+    background: linear-gradient(135deg, #ee0979 0%, #ff6a00 100%);
+    box-shadow: 
+      0 8px 24px rgba(238, 9, 121, 0.4),
+      inset 0 -2px 8px rgba(0, 0, 0, 0.2);
+  }
+  &:hover {
+    border-color: rgba(238, 9, 121, 0.5) !important;
+    box-shadow: 
+      0 20px 50px rgba(238, 9, 121, 0.3),
+      0 8px 20px rgba(238, 9, 121, 0.15),
+      inset 0 1px 0 rgba(255, 255, 255, 0.9),
+      inset 0 0 60px rgba(238, 9, 121, 0.08) !important;
+    .kpi-value {
+      background: linear-gradient(135deg, #ee0979 0%, #ff6a00 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+  }
+}
+.kpi-card:nth-child(4) {
+  .kpi-icon-wrapper {
+    background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+    box-shadow: 
+      0 8px 24px rgba(250, 112, 154, 0.4),
+      inset 0 -2px 8px rgba(0, 0, 0, 0.2);
+  }
+  &:hover {
+    border-color: rgba(250, 112, 154, 0.5) !important;
+    box-shadow: 
+      0 20px 50px rgba(250, 112, 154, 0.3),
+      0 8px 20px rgba(250, 112, 154, 0.15),
+      inset 0 1px 0 rgba(255, 255, 255, 0.9),
+      inset 0 0 60px rgba(250, 112, 154, 0.08) !important;
+    .kpi-value {
+      background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+  }
+}
+/* Label du KPI avec effet de glissement */
+.kpi-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: #64748b;
+  margin-bottom: 0.75rem;
+  display: block;
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  position: relative;
+  z-index: 2;
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, currentColor, transparent);
+    transition: width 0.4s ease;
+  }
+}
+.kpi-card:hover .kpi-label::after {
+  width: 50%;
+}
+/* Valeur du KPI avec effet spectaculaire */
+.kpi-value {
+  font-size: 3rem;
+  font-weight: 900;
+  line-height: 1;
+  transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  margin-top: 0.75rem;
+  margin-bottom: 1rem;
+  position: relative;
+  display: inline-block;
+  z-index: 2;
+  /* Ombre de texte pour profondeur */
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  &::before {
+    content: attr(data-value);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, currentColor 0%, currentColor 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    filter: blur(20px);
+    opacity: 0;
+    transition: opacity 0.5s ease;
+  }
+}
+.kpi-card:hover .kpi-value::before {
+  opacity: 0.3;
+}
+/* Progress bars ultra-modernes avec animations */
+::ng-deep .pb-presence,
+::ng-deep .pb-absence {
+  position: relative;
+  z-index: 2;
+  .p-progressbar {
+    height: 10px;
+    border-radius: 20px;
+    background: rgba(0, 0, 0, 0.06);
+    overflow: visible;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+    position: relative;
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      border-radius: 20px;
+      background: linear-gradient(90deg, 
+        transparent, 
+        rgba(255, 255, 255, 0.3), 
+        transparent);
+      animation: shimmerBar 2s infinite;
+    }
+  }
+  .p-progressbar-value {
+    border-radius: 20px;
+    position: relative;
+    transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    /* Point lumineux à la fin */
+    &::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      right: -2px;
+      width: 18px;
+      height: 18px;
+      background: inherit;
+      border-radius: 50%;
+      transform: translateY(-50%);
+      box-shadow: 
+        0 0 0 3px rgba(255, 255, 255, 0.5),
+        0 3px 12px rgba(0, 0, 0, 0.3),
+        inset 0 2px 4px rgba(255, 255, 255, 0.5);
+      animation: pulsePoint 1.5s ease-in-out infinite;
+    }
+    /* Effet de brillance interne */
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 50%;
+      background: linear-gradient(180deg, 
+        rgba(255, 255, 255, 0.4), 
+        transparent);
+      border-radius: 20px 20px 0 0;
+    }
+  }
+  .p-progressbar-label {
+    font-size: 0.7rem;
+    font-weight: 800;
+    line-height: 10px;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+  }
+}
+::ng-deep .pb-presence .p-progressbar-value {
+  background: linear-gradient(90deg, #11998e 0%, #38ef7d 100%);
+}
+::ng-deep .pb-absence .p-progressbar-value {
+  background: linear-gradient(90deg, #ee0979 0%, #ff6a00 100%);
+}
+/* Animations améliorées */
+@keyframes pulseGlow {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.3;
+  }
+  50% {
+    transform: scale(1.2);
+    opacity: 0.15;
+  }
+}
+@keyframes bounceIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.3) translateY(50px);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.05) translateY(-10px);
+  }
+  70% {
+    transform: scale(0.97) translateY(0);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+@keyframes shimmerBar {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+@keyframes pulsePoint {
+  0%, 100% {
+    transform: translateY(-50%) scale(1);
+    box-shadow: 
+      0 0 0 3px rgba(255, 255, 255, 0.5),
+      0 3px 12px rgba(0, 0, 0, 0.3),
+      inset 0 2px 4px rgba(255, 255, 255, 0.5);
+  }
+  50% {
+    transform: translateY(-50%) scale(1.15);
+    box-shadow: 
+      0 0 0 6px rgba(255, 255, 255, 0.3),
+      0 4px 16px rgba(0, 0, 0, 0.4),
+      inset 0 2px 6px rgba(255, 255, 255, 0.6);
+  }
+}
+/* Responsive avec transitions fluides */
+@media (max-width: 768px) {
+  .kpi-card {
+    padding: 1.5rem 1.25rem !important;
+    border-radius: 10px !important;
+  }
+  .kpi-value {
+    font-size: 2.25rem;
+  }
+  .kpi-icon-wrapper {
+    width: 56px;
+    height: 56px;
+    i {
+      font-size: 1.5rem;
+    }
+  }
+  .kpi-label {
+    font-size: 0.75rem;
+    letter-spacing: 1px;
+  }
+}
+/* Effet de focus pour accessibilité */
+.kpi-card:focus-visible {
+  outline: 3px solid rgba(102, 126, 234, 0.5);
+  outline-offset: 4px;
+  transform: translateY(-12px) scale(1.03);
+}
+/* Ajout d'un indicateur de chargement subtil */
+.kpi-card.loading {
+  pointer-events: none;
+  &::before {
+    animation: shimmerCard 1.5s infinite;
+  }
+}
+@keyframes shimmerCard {
+  0% {
+    transform: translateX(-100%) translateY(-100%) rotate(45deg);
+  }
+  100% {
+    transform: translateX(100%) translateY(100%) rotate(45deg);
+  }
+}
+/* =========================
+   TOOLBAR MODERNE - DESIGN PREMIUM
+   ========================= */
+::ng-deep .p-toolbar {
+  background: rgba(255, 255, 255, 0.75) !important;
+  backdrop-filter: blur(20px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.5) !important;
+  border-radius: 16px !important;
+  padding: 1.25rem 1.75rem !important;
+  box-shadow: 
+    0 8px 32px rgba(0, 0, 0, 0.08),
+    0 2px 8px rgba(0, 0, 0, 0.04),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+  margin-bottom: 1.5rem !important;
+  position: relative;
+  overflow: hidden;
+  /* Effet de brillance subtile */
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.3),
+      transparent
+    );
+    animation: toolbarShimmer 3s infinite;
+  }
+}
+@keyframes toolbarShimmer {
+  0%, 100% { left: -100%; }
+  50% { left: 100%; }
+}
+/* Conteneur des groupes */
+::ng-deep .p-toolbar-group-start,
+::ng-deep .p-toolbar-group-center,
+::ng-deep .p-toolbar-group-end {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  position: relative;
+  z-index: 2;
+}
+/* =========================
+   BOUTONS D'ACTION - STYLE MODERNE
+   ========================= */
+::ng-deep .p-toolbar .p-button {
+  font-weight: 600 !important;
+  font-size: 0.875rem !important;
+  padding: 0.625rem 1.25rem !important;
+  border-radius: 10px !important;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  border: none !important;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1) !important;
+  /* Effet de ripple */
+  &::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    transform: translate(-50%, -50%);
+    transition: width 0.5s, height 0.5s;
+  }
+  &:hover::before {
+    width: 300px;
+    height: 300px;
+  }
+  &:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15) !important;
+  }
+  &:active {
+    transform: translateY(0) !important;
+  }
+  &:disabled {
+    opacity: 0.5 !important;
+    cursor: not-allowed !important;
+    transform: none !important;
+  }
+}
+/* Bouton Warning (Marquer Absents) */
+::ng-deep .p-toolbar .p-button.p-button-warning {
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%) !important;
+  color: white !important;
+  &:hover:not(:disabled) {
+    background: linear-gradient(135deg, #d97706 0%, #b45309 100%) !important;
+  }
+}
+/* Bouton Success (Annuler Absence) */
+::ng-deep .p-toolbar .p-button.p-button-success {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%) !important;
+  color: white !important;
+  &:hover:not(:disabled) {
+    background: linear-gradient(135deg, #059669 0%, #047857 100%) !important;
+  }
+}
+/* Bouton Text (Rafraîchir) */
+::ng-deep .p-toolbar .p-button.p-button-text {
+  background: rgba(100, 116, 139, 0.1) !important;
+  color: #64748b !important;
+  box-shadow: none !important;
+  &:hover:not(:disabled) {
+    background: rgba(100, 116, 139, 0.2) !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08) !important;
+  }
+}
+/* =========================
+   BARRE DE RECHERCHE - DESIGN ÉLÉGANT
+   ========================= */
+.search-filter-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.6);
+  border: 1.5px solid rgba(148, 163, 184, 0.2);
+  border-radius: 12px;
+  padding: 0.625rem 1rem;
+  min-width: 320px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 
+    0 2px 8px rgba(0, 0, 0, 0.04),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  &:focus-within {
+    background: rgba(255, 255, 255, 0.9);
+    border-color: rgba(59, 130, 246, 0.5);
+    box-shadow: 
+      0 4px 16px rgba(59, 130, 246, 0.15),
+      inset 0 1px 0 rgba(255, 255, 255, 1);
+    transform: translateY(-1px);
+  }
+  i.pi-search {
+    color: #94a3b8;
+    font-size: 1rem;
+    margin-right: 0.75rem;
+    transition: color 0.3s ease;
+  }
+  &:focus-within i.pi-search {
+    color: #3b82f6;
+  }
+  input {
+    flex: 1;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 0.9rem;
+    color: #1e293b;
+    font-weight: 500;
+    padding: 0;
+    &::placeholder {
+      color: #94a3b8;
+      font-weight: 400;
+      transition: opacity 0.3s ease;
+    }
+    &:focus::placeholder {
+      opacity: 0.6;
+    }
+  }
+  /* Animation d'ondulation au focus */
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+    transform: translateX(-50%);
+    transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    border-radius: 2px;
+  }
+  &:focus-within::after {
+    width: 100%;
+  }
+}
+/* =========================
+   CALENDRIER - STYLE MODERNE
+   ========================= */
+::ng-deep .p-toolbar .p-calendar {
+  .p-inputtext {
+    background: rgba(255, 255, 255, 0.6) !important;
+    border: 1.5px solid rgba(148, 163, 184, 0.2) !important;
+    border-radius: 12px !important;
+    padding: 0.625rem 1rem !important;
+    font-size: 0.9rem !important;
+    font-weight: 500 !important;
+    color: #1e293b !important;
+    min-width: 180px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    box-shadow: 
+      0 2px 8px rgba(0, 0, 0, 0.04),
+      inset 0 1px 0 rgba(255, 255, 255, 0.8) !important;
+    &:hover {
+      background: rgba(255, 255, 255, 0.8) !important;
+      border-color: rgba(148, 163, 184, 0.3) !important;
+    }
+    &:focus {
+      background: rgba(255, 255, 255, 0.9) !important;
+      border-color: rgba(59, 130, 246, 0.5) !important;
+      box-shadow: 
+        0 4px 16px rgba(59, 130, 246, 0.15),
+        inset 0 1px 0 rgba(255, 255, 255, 1) !important;
+      transform: translateY(-1px);
+    }
+  }
+  .p-datepicker-trigger {
+    background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%) !important;
+    border: none !important;
+    border-radius: 10px !important;
+    width: 2.5rem !important;
+    height: 2.5rem !important;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    box-shadow: 0 2px 8px rgba(59, 130, 246, 0.3) !important;
+    &:hover {
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%) !important;
+      transform: translateY(-2px) !important;
+      box-shadow: 0 4px 16px rgba(59, 130, 246, 0.4) !important;
+    }
+    &:active {
+      transform: translateY(0) !important;
+    }
+    .pi {
+      color: white !important;
+      font-size: 1rem !important;
+    }
+  }
+}
+/* =========================
+   RESPONSIVE
+   ========================= */
+@media (max-width: 1200px) {
+  ::ng-deep .p-toolbar {
+    flex-wrap: wrap !important;
+    gap: 1rem !important;
+  }
+  ::ng-deep .p-toolbar-group-start,
+  ::ng-deep .p-toolbar-group-center,
+  ::ng-deep .p-toolbar-group-end {
+    flex: 1 1 100% !important;
+    justify-content: center !important;
+  }
+  .search-filter-container {
+    min-width: 100%;
+    max-width: 100%;
+  }
+}
+@media (max-width: 768px) {
+  ::ng-deep .p-toolbar {
+    padding: 1rem !important;
+    border-radius: 12px !important;
+  }
+  ::ng-deep .p-toolbar .p-button {
+    padding: 0.5rem 1rem !important;
+    font-size: 0.8rem !important;
+  }
+  .search-filter-container {
+    padding: 0.5rem 0.75rem;
+    min-width: 100%;
+  }
+  ::ng-deep .p-toolbar .p-calendar .p-inputtext {
+    min-width: 140px;
+  }
+}
+/* =========================
+   FIX CALENDRIER - AFFICHAGE NORMAL
+   ========================= */
+/* Calendrier s'affiche normalement en popup */
+::ng-deep .p-datepicker {
+  background: rgba(255, 255, 255, 0.95) !important;
+  backdrop-filter: blur(20px) !important;
+  border: 1.5px solid rgba(148, 163, 184, 0.2) !important;
+  border-radius: 16px !important;
+  box-shadow: 
+    0 20px 60px rgba(0, 0, 0, 0.15),
+    0 8px 24px rgba(0, 0, 0, 0.1) !important;
+  padding: 1rem !important;
+  min-width: 320px;
+  .p-datepicker-header {
+    background: transparent !important;
+    border: none !important;
+    padding: 0.75rem !important;
+    margin-bottom: 0.5rem;
+    border-radius: 12px;
+    .p-datepicker-title {
+      .p-datepicker-year,
+      .p-datepicker-month {
+        color: #1e293b !important;
+        font-weight: 700 !important;
+        font-size: 1rem !important;
+        padding: 0.5rem !important;
+        border-radius: 8px;
+        transition: all 0.3s ease;
+        &:hover {
+          background: rgba(59, 130, 246, 0.1) !important;
+          color: #3b82f6 !important;
+        }
+      }
+    }
+    .p-datepicker-prev,
+    .p-datepicker-next {
+      width: 2.5rem !important;
+      height: 2.5rem !important;
+      border-radius: 50% !important;
+      background: rgba(59, 130, 246, 0.1) !important;
+      color: #3b82f6 !important;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+      &:hover {
+        background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%) !important;
+        color: white !important;
+        transform: scale(1.1);
+      }
+      .p-icon {
+        color: inherit !important;
+      }
+    }
+  }
+  .p-datepicker-calendar-container {
+    .p-datepicker-calendar {
+      thead {
+        tr {
+          th {
+            padding: 0.5rem !important;
+            span {
+              color: #64748b !important;
+              font-weight: 600 !important;
+              font-size: 0.875rem !important;
+              text-transform: uppercase;
+              letter-spacing: 0.5px;
+            }
+          }
+        }
+      }
+      tbody {
+        tr {
+          td {
+            padding: 0.25rem !important;
+            span {
+              width: 2.5rem !important;
+              height: 2.5rem !important;
+              border-radius: 50% !important;
+              display: flex !important;
+              align-items: center !important;
+              justify-content: center !important;
+              font-weight: 500 !important;
+              transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+              &:not(.p-disabled):hover {
+                background: rgba(59, 130, 246, 0.15) !important;
+                color: #3b82f6 !important;
+                transform: scale(1.1);
+              }
+            }
+            &.p-datepicker-today {
+              span:not(.p-highlight) {
+                background: rgba(59, 130, 246, 0.1) !important;
+                color: #3b82f6 !important;
+                font-weight: 700 !important;
+                border: 2px solid #3b82f6 !important;
+              }
+            }
+            &.p-highlight {
+              span {
+                background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%) !important;
+                color: white !important;
+                box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4) !important;
+                transform: scale(1.05);
+              }
+            }
+            span.p-disabled {
+              color: #cbd5e1 !important;
+              cursor: not-allowed !important;
+              opacity: 0.5;
+            }
+          }
+        }
+      }
+    }
+  }
+  .p-datepicker-buttonbar {
+    border-top: 1px solid rgba(148, 163, 184, 0.2) !important;
+    padding: 0.75rem !important;
+    margin-top: 0.5rem;
+    .p-button {
+      font-size: 0.875rem !important;
+      padding: 0.5rem 1rem !important;
+      border-radius: 8px !important;
+    }
+  }
+}
+/* Animation d'apparition du calendrier */
+::ng-deep .p-datepicker {
+  animation: calendarFadeIn 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+@keyframes calendarFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+/* =========================
+   INPUT SWITCH - COULEUR ORANGÉ
+   ========================= */
+::ng-deep .p-inputswitch {
+  width: 3rem !important;
+  height: 1.75rem !important;
+  .p-inputswitch-slider {
+    background: #e2e8f0 !important;
+    border-radius: 30px !important;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+    &::before {
+      width: 1.25rem !important;
+      height: 1.25rem !important;
+      left: 0.25rem !important;
+      top: 50% !important;
+      transform: translateY(-50%) !important;
+      margin-top: 0 !important;
+      border-radius: 50% !important;
+      background: white !important;
+      box-shadow: 
+        0 2px 6px rgba(0, 0, 0, 0.2),
+        0 1px 3px rgba(0, 0, 0, 0.1) !important;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    }
+  }
+  &.p-inputswitch-checked {
+    .p-inputswitch-slider {
+      background: linear-gradient(135deg, #f97316 0%, #ea580c 100%) !important;
+      box-shadow: 
+        0 4px 12px rgba(249, 115, 22, 0.4),
+        inset 0 1px 3px rgba(255, 255, 255, 0.3) !important;
+      &::before {
+        transform: translateX(1.25rem) translateY(-50%) !important;
+        box-shadow: 
+          0 3px 8px rgba(0, 0, 0, 0.3),
+          0 1px 4px rgba(0, 0, 0, 0.15) !important;
+      }
+    }
+  }
+  &:not(.p-disabled):hover {
+    .p-inputswitch-slider {
+      box-shadow: 
+        inset 0 2px 4px rgba(0, 0, 0, 0.15),
+        0 0 0 4px rgba(249, 115, 22, 0.1);
+    }
+    &.p-inputswitch-checked .p-inputswitch-slider {
+      background: linear-gradient(135deg, #ea580c 0%, #c2410c 100%) !important;
+      box-shadow: 
+        0 6px 16px rgba(249, 115, 22, 0.5),
+        inset 0 1px 3px rgba(255, 255, 255, 0.3),
+        0 0 0 4px rgba(249, 115, 22, 0.15) !important;
+    }
+  }
+  &.p-disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    .p-inputswitch-slider {
+      background: #cbd5e1 !important;
+    }
+  }
+}
+/* Classes personnalisées pour vos switches */
+::ng-deep .switch-present.p-inputswitch-checked {
+  .p-inputswitch-slider {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%) !important;
+    box-shadow: 
+      0 4px 12px rgba(16, 185, 129, 0.4),
+      inset 0 1px 3px rgba(255, 255, 255, 0.3) !important;
+  }
+  &:hover .p-inputswitch-slider {
+    background: linear-gradient(135deg, #059669 0%, #047857 100%) !important;
+    box-shadow: 
+      0 6px 16px rgba(16, 185, 129, 0.5),
+      inset 0 1px 3px rgba(255, 255, 255, 0.3),
+      0 0 0 4px rgba(16, 185, 129, 0.15) !important;
+  }
+}
+::ng-deep .switch-absent.p-inputswitch-checked {
+  .p-inputswitch-slider {
+    background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%) !important;
+    box-shadow: 
+      0 4px 12px rgba(239, 68, 68, 0.4),
+      inset 0 1px 3px rgba(255, 255, 255, 0.3) !important;
+  }
+  &:hover .p-inputswitch-slider {
+    background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%) !important;
+    box-shadow: 
+      0 6px 16px rgba(239, 68, 68, 0.5),
+      inset 0 1px 3px rgba(255, 255, 255, 0.3),
+      0 0 0 4px rgba(239, 68, 68, 0.15) !important;
+  }
+}
+/* Animation de toggle */
+::ng-deep .p-inputswitch .p-inputswitch-slider::before {
+  animation: switchSlide 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+@keyframes switchSlide {
+  0% {
+    transform: scale(0.9) translateY(-50%);
+  }
+  50% {
+    transform: scale(1.1) translateY(-50%);
+  }
+  100% {
+    transform: scale(1) translateY(-50%);
+  }
+}
+/* =========================
+   RESPONSIVE
+   ========================= */
+@media (max-width: 768px) {
+  ::ng-deep .p-datepicker {
+    min-width: 280px;
+    padding: 0.75rem !important;
+  }
+  ::ng-deep .p-inputswitch {
+    width: 2.5rem !important;
+    height: 1.5rem !important;
+    .p-inputswitch-slider::before {
+      width: 1rem !important;
+      height: 1rem !important;
+    }
+    &.p-inputswitch-checked .p-inputswitch-slider::before {
+      transform: translateX(1rem) translateY(-50%) !important;
+    }
+  }
+}
+/* =========================
+   DIALOG ABSENCES - DESIGN PREMIUM
+   ========================= */
+::ng-deep .p-dialog {
+  position: fixed !important;
+  top: 50% !important;
+  left: 50% !important;
+  transform: translate(-50%, -50%) !important;
+  margin: 0 !important;
+  max-height: 90vh !important;
+  z-index: 9999 !important;
+  .p-dialog-mask {
+    z-index: 9998 !important;
+    background: rgba(0, 0, 0, 0.6) !important;
+    backdrop-filter: blur(8px) !important;
+    -webkit-backdrop-filter: blur(8px) !important;
+  }
+  .p-dialog-content {
+    background: linear-gradient(145deg, 
+      rgba(255, 255, 255, 0.98) 0%, 
+      rgba(255, 255, 255, 0.95) 100%) !important;
+    backdrop-filter: blur(30px) saturate(180%) !important;
+    -webkit-backdrop-filter: blur(30px) saturate(180%) !important;
+    border: none !important;
+    padding: 0 !important;
+    overflow: hidden;
+    box-shadow: 
+      0 25px 80px rgba(0, 0, 0, 0.25),
+      0 10px 40px rgba(0, 0, 0, 0.15),
+      inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+    animation: dialogZoomIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+ .p-dialog-header {
+  background: rgba(255, 255, 255, 0.98) !important;
+  backdrop-filter: blur(30px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(30px) saturate(180%) !important;
+  border: none !important;
+  border-bottom: 2px solid rgba(255, 152, 0, 0.15) !important;
+  padding: 1.75rem 2rem !important;
+  border-radius: 24px 24px 0 0 !important;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05) !important;
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 152, 0, 0.08),
+      transparent
+    );
+    animation: headerShimmer 3s infinite;
+  }
+  .p-dialog-title {
+    color: #1e293b !important;
+    font-size: 1.5rem !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.5px;
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    &::before {
+      content: '📋';
+      font-size: 1.75rem;
+      filter: hue-rotate(25deg) saturate(1.5);
+      animation: iconFloat 2s ease-in-out infinite;
+    }
+  }
+  .p-dialog-header-icons {
+    position: relative;
+    z-index: 2;
+    .p-dialog-header-icon {
+      width: 2.5rem !important;
+      height: 2.5rem !important;
+      background: rgba(255, 152, 0, 0.1) !important;
+      backdrop-filter: blur(10px) !important;
+      border-radius: 50% !important;
+      color: #ff9800 !important;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+      border: 1.5px solid rgba(255, 152, 0, 0.3) !important;
+      &:hover {
+        background: linear-gradient(135deg, #ff9800 0%, #f57c00 100%) !important;
+        color: white !important;
+        transform: rotate(90deg) scale(1.1);
+        box-shadow: 0 4px 12px rgba(255, 152, 0, 0.4);
+        border-color: transparent !important;
+      }
+      &:active {
+        transform: rotate(90deg) scale(0.95);
+      }
+    }
+  }
+}
+}
+::ng-deep .p-dialog-header .p-dialog-title {
+  span {
+    color: #ff9800 !important;
+    font-weight: 700 !important;
+  }
+  &::after {
+    color: #ff9800 !important;
+  }
+}
+.dialog-header-custom {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  .header-title {
+    color: #1e293b;
+    font-weight: 800;
+    font-size: 1.5rem;
+  }
+  .header-separator {
+    color: #64748b;
+    font-weight: 600;
+  }
+  .header-date {
+    color: #ff9800;
+    font-weight: 700;
+    font-size: 1.5rem;
+  }
+}
+@keyframes dialogZoomIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+@keyframes headerShimmer {
+  0%, 100% { left: -100%; }
+  50% { left: 100%; }
+}
+@keyframes iconFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+/* =========================
+   CARDS EMPLOYÉS - DESIGN MODERNE
+   ========================= */
+::ng-deep .p-dataview {
+  padding: 2rem !important;
+  background: transparent !important;
+  .p-paginator {
+    background: rgba(255, 255, 255, 0.6) !important;
+    border: 1px solid rgba(148, 163, 184, 0.2) !important;
+    border-radius: 12px !important;
+    padding: 0.75rem 1rem !important;
+    margin-top: 1.5rem;
+    .p-paginator-element {
+      border-radius: 8px !important;
+      transition: all 0.3s ease !important;
+      &:hover {
+        background: rgba(102, 126, 234, 0.1) !important;
+        color: #667eea !important;
+      }
+      &.p-highlight {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+        color: white !important;
+        box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+      }
+    }
+  }
+}
+.surface-card {
+  background: linear-gradient(145deg, 
+    rgba(255, 255, 255, 0.95) 0%, 
+    rgba(255, 255, 255, 0.88) 100%) !important;
+  backdrop-filter: blur(20px) !important;
+  -webkit-backdrop-filter: blur(20px) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.5) !important;
+  border-radius: 20px !important;
+  padding: 1.5rem !important;
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 
+    0 8px 32px rgba(0, 0, 0, 0.08),
+    0 2px 8px rgba(0, 0, 0, 0.04),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+  &::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(
+      45deg,
+      transparent 30%,
+      rgba(255, 255, 255, 0.3) 50%,
+      transparent 70%
+    );
+    transform: translateX(-100%) translateY(-100%) rotate(45deg);
+    transition: transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  &:hover {
+    transform: translateY(-8px) scale(1.02) !important;
+    border-color: rgba(102, 126, 234, 0.4) !important;
+    box-shadow: 
+      0 20px 50px rgba(102, 126, 234, 0.2),
+      0 8px 20px rgba(102, 126, 234, 0.12),
+      inset 0 1px 0 rgba(255, 255, 255, 1),
+      inset 0 0 40px rgba(102, 126, 234, 0.05) !important;
+    &::before {
+      transform: translateX(100%) translateY(100%) rotate(45deg);
+    }
+    .border-circle {
+      transform: scale(1.1) rotate(5deg);
+      box-shadow: 0 12px 40px rgba(102, 126, 234, 0.3);
+    }
+  }
+  animation: cardFadeIn 0.6s ease forwards;
+  opacity: 0;
+  @for $i from 1 through 12 {
+    &:nth-child(#{$i}) {
+      animation-delay: #{$i * 0.08}s;
+    }
+  }
+}
+@keyframes cardFadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(30px) scale(0.95);
+  }
+  60% {
+    transform: translateY(-5px) scale(1.02);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+.border-circle {
+  background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%) !important;
+  border: 4px solid white !important;
+  box-shadow: 
+    0 8px 24px rgba(0, 0, 0, 0.12),
+    inset 0 2px 4px rgba(0, 0, 0, 0.05) !important;
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+  position: relative;
+  z-index: 2;
+  img {
+    transition: transform 0.4s ease;
+  }
+  .pi-user {
+    color: #9ca3af !important;
+    transition: all 0.3s ease;
+  }
+}
+.surface-card:hover .border-circle {
+  .pi-user {
+    color: #667eea !important;
+    transform: scale(1.1);
+  }
+  img {
+    transform: scale(1.05);
+  }
+}
+.w-full[style*="height: 1px"] {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(148, 163, 184, 0.3),
+    transparent
+  ) !important;
+  height: 2px !important;
+  margin: 1rem 0 !important;
+  border-radius: 2px;
+}
+.text-xl.font-semibold.text-800 {
+  background: linear-gradient(135deg, #1e293b 0%, #475569 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: 800 !important;
+  letter-spacing: 0.5px;
+  position: relative;
+  z-index: 2;
+}
+.text-m.text-600 {
+  position: relative;
+  z-index: 2;
+  transition: all 0.3s ease;
+  padding: 0.375rem 0.75rem;
+  border-radius: 8px;
+  i {
+    transition: transform 0.3s ease;
+  }
+  &:hover {
+    background: rgba(102, 126, 234, 0.05);
+    transform: translateX(3px);
+    i {
+      transform: scale(1.2);
+    }
+  }
+}
+/* Badge d'absence */
+.absence-badge {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+  color: white;
+  padding: 0.375rem 0.875rem;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.4);
+  z-index: 3;
+  animation: badgePulse 2s ease-in-out infinite;
+}
+@keyframes badgePulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 4px 12px rgba(239, 68, 68, 0.4);
+  }
+  50% {
+    transform: scale(1.05);
+    box-shadow: 0 6px 16px rgba(239, 68, 68, 0.6);
+  }
+}
+/* =========================
+   MESSAGE AUCUN ABSENT
+   ========================= */
+.card.text-center {
+  background: linear-gradient(145deg, 
+    rgba(255, 255, 255, 0.95) 0%, 
+    rgba(255, 255, 255, 0.88) 100%) !important;
+  backdrop-filter: blur(20px) !important;
+  border: 2px dashed rgba(148, 163, 184, 0.3) !important;
+  border-radius: 24px !important;
+  padding: 3rem 2rem !important;
+  margin: 2rem !important;
+  .pi-users {
+    color: #cbd5e1 !important;
+    animation: emptyIconFloat 3s ease-in-out infinite;
+  }
+  p {
+    color: #64748b !important;
+    font-weight: 600 !important;
+    font-size: 1.125rem !important;
+    margin-top: 1rem;
+  }
+}
+@keyframes emptyIconFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+/* =========================
+   RESPONSIVE
+   ========================= */
+@media (max-width: 1400px) {
+  ::ng-deep .p-dialog {
+    width: 85vw !important;
+  }
+}
+@media (max-width: 768px) {
+  ::ng-deep .p-dialog {
+    width: 95vw !important;
+    max-height: 95vh !important;
+    .p-dialog-header {
+      padding: 1.25rem 1.5rem !important;
+      .p-dialog-title {
+        font-size: 1.25rem !important;
+      }
+    }
+  }
+  ::ng-deep .p-dataview {
+    padding: 1rem !important;
+  }
+  .surface-card {
+    padding: 1.25rem !important;
+  }
+}
+/* =========================
+   CONTAINER SCROLL AVEC GRID 4 COLONNES
+   ========================= */
+.dialog-scroll-container {
+  max-height: 70vh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 2rem;
+  background: transparent;
+  /* Scrollbar moderne */
+  &::-webkit-scrollbar {
+    width: 8px;
+  }
+  &::-webkit-scrollbar-track {
+    background: rgba(148, 163, 184, 0.1);
+    border-radius: 10px;
+  }
+  &::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, #ff9800 0%, #f57c00 100%);
+    border-radius: 10px;
+    &:hover {
+      background: linear-gradient(135deg, #f57c00 0%, #e65100 100%);
+    }
+  }
+}
+/* =========================
+   GRID 4 COLONNES - LAYOUT PROFESSIONNEL
+   ========================= */
+.absences-grid-container {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+  width: 100%;
+  /* Responsive breakpoints */
+  @media (max-width: 1600px) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  @media (max-width: 1200px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+}
+.employee-card-wrapper {
+  display: flex;
+  width: 100%;
+}
+/* =========================
+   CARD EMPLOYÉ - DESIGN MODERNE
+   ========================= */
+.employee-card-absence {
+  width: 100%;
+  background: linear-gradient(145deg, 
+    rgba(255, 255, 255, 0.98) 0%, 
+    rgba(255, 255, 255, 0.95) 100%) !important;
+  backdrop-filter: blur(20px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.6) !important;
+  border-radius: 20px !important;
+  padding: 1.5rem !important;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+  box-shadow: 
+    0 8px 32px rgba(0, 0, 0, 0.08),
+    0 2px 8px rgba(0, 0, 0, 0.04),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+  /* Effet de brillance */
+  &::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(
+      45deg,
+      transparent 30%,
+      rgba(255, 255, 255, 0.3) 50%,
+      transparent 70%
+    );
+    transform: translateX(-100%) translateY(-100%) rotate(45deg);
+    transition: transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+    pointer-events: none;
+  }
+  &:hover {
+    transform: translateY(-8px) scale(1.02) !important;
+    border-color: rgba(255, 152, 0, 0.4) !important;
+    box-shadow: 
+      0 20px 50px rgba(255, 152, 0, 0.2),
+      0 8px 20px rgba(255, 152, 0, 0.12),
+      inset 0 1px 0 rgba(255, 255, 255, 1),
+      inset 0 0 40px rgba(255, 152, 0, 0.05) !important;
+    &::before {
+      transform: translateX(100%) translateY(100%) rotate(45deg);
+    }
+    .employee-photo {
+      transform: scale(1.1) rotate(5deg);
+      box-shadow: 0 12px 40px rgba(255, 152, 0, 0.3);
+    }
+    .absence-badge {
+      transform: scale(1.05);
+      box-shadow: 0 6px 20px rgba(239, 68, 68, 0.5);
+    }
+  }
+  /* Animation d'apparition */
+  animation: cardSlideIn 0.6s ease forwards;
+  opacity: 0;
+  @for $i from 1 through 20 {
+    &:nth-child(#{$i}) {
+      animation-delay: #{$i * 0.05}s;
+    }
+  }
+}
+@keyframes cardSlideIn {
+  0% {
+    opacity: 0;
+    transform: translateY(30px) scale(0.9);
+  }
+  60% {
+    transform: translateY(-5px) scale(1.02);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+/* =========================
+   BADGE ABSENT - TOP RIGHT
+   ========================= */
+.absence-badge {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.4);
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  transition: all 0.3s ease;
+  i {
+    font-size: 0.875rem;
+  }
+}
+/* =========================
+   PHOTO EMPLOYÉ
+   ========================= */
+.employee-photo-wrapper {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 1.25rem;
+  position: relative;
+  z-index: 2;
+}
+.employee-photo {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
+  border: 4px solid white;
+  box-shadow: 
+    0 8px 24px rgba(0, 0, 0, 0.12),
+    inset 0 2px 4px rgba(0, 0, 0, 0.05);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+  }
+  i.pi-user {
+    font-size: 3rem;
+    color: #9ca3af;
+    transition: all 0.3s ease;
+  }
+}
+/* =========================
+   SÉPARATEUR
+   ========================= */
+.card-divider {
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(148, 163, 184, 0.3),
+    transparent
+  );
+  margin: 1rem 0;
+  border-radius: 2px;
+}
+/* =========================
+   INFORMATIONS EMPLOYÉ
+   ========================= */
+.employee-info {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.employee-name {
+  font-size: 1.125rem;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  background: linear-gradient(135deg, #1e293b 0%, #475569 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-align: center;
+  margin-bottom: 0.5rem;
+  line-height: 1.3;
+}
+.info-item {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 10px;
+  transition: all 0.3s ease;
+  &:hover {
+    background: rgba(255, 152, 0, 0.05);
+    transform: translateX(3px);
+    i {
+      transform: scale(1.15);
+      color: #ff9800;
+    }
+  }
+  i {
+    font-size: 1rem;
+    color: #64748b;
+    flex-shrink: 0;
+    transition: all 0.3s ease;
+  }
+  span {
+    font-size: 0.875rem;
+    color: #475569;
+    line-height: 1.4;
+    strong {
+      color: #1e293b;
+      font-weight: 700;
+      margin-right: 0.375rem;
+    }
+  }
+}
+.absence-reason,
+.absence-note {
+  background: rgba(239, 68, 68, 0.05);
+  border-left: 3px solid #ef4444;
+  padding: 0.75rem;
+  border-radius: 8px;
+  margin-top: 0.5rem;
+  i {
+    color: #ef4444;
+    font-size: 0.875rem;
+    margin-right: 0.5rem;
+  }
+  span {
+    font-size: 0.875rem;
+    color: #475569;
+    line-height: 1.5;
+    strong {
+      color: #1e293b;
+      font-weight: 700;
+      margin-right: 0.375rem;
+    }
+  }
+}
+.absence-note {
+  background: rgba(59, 130, 246, 0.05);
+  border-left-color: #3b82f6;
+  i {
+    color: #3b82f6;
+  }
+}
+/* =========================
+   MESSAGE AUCUN ABSENT
+   ========================= */
+.no-absences-message {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem 2rem;
+  text-align: center;
+  background: linear-gradient(145deg, 
+    rgba(255, 255, 255, 0.95) 0%, 
+    rgba(255, 255, 255, 0.88) 100%);
+  border: 2px dashed rgba(148, 163, 184, 0.3);
+  border-radius: 24px;
+  margin: 2rem;
+  i.pi-users {
+    font-size: 4rem;
+    color: #cbd5e1;
+    margin-bottom: 1.5rem;
+    animation: emptyIconFloat 3s ease-in-out infinite;
+  }
+  .message-title {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #1e293b;
+    margin-bottom: 0.5rem;
+  }
+  .message-subtitle {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: #64748b;
+  }
+}
+@keyframes emptyIconFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+/* =========================
+   SUPPRESSION DES ANCIENS STYLES GRID
+   ========================= */
+::ng-deep .p-dataview {
+  background: transparent !important;
+  .p-dataview-content {
+    background: transparent !important;
+  }
+}
+/* Supprimer les anciennes classes grid de PrimeNG */
+::ng-deep .absences-dataview {
+  .grid,
+  .p-grid {
+    display: contents !important;
+  }
+  [class*="col-"] {
+    display: contents !important;
+  }
+}
+/* =========================
+   DIALOG ENREGISTREMENT ABSENCE - DESIGN MODERNE
+   ========================= */
+::ng-deep .p-dialog.absences-dialog-custom {
+  .p-dialog-header {
+    background: rgba(255, 255, 255, 0.98) !important;
+    backdrop-filter: blur(30px) saturate(180%) !important;
+    -webkit-backdrop-filter: blur(30px) saturate(180%) !important;
+    border: none !important;
+    border-bottom: 3px solid #ff9800 !important;
+    padding: 1.75rem 2rem !important;
+    border-radius: 20px 20px 0 0 !important;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05) !important;
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 152, 0, 0.08),
+        transparent
+      );
+      animation: headerShimmer 3s infinite;
+    }
+    .p-dialog-title {
+      color: #1e293b !important;
+      font-size: 1.5rem !important;
+      font-weight: 800 !important;
+      letter-spacing: 0.5px;
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      &::before {
+        content: '📝';
+        font-size: 1.75rem;
+        animation: iconBounce 2s ease-in-out infinite;
+      }
+    }
+    .p-dialog-header-icons {
+      position: relative;
+      z-index: 2;
+      .p-dialog-header-icon {
+        width: 2.5rem !important;
+        height: 2.5rem !important;
+        background: rgba(255, 152, 0, 0.1) !important;
+        backdrop-filter: blur(10px) !important;
+        border-radius: 50% !important;
+        color: #ff9800 !important;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+        border: 2px solid rgba(255, 152, 0, 0.3) !important;
+        &:hover {
+          background: linear-gradient(135deg, #ff9800 0%, #f57c00 100%) !important;
+          color: white !important;
+          transform: rotate(90deg) scale(1.1);
+          box-shadow: 0 4px 12px rgba(255, 152, 0, 0.4);
+          border-color: transparent !important;
+        }
+        &:active {
+          transform: rotate(90deg) scale(0.95);
+        }
+      }
+    }
+  }
+  .p-dialog-content {
+    padding: 2rem !important;
+    background: linear-gradient(145deg, 
+      rgba(255, 255, 255, 0.98) 0%, 
+      rgba(255, 255, 255, 0.95) 100%) !important;
+    backdrop-filter: blur(30px) !important;
+    -webkit-backdrop-filter: blur(30px) !important;
+    .p-fluid {
+      .field {
+        margin-bottom: 1.75rem;
+        label {
+          font-weight: 700;
+          color: #1e293b;
+          margin-bottom: 0.75rem;
+          display: block;
+          font-size: 0.95rem;
+          letter-spacing: 0.3px;
+          &::after {
+            content: '';
+            display: block;
+            width: 40px;
+            height: 3px;
+            background: linear-gradient(90deg, #ff9800, transparent);
+            margin-top: 0.375rem;
+            border-radius: 2px;
+          }
+        }
+        .flex.gap-3 {
+          display: flex;
+          gap: 2rem;
+          flex-wrap: wrap;
+          margin-top: 0.75rem;
+          .p-radiobutton {
+            position: relative;
+            .p-radiobutton-box {
+              width: 1.5rem;
+              height: 1.5rem;
+              border: 2.5px solid #cbd5e1 !important;
+              border-radius: 50%;
+              background: white !important;
+              transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+              box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+              &:hover {
+                border-color: #ff9800 !important;
+                box-shadow: 0 4px 12px rgba(255, 152, 0, 0.2);
+                transform: scale(1.05);
+              }
+              &.p-highlight {
+                border-color: #ff9800 !important;
+                background: linear-gradient(135deg, #ff9800 0%, #f57c00 100%) !important;
+                box-shadow: 
+                  0 4px 12px rgba(255, 152, 0, 0.4),
+                  inset 0 1px 3px rgba(255, 255, 255, 0.3) !important;
+                .p-radiobutton-icon {
+                  width: 10px;
+                  height: 10px;
+                  background: white !important;
+                  border-radius: 50%;
+                  animation: radioPopIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+                }
+              }
+            }
+          }
+          label:not(.field > label) {
+            font-weight: 600;
+            color: #475569;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            padding: 0.5rem 0.75rem;
+            border-radius: 8px;
+            margin: 0;
+            &::after {
+              display: none;
+            }
+            &:hover {
+              color: #ff9800;
+              background: rgba(255, 152, 0, 0.05);
+            }
+          }
+        }
+        .p-dropdown {
+          width: 100%;
+          border: 2px solid rgba(203, 213, 225, 0.5) !important;
+          border-radius: 12px !important;
+          background: rgba(255, 255, 255, 0.8) !important;
+          backdrop-filter: blur(10px) !important;
+          transition: all 0.3s ease !important;
+          box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04) !important;
+          &:hover {
+            border-color: rgba(255, 152, 0, 0.4) !important;
+            box-shadow: 0 4px 12px rgba(255, 152, 0, 0.15) !important;
+          }
+          &:focus,
+          &.p-focus {
+            border-color: #ff9800 !important;
+            box-shadow: 
+              0 0 0 3px rgba(255, 152, 0, 0.15),
+              0 4px 12px rgba(255, 152, 0, 0.2) !important;
+          }
+          .p-dropdown-label {
+            padding: 0.75rem 1rem;
+            color: #1e293b;
+            font-weight: 500;
+            &.p-placeholder {
+              color: #94a3b8;
+            }
+          }
+          .p-dropdown-trigger {
+            color: #64748b;
+            width: 3rem;
+            &:hover {
+              color: #ff9800;
+            }
+          }
+        }
+        textarea.p-inputtextarea {
+          width: 100%;
+          border: 2px solid rgba(203, 213, 225, 0.5) !important;
+          border-radius: 12px !important;
+          padding: 0.875rem 1rem !important;
+          font-size: 0.9rem !important;
+          color: #1e293b !important;
+          background: rgba(255, 255, 255, 0.8) !important;
+          backdrop-filter: blur(10px) !important;
+          transition: all 0.3s ease !important;
+          resize: vertical;
+          min-height: 100px;
+          font-family: inherit;
+          line-height: 1.6;
+          box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04) !important;
+          &::placeholder {
+            color: #94a3b8;
+          }
+          &:hover {
+            border-color: rgba(255, 152, 0, 0.4) !important;
+            box-shadow: 0 4px 12px rgba(255, 152, 0, 0.15) !important;
+          }
+          &:focus {
+            outline: none;
+            border-color: #ff9800 !important;
+            box-shadow: 
+              0 0 0 3px rgba(255, 152, 0, 0.15),
+              0 4px 12px rgba(255, 152, 0, 0.2) !important;
+          }
+        }
+      }
+    }
+  }
+  .p-dialog-footer {
+    background: rgba(249, 250, 251, 0.95) !important;
+    backdrop-filter: blur(20px) !important;
+    padding: 1.5rem 2rem !important;
+    border-top: 1px solid rgba(203, 213, 225, 0.3) !important;
+    border-radius: 0 0 20px 20px !important;
+    display: flex;
+    gap: 1rem;
+    justify-content: flex-end;
+    .p-button {
+      padding: 0.75rem 1.75rem !important;
+      font-weight: 700 !important;
+      font-size: 0.9rem !important;
+      border-radius: 12px !important;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+      letter-spacing: 0.3px;
+      position: relative;
+      overflow: hidden;
+      &::before {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 0;
+        height: 0;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.3);
+        transform: translate(-50%, -50%);
+        transition: width 0.5s, height 0.5s;
+      }
+      &:hover::before {
+        width: 300px;
+        height: 300px;
+      }
+      &.p-button-text {
+        color: #64748b !important;
+        background: rgba(100, 116, 139, 0.08) !important;
+        border: none !important;
+        &:hover:not(:disabled) {
+          background: rgba(100, 116, 139, 0.15) !important;
+          color: #475569 !important;
+          transform: translateY(-2px);
+          box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        &:active {
+          transform: translateY(0);
+        }
+      }
+      &:not(.p-button-text) {
+        background: linear-gradient(135deg, #ff9800 0%, #f57c00 100%) !important;
+        border: none !important;
+        color: white !important;
+        box-shadow: 0 4px 12px rgba(255, 152, 0, 0.3) !important;
+        &:hover:not(:disabled) {
+          background: linear-gradient(135deg, #f57c00 0%, #e65100 100%) !important;
+          transform: translateY(-2px);
+          box-shadow: 0 6px 20px rgba(255, 152, 0, 0.4) !important;
+        }
+        &:active {
+          transform: translateY(0);
+        }
+        &:disabled {
+          opacity: 0.5;
+          cursor: not-allowed;
+          transform: none !important;
+        }
+        .pi-check {
+          font-size: 1rem;
+          margin-right: 0.5rem;
+        }
+      }
+    }
+  }
+}
+/* =========================
+   ANIMATIONS
+   ========================= */
+@keyframes radioPopIn {
+  0% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.3);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+@keyframes iconBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+@keyframes headerShimmer {
+  0%, 100% { left: -100%; }
+  50% { left: 100%; }
+}
+/* =========================
+   DROPDOWN PANEL (OVERLAY)
+   ========================= */
+::ng-deep .p-dropdown-panel {
+  background: rgba(255, 255, 255, 0.98) !important;
+  backdrop-filter: blur(30px) !important;
+  border: 1.5px solid rgba(203, 213, 225, 0.3) !important;
+  border-radius: 12px !important;
+  box-shadow: 
+    0 20px 60px rgba(0, 0, 0, 0.15),
+    0 8px 24px rgba(0, 0, 0, 0.1) !important;
+  margin-top: 0.5rem !important;
+  .p-dropdown-items {
+    padding: 0.5rem !important;
+    .p-dropdown-item {
+      padding: 0.75rem 1rem !important;
+      border-radius: 8px !important;
+      color: #475569 !important;
+      font-weight: 500 !important;
+      transition: all 0.2s ease !important;
+      margin-bottom: 0.25rem;
+      &:hover {
+        background: rgba(255, 152, 0, 0.1) !important;
+        color: #ff9800 !important;
+        transform: translateX(5px);
+      }
+      &.p-highlight {
+        background: linear-gradient(135deg, #ff9800 0%, #f57c00 100%) !important;
+        color: white !important;
+        box-shadow: 0 2px 8px rgba(255, 152, 0, 0.3);
+      }
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+  }
+}
+/* =========================
+   RESPONSIVE
+   ========================= */
+@media (max-width: 768px) {
+  ::ng-deep .p-dialog.absences-dialog-custom {
+    .p-dialog-header {
+      padding: 1.25rem 1.5rem !important;
+      .p-dialog-title {
+        font-size: 1.25rem !important;
+        &::before {
+          font-size: 1.5rem;
+        }
+      }
+    }
+    .p-dialog-content {
+      padding: 1.5rem !important;
+      .p-fluid .field {
+        margin-bottom: 1.5rem;
+        .flex.gap-3 {
+          gap: 1rem;
+        }
+      }
+    }
+    .p-dialog-footer {
+      padding: 1.25rem 1.5rem !important;
+      flex-direction: column;
+      .p-button {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+  }
+}
+/* =========================
+   DROPDOWN PANEL - FIX COMPLET POUR OPTIONS VISIBLES
+   ========================= */
+::ng-deep .p-dropdown-panel {
+  background: rgba(255, 255, 255, 0.98) !important;
+  backdrop-filter: blur(30px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(30px) saturate(180%) !important;
+  border: 1.5px solid rgba(255, 152, 0, 0.3) !important;
+  border-radius: 12px !important;
+  box-shadow: 
+    0 20px 60px rgba(0, 0, 0, 0.15),
+    0 8px 24px rgba(0, 0, 0, 0.1) !important;
+  margin-top: 0.5rem !important;
+  min-width: 250px !important;
+  max-width: 400px !important;
+  z-index: 10000 !important;
+  .p-dropdown-header {
+    padding: 0.75rem 1rem !important;
+    border-bottom: 1px solid rgba(203, 213, 225, 0.2) !important;
+    background: rgba(255, 255, 255, 0.5) !important;
+  }
+  .p-dropdown-items-wrapper {
+    max-height: 300px !important;
+    overflow-y: auto !important;
+    padding: 0 !important;
+    /* Scrollbar moderne */
+    &::-webkit-scrollbar {
+      width: 6px;
+    }
+    &::-webkit-scrollbar-track {
+      background: rgba(148, 163, 184, 0.1);
+      border-radius: 10px;
+      margin: 0.5rem 0;
+    }
+    &::-webkit-scrollbar-thumb {
+      background: linear-gradient(135deg, #ff9800 0%, #f57c00 100%);
+      border-radius: 10px;
+      &:hover {
+        background: linear-gradient(135deg, #f57c00 0%, #e65100 100%);
+      }
+    }
+  }
+  .p-dropdown-items {
+    padding: 0.5rem !important;
+    .p-dropdown-item {
+      padding: 0.875rem 1rem !important;
+      border-radius: 8px !important;
+      color: #475569 !important;
+      font-weight: 500 !important;
+      font-size: 0.9rem !important;
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+      margin-bottom: 0.25rem !important;
+      cursor: pointer !important;
+      position: relative !important;
+      overflow: hidden !important;
+      display: block !important;
+      white-space: normal !important;
+      line-height: 1.4 !important;
+      &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(255, 152, 0, 0.15),
+          transparent
+        );
+        transition: left 0.5s ease;
+        pointer-events: none;
+      }
+      &:hover {
+        background: rgba(255, 152, 0, 0.1) !important;
+        color: #ff9800 !important;
+        transform: translateX(5px);
+        &::before {
+          left: 100%;
+        }
+      }
+      &.p-highlight {
+        background: linear-gradient(135deg, #ff9800 0%, #f57c00 100%) !important;
+        color: white !important;
+        font-weight: 700 !important;
+        box-shadow: 
+          0 2px 8px rgba(255, 152, 0, 0.3),
+          inset 0 1px 0 rgba(255, 255, 255, 0.3) !important;
+        transform: translateX(0) !important;
+        &:hover {
+          background: linear-gradient(135deg, #f57c00 0%, #e65100 100%) !important;
+          transform: scale(1.02) !important;
+        }
+      }
+      &.p-focus {
+        outline: 2px solid rgba(255, 152, 0, 0.4) !important;
+        outline-offset: 2px;
+        background: rgba(255, 152, 0, 0.05) !important;
+      }
+      &:last-child {
+        margin-bottom: 0 !important;
+      }
+    }
+    .p-dropdown-empty-message {
+      padding: 1rem !important;
+      text-align: center !important;
+      color: #94a3b8 !important;
+      font-style: italic !important;
+      font-size: 0.9rem !important;
+    }
+  }
+}
+/* =========================
+   FIX Z-INDEX POUR DIALOG + DROPDOWN
+   ========================= */
+::ng-deep .p-dialog {
+  z-index: 9999 !important;
+  .p-dialog-mask {
+    z-index: 9998 !important;
+  }
+}
+::ng-deep .p-dropdown-panel {
+  z-index: 10000 !important;
+}
+/* =========================
+   ANIMATION DROPDOWN
+   ========================= */
+@keyframes dropdownSlideDown {
+  0% {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+::ng-deep .p-dropdown-panel {
+  animation: dropdownSlideDown 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+/* =========================
+   RESPONSIVE DROPDOWN
+   ========================= */
+@media (max-width: 768px) {
+  ::ng-deep .p-dropdown-panel {
+    min-width: 200px !important;
+    max-width: calc(100vw - 2rem) !important;
+    .p-dropdown-items .p-dropdown-item {
+      padding: 0.75rem 0.875rem !important;
+      font-size: 0.85rem !important;
+    }
+  }
+}

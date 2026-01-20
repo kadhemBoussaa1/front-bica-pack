@@ -1,0 +1,65 @@
+ 
+ 
+ 
+ <p-table #dt [value]="rows" [paginator]="true" [rows]="30" 
+ [loading]="loading" 
+ [(selection)]="selectedRows"
+    dataKey="employeeId" [rowHover]="true" 
+    [showLoader]="true" [autoLayout]="true"
+     [rowsPerPageOptions]="[10, 20, 30]"
+    [showCurrentPageReport]="true" 
+    currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries"
+    [globalFilterFields]="['name','matricule','jobTitle','phoneNumber','status']">
+
+    <!-- 🔍 Barre de recherche -->
+    <ng-template pTemplate="caption">
+      <div class="flex justify-content-between align-items-center">
+        <h5 class="m-0">Liste des employés</h5>
+        <span class="p-input-icon-left">
+          <i class="pi pi-search"></i>
+          <input pInputText type="text" (input)="onGlobalFilter(dt, $event)" placeholder="Search..."
+            class="w-full sm:w-auto mr-2" />
+        </span>
+      </div>
+    </ng-template>
+
+    <ng-template pTemplate="header">
+      <tr>
+        <th style="width:3rem">
+          <p-tableHeaderCheckbox></p-tableHeaderCheckbox>
+        </th>
+        <th>Employé</th>
+        <th>Matricule</th>
+        <th>Poste</th>
+        <th>Téléphone</th>
+        <th style="width: 170px;">Statut</th>
+        <th></th>
+      </tr>
+    </ng-template>
+
+    <ng-template pTemplate="body" let-r>
+      <tr [pSelectableRow]="r">
+        <td><p-tableCheckbox [value]="r"></p-tableCheckbox></td>
+        <td><b>{{ r.name | uppercase }}</b></td>
+        <td>{{ r.matricule || '-' }}</td>
+        <td>{{ r.jobTitle?.toUpperCase() || '-' }}</td>
+        <td>{{ r.phoneNumber || '-' }}</td>
+
+        <td>
+          <span *ngIf="r.status==='ABSENT'">{{ r.status }}</span>
+          <span *ngIf="r.status==='PRESENT'">-</span>
+        </td>
+        <td>
+          <p-inputSwitch [ngModel]="r.status === 'PRESENT'" (ngModelChange)="toggle(r)" [disabled]="loading"
+            [styleClass]="r.status === 'PRESENT' ? 'switch-present' : 'switch-absent'">
+          </p-inputSwitch>
+        </td>
+      </tr>
+    </ng-template>
+
+    <ng-template pTemplate="emptymessage">
+      <tr>
+        <td colspan="7" class="text-center p-3">Aucune donnée à afficher</td>
+      </tr>
+    </ng-template>
+  </p-table>

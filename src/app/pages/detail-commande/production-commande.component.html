@@ -1,0 +1,198 @@
+<div class="production-wrapper">
+  
+  <!-- Section Statistiques avec barre de progression -->
+  <div class="stats-section">
+    <div class="stats-header">
+      <h2>
+        <i class="pi pi-box"></i>
+        Total <span style="color: #FF6B35;">{{ formatQtyNoGroup(totalProduit) }}</span>
+        <i class="pi pi-calendar" style="margin-left: 2rem;"></i>
+        Aujourd'hui <span style="color: #10B981;">{{ formatQtyNoGroup(totalProduitToday) }}</span>
+      </h2>
+      <div class="progress-text">{{ avancement }}%</div>
+    </div>
+    
+    <div class="progress-bar-container">
+      <div class="progress-fill" [style.width.%]="avancement">
+        <span>{{ avancement }}%</span>
+      </div>
+    </div>
+    
+    <div class="stats-grid">
+      <div class="stat-card orange">
+        <div class="stat-header">
+          <div class="stat-icon">
+            <i class="pi pi-box"></i>
+          </div>
+          <span class="stat-label">Nombre de colis</span>
+        </div>
+        <div class="stat-value">{{ formatQtyNoGroup(nombreColisProduit) }}</div>
+      </div>
+      
+      <div class="stat-card green">
+        <div class="stat-header">
+          <div class="stat-icon">
+            <i class="pi pi-wallet"></i>
+          </div>
+          <span class="stat-label">Prix colis</span>
+        </div>
+        <div class="stat-value">{{ prixColis | number:'1.2-2':'fr-FR' }} €</div>
+      </div>
+      
+      <div class="stat-card blue">
+        <div class="stat-header">
+          <div class="stat-icon">
+            <i class="pi pi-chart-line"></i>
+          </div>
+          <span class="stat-label">Cible</span>
+        </div>
+        <div class="stat-value">{{ formatQtyNoGroup(cible) }}</div>
+      </div>
+      
+      <div class="stat-card pink">
+        <div class="stat-header">
+          <div class="stat-icon">
+            <i class="pi pi-exclamation-triangle"></i>
+          </div>
+          <span class="stat-label">Restant</span>
+        </div>
+        <div class="stat-value">{{ formatQtyNoGroup(restant) }}</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section Filtres et Ajout de production -->
+  <div class="filters-section">
+    <div class="filters-grid">
+      <div class="filter-field">
+        <label>Du</label>
+        <input type="date" [(ngModel)]="dateDebut" class="date-input" />
+      </div>
+      
+      <div class="filter-field">
+        <label>Au</label>
+        <input type="date" [(ngModel)]="dateFin" class="date-input" />
+      </div>
+      
+      <!-- Formulaire d'ajout de production -->
+      <div class="filter-field">
+        <label>Quantité</label>
+        <p-inputNumber 
+          [(ngModel)]="nouvelleQuantite" 
+          [min]="0" 
+          [mode]="'decimal'"
+          [minFractionDigits]="0" 
+          [maxFractionDigits]="0" 
+          [locale]="'en-US'" 
+          [useGrouping]="false"
+          placeholder="Quantité"
+          styleClass="production-input">
+        </p-inputNumber>
+      </div>
+      
+      <button class="btn-primary btn-add-production" (click)="ajouterProduction()">
+        <i class="pi pi-plus"></i> Ajouter
+      </button>
+    </div>
+    
+    <div class="quick-filters">
+      <button [class.active]="currentFilter === '7j'" (click)="setQuickFilter('7j')">7j</button>
+      <button [class.active]="currentFilter === '30j'" (click)="setQuickFilter('30j')">30j</button>
+      <button [class.active]="currentFilter === '90j'" (click)="setQuickFilter('90j')">90j</button>
+      <button [class.active]="currentFilter === 'ytd'" (click)="setQuickFilter('ytd')">YTD</button>
+      <button (click)="reinitialiserFiltres()">
+        <i class="pi pi-refresh"></i> Réinitialiser
+      </button>
+    </div>
+  </div>
+
+  <!-- Tableau Historique avec actions complètes -->
+  <div class="history-section">
+    <h2 class="section-title">Historique</h2>
+    
+    <table class="history-table">
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Quantité</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let prod of productionsFiltrees; trackBy: trackByProductionId">
+          <td data-label="Date">
+            <ng-container *ngIf="!prod.isEditing">
+              {{ prod.dateProduction | date:'dd/MM/yyyy' }}
+            </ng-container>
+            <input 
+              *ngIf="prod.isEditing" 
+              type="date" 
+              [(ngModel)]="prod.dateProduction"
+              class="edit-input" />
+          </td>
+          
+          <td data-label="Quantité">
+            <ng-container *ngIf="!prod.isEditing">
+              {{ formatQtyNoGroup(prod.quantite) }}
+            </ng-container>
+            <p-inputNumber 
+              *ngIf="prod.isEditing"
+              [(ngModel)]="prod.quantite" 
+              [min]="0" 
+              [mode]="'decimal'"
+              [minFractionDigits]="0" 
+              [maxFractionDigits]="0"
+              styleClass="edit-input-number">
+            </p-inputNumber>
+          </td>
+          
+          <td data-label="Actions">
+            <div class="action-buttons">
+              <!-- Mode visualisation -->
+              <ng-container *ngIf="!prod.isEditing">
+                <button class="action-btn edit" 
+                  (click)="toggleEditMode(prod)" 
+                  pTooltip="Modifier">
+                  <i class="pi pi-pencil"></i>
+                </button>
+                
+                <button class="action-btn delete" 
+                  (click)="confirmerSuppression(prod)" 
+                  pTooltip="Supprimer">
+                  <i class="pi pi-trash"></i>
+                </button>
+                
+                <button class="action-btn copy" 
+                  (click)="copierProduction(prod)" 
+                  pTooltip="Dupliquer">
+                  <i class="pi pi-copy"></i>
+                </button>
+              </ng-container>
+              
+              <!-- Mode édition -->
+              <ng-container *ngIf="prod.isEditing">
+                <button class="action-btn validate" 
+                  (click)="sauvegarderProduction(prod)" 
+                  pTooltip="Valider">
+                  <i class="pi pi-check"></i>
+                </button>
+                
+                <button class="action-btn cancel" 
+                  (click)="annulerEdition(prod)" 
+                  pTooltip="Annuler">
+                  <i class="pi pi-times"></i>
+                </button>
+              </ng-container>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    
+    <!-- Message si aucune production -->
+    <div *ngIf="productionsFiltrees.length === 0" class="empty-state">
+      <i class="pi pi-inbox"></i>
+      <p>Aucune production trouvée</p>
+    </div>
+  </div>
+</div>

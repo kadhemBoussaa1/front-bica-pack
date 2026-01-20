@@ -1,0 +1,104 @@
+/* You can add global styles to this file, and also import other style files */
+
+$gutter: 1rem; //for primeflex grid system
+@import "assets/layout/styles/layout/layout.scss";
+
+/* PrimeNG */
+@import "../node_modules/primeng/resources/primeng.min.css";
+@import "../node_modules/primeflex/primeflex.scss";
+@import "../node_modules/primeicons/primeicons.css";
+
+@import "assets/layout/styles/layout/badges.scss";
+
+body {
+  // background: url('/assets/layout/images/fond-menu.png') no-repeat center center fixed;
+  background-size: cover;
+  background-color: #f8f5f0; // couleur de secours
+}
+
+.spinner-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(99, 95, 95, 0.716);
+    z-index: 9999;
+  }
+
+/* Tout élément avec "active" dans le nom */
+// [class*="active"],
+// [class*="highlight"],
+// .router-link-active,
+// .active-menuitem {
+//   background: rgba(255, 140, 0, 0.2) !important;
+//   // border-left: 1px solid #422c11; /* Bordure gauche pour montrer la sélection */
+  
+//   &, *, a, span, i {
+//     color: #3b3227 !important;
+//   }
+// }
+
+
+/* ============================= */
+/* LAYOUT GLOBAL */
+/* ============================= */
+.layout-wrapper {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.layout-sidebar {
+  position: fixed;
+  left: 0;
+  top: 60px; // Hauteur du topbar
+  width: 210px;
+  height: calc(100vh - 60px);
+  z-index: 998;
+  transition: transform 0.3s ease;
+}
+
+.layout-main-container {
+  margin-left: 260px;
+  margin-top: 60px;
+  padding: 2rem;
+  min-height: calc(100vh - 60px);
+  // background: #F9FAFB;
+  transition: margin-left 0.3s ease;
+}
+
+/* Mode mobile */
+@media (max-width: 991px) {
+  .layout-sidebar {
+    transform: translateX(-100%);
+    
+    &.layout-sidebar-active {
+      transform: translateX(0);
+    }
+  }
+  
+  .layout-main-container {
+    margin-left: 0;
+  }
+  
+  .layout-mask {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: 997;
+    
+    &.layout-mask-active {
+      display: block;
+    }
+  }
+}
+
+

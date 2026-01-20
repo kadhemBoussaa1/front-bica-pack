@@ -1,0 +1,755 @@
+<ng-container *ngIf="loading">
+  <div class="spinner-overlay">
+    <p-progressSpinner styleClass="w-6rem h-6rem" strokeWidth="2" fill="var(--surface-ground)"
+      animationDuration=".5s"></p-progressSpinner>
+  </div>
+</ng-container>
+
+
+<div class="content-wrapper bounce-animation glass-container">
+<!-- AJOUT : Background Image -->
+<div class="background-image-wrapper">
+  <div class="content-wrapper glass-container">
+    <div class="grid export-page">
+      <div class="col-12">
+        <div class="card-glass px-6 py-6">
+
+          <!-- Toast -->
+          <p-toast></p-toast>
+          <p-confirmDialog></p-confirmDialog>
+
+
+          <!-- ===== HERO ===== -->
+     <div class="page-hero-glass">
+  <div class="hero-content">
+    <div class="hero-header">
+      
+      <!-- Titre centré -->
+      <div class="hero-title-wrapper-center">
+        <!-- <h1 class="hero-title">COMMANDES EXPORTÉES</h1> -->
+         <h1 class="hero-title">{{ 'EXPORT_COMMANDS.TITLE' | translate }}</h1>
+        <div class="title-underline"></div>
+        <!-- <p class="hero-subtitle">Gestion & suivi des commandes exportées</p> -->
+         <p class="hero-subtitle">{{ 'EXPORT_COMMANDS.SUBTITLE' | translate }}</p>
+      </div>
+      
+        <!-- certification badges-->
+   <div class="certification-badges">
+  <div class="badge-circle" pTooltip="FSC Certified" tooltipPosition="bottom">
+    <img src="assets/layout/images/badge-logo-fsc.png" alt="FSC">
+  </div>
+  <div class="badge-circle" pTooltip="Recyclable" tooltipPosition="bottom">
+    <img src="assets/layout/images/badge-logo-recyclage.png" alt="Recyclage">
+  </div>
+  <div class="badge-circle" pTooltip="Eco-Friendly" tooltipPosition="bottom">
+    <img src="assets/layout/images/badge-logo-poubelle.png" alt="Eco">
+  </div>
+  <div class="badge-circle" pTooltip="Quality Certified" tooltipPosition="bottom">
+    <img src="assets/layout/images/badge-logo-men.png" alt="Quality">
+  </div>
+</div>
+      
+    </div>
+
+       <div class="kpi-row flex gap-3">
+              <div class="kpi-card">
+                <span class="kpi-value">{{ rows?.length || 0 }}</span>
+                <!-- <span class="kpi-label">Total</span> -->
+                 <span class="kpi-label">{{ 'EXPORT_COMMANDS.TOTAL' | translate }}</span>
+              </div>
+              <div class="kpi-card alt" *ngIf="selected?.length">
+                <span class="kpi-value">{{ selected.length }}</span>
+                <!-- <span class="kpi-label">Sélection</span> -->
+                 <span class="kpi-label">{{ 'EXPORT_COMMANDS.SELECTION' | translate }}</span>
+              </div>
+            </div>
+  </div>  
+</div>
+
+
+
+          <!-- ===== FILTRES ===== -->
+          <div class="filters-glass">
+            <div class="filters-row-glass">
+              <div class="filters-left">
+                <!-- <label for="exportStatus" class="font-bold">Filtrer par statut d’export :</label> -->
+                 <label for="exportStatus" class="font-bold">{{ 'EXPORT_COMMANDS.FILTERS.EXPORT_STATUS' | translate }}</label>
+                <!-- <p-dropdown id="exportStatus" [options]="exportStatusOptionsFiltre" [(ngModel)]="selectedStatus"
+                  placeholder="Choisir un statut" (onChange)="getByExportStatus()">
+                </p-dropdown> -->
+                <p-dropdown id="exportStatus" 
+            [options]="exportStatusOptionsFiltre" 
+            [(ngModel)]="selectedStatus"
+            [placeholder]="'EXPORT_COMMANDS.FILTERS.CHOOSE_STATUS' | translate" 
+            (onChange)="getByExportStatus()">
+</p-dropdown>
+
+              </div>
+
+              <div class="filters-right-glass">
+                <span class="p-input-icon-left search-glass">
+                  <i class="pi pi-search"></i>
+                  <!-- <input pInputText type="text" (input)="onGlobalFilter(dt,$event)"
+                    placeholder="Rechercher par N° ou quantité…" class="input-glass" /> -->
+                    <input pInputText type="text" 
+       (input)="onGlobalFilter(dt,$event)"
+       [placeholder]="'EXPORT_COMMANDS.FILTERS.SEARCH_PLACEHOLDER' | translate" 
+       class="input-glass" />
+                </span>
+                <button pButton pRipple icon="pi pi-times" class="p-button-text p-button-sm"
+                  (click)="onGlobalFilter(dt, { target: { value: '' } })" aria-label="Effacer la recherche"></button>
+
+                <!-- ================= ADDED: SWITCH TABLE/CARD ================= -->
+                <div class="ml-2 flex gap-2 view-switch">
+                  <!-- <button pButton label="Table" icon="pi pi-table" [ngClass]="{'is-active': viewMode==='table'}"
+                    (click)="toggleView('table')"></button> -->
+                     <button pButton 
+                     [label]="'EXPORT_COMMANDS.FILTERS.TABLE' | translate" 
+                     icon="pi pi-table" 
+                     [ngClass]="{'is-active': 
+                     viewMode==='table'}"
+                    (click)="toggleView('table')"></button>
+
+                  <!-- <button pButton label="Card" icon="pi pi-id-card" [ngClass]="{'is-active': viewMode==='card'}"
+                    (click)="toggleView('card')"></button>
+                </div> -->
+                <button pButton 
+                [label]="'EXPORT_COMMANDS.FILTERS.CARD' | translate" 
+                icon="pi pi-id-card" 
+                [ngClass]="{'is-active': viewMode==='card'}"
+                    (click)="toggleView('card')"></button>
+                </div>
+
+                <!-- ================= /ADDED ================= -->
+              </div>
+            </div>
+          </div>
+          
+           <!-- si je veux anuulé le fond transparent nraja3ha -->
+           <!-- </div>       -->
+
+        <br>
+        <!-- ================= ADDED: WRAP TABLE WITH *ngIf ================= -->
+        <ng-container *ngIf="viewMode==='table' || !viewMode">
+          <!-- ===== TABLE ===== -->
+          <div class="table-glass-wrap">
+            <p-table #dt [value]="rows" [rows]="10" [paginator]="true" [rowsPerPageOptions]="rowsPerPageOptions"
+              [globalFilterFields]="['numeroCommande','quantite']" [(selection)]="selected" selectionMode="multiple"
+              dataKey="id" responsiveLayout="scroll" [rowHover]="true" styleClass="glass-table">
+
+              <!-- Header -->
+              <ng-template pTemplate="header">
+                <tr>
+                  <th class="th-select">
+                    <p-tableHeaderCheckbox></p-tableHeaderCheckbox>
+                  </th>
+
+                  <!-- N° commande -->
+
+                  <!-- <th class="th-glass"> <i class="pi pi-hashtag"></i> N° Commande <p-sortIcon
+                      field="numeroCommande"></p-sortIcon></th> -->
+                        <th class="th-glass"> <i class="pi pi-hashtag"></i> {{ 'EXPORT_COMMANDS.TABLE.COLUMNS.NUMBER' | translate }} <p-sortIcon
+                      field="numeroCommande"></p-sortIcon></th>
+
+
+                  <!-- Quantité -->
+                  <!-- <th class="th-glass text-center"> <i class="pi pi-box"></i>Quantité</th> -->
+                                     <th class="th-glass text-center"> <i class="pi pi-box"></i> {{ 'EXPORT_COMMANDS.TABLE.COLUMNS.QUANTITY' | translate }}</th>
+
+
+
+                  <!-- Poids (non triable) -->
+                  <!-- <th class="th-glass text-center"> <i class="pi pi-weight"></i>Poids (unité)</th> -->
+                                     <th class="th-glass text-center"> <i class="pi pi-weight"></i>{{ 'EXPORT_COMMANDS.TABLE.COLUMNS.WEIGHT' | translate }}</th>
+
+
+                  <!-- status -->
+                  <!-- <th class="th-glass text-center"> <i class="pi pi-cog"></i>Status</th> -->
+                      <th class="th-glass text-center"> <i class="pi pi-cog"></i> {{ 'EXPORT_COMMANDS.TABLE.COLUMNS.STATUS' | translate }}</th>
+
+                 
+
+                  <!-- Actions -->
+                  <!-- <th class="th-glass text-center">Actions</th> -->
+                    <th class="th-glass text-center">{{ 'EXPORT_COMMANDS.TABLE.COLUMNS.ACTIONS' | translate }}</th>
+
+                </tr>
+              </ng-template>
+
+              <!-- Body -->
+              <ng-template pTemplate="body" let-c>
+                <tr>
+                  <td class="tr-glass">
+                    <p-tableCheckbox [value]="c"></p-tableCheckbox>
+                  </td>
+
+                  <!-- N° Commande -->
+                    <td class="td-glass">
+                    <!-- <div class="cell-with-image">
+                        <div class="mini-image">
+                        <img *ngIf="c.imageSac" [src]="c.imageSac" [preview]="true" alt="image" width="52" height="52" styleClass="border-round-md" />
+<span *ngIf="!c.imageSac" class="text-400">—</span>
+                      </div>
+                       <span class="cmd-number">{{ c.numeroCommande }}</span>
+                        <small class="text-500">ID: {{ c.id }}</small>
+                    </div>
+                  </td> -->
+
+                         <div class="cell-with-image">
+    <div class="mini-image image-preview-trigger" 
+         (click)="c.imageSac && openImagePreview(c.imageSac)">
+      <img *ngIf="c.imageSac" 
+           [src]="c.imageSac" 
+           alt="image" 
+           width="52" 
+           height="52" 
+           styleClass="border-round-md" />
+      <i *ngIf="!c.imageSac" class="pi pi-image">—</i>
+      
+      <!-- Overlay avec œil -->
+      <div class="image-overlay" *ngIf="c.imageSac">
+        <i class="pi pi-eye"></i>
+      </div>
+    </div>
+   <span class="cmd-number">{{ c.numeroCommande }}</span>
+                        <small class="text-500">ID: {{ c.id }}</small>  </div>
+
+                
+
+                  <!-- Quantité -->
+                   <td class="td-glass text-center">
+                    <span class="quantity-badge">    {{ c.quantite | number:'1.0-0':'fr-FR' }}</span>
+                  </td>
+
+                  <!-- Poids -->                
+                   <td class="td-glass text-center">{{ formatGrams(calculPoidsUnitaireFromRow(c)) }}</td>
+
+<!-- status -->  
+                  <td class="td-glass text-center">  
+                    <p-tag [value]="c.exportStatus" 
+                    [severity]="getExportSeverity(c.exportStatus)"
+                      styleClass="px-3 py-1 text-sm border-round">
+                    </p-tag></td>
+
+                 
+
+                  <!-- Actions -->
+                 <td class="td-glass text-center">
+                    <div class="actions-glass">                    
+                        <!-- Bouton Détails -->
+                     <!-- <button pButton pRipple icon="pi pi-eye" 
+                              class="p-button-rounded p-button-sm btn-glass btn-success"
+                              pTooltip="Détails"   [routerLink]="['/pages/detail-commande', c.id]">
+                            </button> -->
+                                 <button pButton pRipple icon="pi pi-eye" 
+                              class="p-button-rounded p-button-sm btn-glass btn-success"
+                              [pTooltip]="'EXPORT_COMMANDS.ACTIONS.DETAILS' | translate"
+                                 [routerLink]="['/pages/detail-commande', c.id]">
+                            </button>
+
+                      <!-- Bouton Production -->
+                      <!-- <button pButton pRipple icon="pi pi-chart-line"
+        class="p-button-rounded p-button-sm p-button-warning"
+        pTooltip="Production"
+        [routerLink]="['/pages/detail-commande', c.id]"
+        [queryParams]="{ view: 'production' }">
+</button> -->
+
+                      <!-- Bouton Modifier -->
+                      <!-- <button pButton pRipple icon="pi pi-pencil"
+        class="p-button-rounded p-button-sm p-button-success"
+        (click)="edit(c)"
+        pTooltip="Modifier">
+</button> -->
+
+                      <!-- Bouton Supprimer -->
+                       <!-- <button pButton pRipple icon="pi pi-trash"
+                              class="p-button-rounded p-button-sm btn-glass btn-danger"
+                              tooltipPosition="left"
+                              (click)="annulerExport(c.id)"
+                              pTooltip="Retour Facturation"></button> -->
+                               <button pButton pRipple icon="pi pi-trash"
+                              class="p-button-rounded p-button-sm btn-glass btn-danger"
+                              tooltipPosition="left"
+                              (click)="annulerExport(c.id)"
+                             [pTooltip]="'EXPORT_COMMANDS.ACTIONS.DELETE' | translate"></button>
+
+                      <!-- ✅ Nouveau bouton Exporter -->
+
+                      <!-- <button pButton pRipple icon="pi pi-info"
+                              class="p-button-rounded p-button-sm btn-glass btn-info"
+                              (click)="confirmerExport(c.id)"
+                              pTooltip="Export"></button> -->
+                                <button pButton pRipple icon="pi pi-info"
+                              class="p-button-rounded p-button-sm btn-glass btn-info"
+                              (click)="confirmerExport(c.id)"
+                              [pTooltip]="'EXPORT_COMMANDS.ACTIONS.EXPORT' | translate"></button>
+
+
+
+                    </div>
+                  </td>
+                </tr>
+              </ng-template>
+
+              <!-- Empty -->
+              <ng-template pTemplate="emptymessage">
+                <tr>
+                  <td colspan="6" class="text-center py-6">
+                    <!-- <i class="pi pi-inbox text-400 mr-2"></i> Aucune commande -->
+                     <i class="pi pi-inbox text-400 mr-2"></i> {{ 'EXPORT_COMMANDS.TABLE.EMPTY' | translate }}
+                  </td>
+                </tr>
+              </ng-template>
+            </p-table>
+          </div>
+        </ng-container>
+
+
+
+         <!-- ===== DIALOG PRÉVISUALISATION IMAGE ===== -->
+<p-dialog [(visible)]="imagePreviewVisible" 
+          [modal]="true" 
+          [style]="{ width: '90vw', maxWidth: '1200px' }"
+          [baseZIndex]="10000"
+          [appendTo]="'body'"
+          [showHeader]="true"
+          [header]="'EXPORT_COMMANDS.DIALOGS.IMAGE_PREVIEW' | translate"          [closable]="true"
+          styleClass="image-preview-dialog">
+  <ng-template pTemplate="content">
+    <div class="preview-image-container">
+      <img [src]="selectedImageUrl" alt="Prévisualisation" class="preview-image" />
+    </div>
+  </ng-template>
+</p-dialog>
+
+
+        <!-- ================= ADDED: CARD VIEW ================= -->
+
+<!-- ================= CARD VIEW - DESIGN PROFESSIONNEL ================= -->
+<div class="px-5 pb-4 cards-section" *ngIf="viewMode==='card'">
+  <div class="cards-row-modern">
+    <div *ngFor="let c of cardsSlice; trackBy: trackByCommandeId" class="card-wrapper">
+      
+      <div class="card-new">
+        
+        <!-- HEADER -->
+        <div class="card-header-new">
+          <div class="header-left-new">
+            <span class="label-cmd">CMD</span>
+            <h3 class="number-cmd">#{{ c.numeroCommande }}</h3>
+            <span class="id-cmd">ID: {{ c.id }}</span>
+                        <span class="eco-badge">🌳 FSC®</span>
+          </div>
+          <div class="badge-type"      [ngClass]="c.typeSac === 'FOND_CARRE' ? 'badge-carre' : 'badge-v'">
+            {{ c.typeSac === 'FOND_CARRE' ? 'FOND CARRÉ' : 'FOND V' }}
+          </div>
+        </div>
+        
+        <!-- BODY -->
+        <div class="card-body-new">
+          
+          <!-- LEFT: IMAGE -->
+          <div class="image-zone">
+            <div class="image-slider">
+              
+              <!-- Image -->
+              <div class="img-display" (click)="c.imageSac && openImagePreview(c.imageSac)">
+                
+                <img *ngIf="c.imageSac"
+                    [src]="c.imageSac"
+                                [preview]="false"
+                     alt="Produit"
+                     class="img-product" />
+                
+                <div *ngIf="!c.imageSac" class="img-empty">
+                  <i class="pi pi-image"></i>
+                  <span>Pas d'image</span>
+                </div>
+            
+ <!-- ✅ AJOUT: Overlay avec icône eye -->
+    <div class="image-overlay" *ngIf="c.imageSac">
+      <i class="pi pi-eye"></i>
+    </div>
+  </div>
+  
+      
+
+              <!-- Grammage -->
+              <div class="img-grammage">
+                {{ c.grammage | number:'1.0-0':'fr-FR' }} g/m²
+              </div>
+
+            </div>
+          </div>
+          
+          <!-- RIGHT: INFOS -->
+          <div class="info-zone">
+            
+            <!-- Poids -->
+            <div class="info-row">
+              <i class="pi pi-circle-fill dot-blue"></i>
+              <span class="info-key">POIDS</span>
+              <span class="info-val">{{ formatGrams(calculPoidsUnitaireFromRow(c)) }}</span>
+            </div>
+
+            
+             <!-- Quantité -->
+            <div class="info-row">
+              <i class="pi pi-box icon-orange"></i>
+              <span class="info-key">Quantité</span>
+              <span class="info-val">{{ c.quantite | number:'1.0-0':'fr-FR' }}</span>
+            </div>
+            
+
+          <!-- Section Avancement - Design exact de l'image -->
+            <!-- <div class="value-box" *ngIf="c.quantite">
+               <p-tag [value]="c.exportStatus" [severity]="getExportSeverity(c.exportStatus)"
+                      styleClass="px-3 py-1 text-sm border-round">
+                    </p-tag>
+            </div> -->
+
+<div class="value-box2" *ngIf="c.exportStatus">
+  <div class="status-bar"
+       [ngClass]="{
+         'status-bar-exported': c.exportStatus === 'EXPORTED',
+         'status-bar-preparation': c.exportStatus === 'PREPARATION',
+         'status-bar-pending': c.exportStatus === 'EN_ATTENTE',
+         'status-bar-cancelled': c.exportStatus === 'ANNULE'
+       }">
+    
+    <div class="status-line"></div>
+    
+    <div class="status-content">
+      <span class="status-name">{{ c.exportStatus }}</span>
+      <i class="pi status-icon-bar" 
+         [ngClass]="{
+           'pi-check-circle': c.exportStatus === 'EXPORTED',
+           'pi-clock': c.exportStatus === 'PREPARATION',
+           'pi-exclamation-triangle': c.exportStatus === 'EN_ATTENTE',
+           'pi-times-circle': c.exportStatus === 'ANNULE'
+         }"></i>
+    </div>
+  </div>
+</div>
+          </div>
+          
+        </div>
+        
+      
+        
+        <!-- ACTIONS -->
+        <div class="card-actions">
+          <button class="btn-action" 
+                  pButton 
+                  pRipple
+                  icon="pi pi-eye" 
+                  pTooltip="Voir les détails" 
+                  tooltipPosition="top"
+                  [routerLink]="['/pages/detail-commande', c.id]">
+          </button>
+          
+          <button class="btn-action" 
+                  pButton 
+                  pRipple
+                  icon="pi pi-trash"
+                  pTooltip="retour facturation"
+                  tooltipPosition="top"
+                 (click)="askDelete($event, c)">
+          </button>
+          
+          <button class="btn-action" 
+                  pButton 
+                  pRipple
+                 icon="pi pi-info"
+                 (click)="confirmerExport(c.id)"
+                  pTooltip="Export"
+                   tooltipPosition="top"
+>
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+  
+  <p-paginator
+    [rows]="cardRows"
+    [first]="cardFirst"
+    [totalRecords]="cardTotal"
+    [rowsPerPageOptions]="cardRowsOptions"
+    (onPageChange)="onCardPageChange($event)"
+    styleClass="mt-3">
+  </p-paginator>
+</div>
+
+        <!-- ================= /ADDED ================= -->
+
+
+
+        <!-- ===== DIALOGS ===== -->
+
+        <!-- CRUD -->
+        <!-- <p-dialog [(visible)]="dialogVisible" 
+        header="Détails Commande" [modal]="true"
+          [style]="{ width: '760px', maxWidth: '95vw' }" 
+          styleClass="p-fluid"> -->
+              <p-dialog [(visible)]="dialogVisible" 
+          [header]="'EXPORT_COMMANDS.DIALOGS.CRUD_TITLE' | translate" 
+        [modal]="true"
+          [style]="{ width: '760px', maxWidth: '95vw' }" 
+          styleClass="p-fluid">
+          <ng-template pTemplate="content">
+            <div class="grid">
+              <div class="col-12 md:col-5">
+                <p-fieldset legend="Identité" [toggleable]="false" class="mb-3">
+                  <div class="field">
+                    <!-- <label for="numeroCommande">N° Commande</label> -->
+                                 <label for="numeroCommande">{{ 'EXPORT_COMMANDS.DIALOGS.NUMERO_COMMANDE' | translate }}</label>
+                    <input pInputText id="numeroCommande" [(ngModel)]="form.numeroCommande" required />
+                  </div>
+                  <div class="field">
+                    <!-- <label for="description">Description</label> -->
+                                 <label for="description">{{ 'EXPORT_COMMANDS.DIALOGS.DESCRIPTION' | translate }}</label>
+                    <input pInputText id="description" [(ngModel)]="form.description" />
+                  </div>
+                  <div class="field">
+                    <!-- <label>Type du sac</label> -->
+                                 <label>{{ 'EXPORT_COMMANDS.DIALOGS.TYPE_SAC' | translate }}</label>
+                    <!-- <p-dropdown 
+                    [options]="[{label:'Fond V',value:'FOND_V'},{label:'Fond Carré',value:'FOND_CARRE'}]"
+                      optionLabel="label" optionValue="value" 
+                      [(ngModel)]="form.typeSac" 
+                      placeholder="Sélectionner">
+                    </p-dropdown> -->
+                     <p-dropdown 
+                    [options]="[{label:'Fond V',value:'FOND_V'},{label:'Fond Carré',value:'FOND_CARRE'}]"
+                      optionLabel="label" optionValue="value" 
+                      [(ngModel)]="form.typeSac" 
+                       [placeholder]="'EXPORT_COMMANDS.DIALOGS.SELECT_PLACEHOLDER' | translate">
+
+                    </p-dropdown>
+                  </div>
+                </p-fieldset>
+
+                <!-- <p-fieldset 
+                legend="Quantité" 
+                [toggleable]="false"> -->
+                 <p-fieldset 
+                 [legend]="'EXPORT_COMMANDS.DIALOGS.QUANTITY_SECTION' | translate"  
+                [toggleable]="false">
+
+                  <div class="field">
+                    <!-- <label for="quantite">Quantité</label> -->
+                                         <label for="quantite">{{ 'EXPORT_COMMANDS.DIALOGS.QUANTITY' | translate }}</label>
+                    <p-inputNumber inputId="quantite" [(ngModel)]="form.quantite" [min]="0"></p-inputNumber>
+                  </div>
+                </p-fieldset>
+              </div>
+
+              <div class="col-12 md:col-7">
+                <!-- <p-fieldset legend="Dimensions" [toggleable]="false" class="mb-3 dim-fieldset"> -->
+                     <p-fieldset [legend]="'EXPORT_COMMANDS.DIALOGS.DIMENSIONS_SECTION' | translate" 
+                    [toggleable]="false" 
+                    class="mb-3 dim-fieldset">
+                  <div class="grid dim-grid">
+                    <div class="field col-12 sm:col-6">
+                      <!-- <label for="largeur">Largeur (cm)</label> -->
+                                     <label for="largeur">{{ 'EXPORT_COMMANDS.DIALOGS.WIDTH' | translate }}</label>
+                      <p-inputNumber inputId="largeur" [(ngModel)]="form.largeur" [min]="0" [mode]="'decimal'"
+                        [minFractionDigits]="0" [maxFractionDigits]="2" [locale]="'en-US'" [useGrouping]="false"
+                        suffix=" cm" [showButtons]="true" [step]="0.1"></p-inputNumber>
+                    </div>
+                    <div class="field col-12 sm:col-6">
+                      <!-- <label for="longueur">Longueur (cm)</label> -->
+                                     <label for="longueur">{{ 'EXPORT_COMMANDS.DIALOGS.LENGTH' | translate }}</label>
+                      <p-inputNumber inputId="longueur" [(ngModel)]="form.longueur" [min]="0" [mode]="'decimal'"
+                        [minFractionDigits]="0" [maxFractionDigits]="2" [locale]="'en-US'" [useGrouping]="false"
+                        suffix=" cm" [showButtons]="true" [step]="0.1"></p-inputNumber>
+                    </div>
+                    <div class="field col-12 sm:col-6">
+                      <!-- <label for="grammage">Grammage (g/m²)</label> -->
+                                     <label for="grammage">{{ 'EXPORT_COMMANDS.DIALOGS.GRAMMAGE' | translate }}</label>
+                      <p-inputNumber inputId="grammage" [(ngModel)]="form.grammage" [min]="0" [mode]="'decimal'"
+                        [minFractionDigits]="0" [maxFractionDigits]="2" [locale]="'en-US'" [useGrouping]="false"
+                        suffix=" g/m²" [showButtons]="true" [step]="0.1"></p-inputNumber>
+                    </div>
+                    <div class="field col-12 sm:col-6">
+                      <!-- <label for="soufflet">Soufflet (v) — cm</label> -->
+                                     <label for="soufflet">{{ 'EXPORT_COMMANDS.DIALOGS.GUSSET' | translate }}</label>
+                      <p-inputNumber inputId="soufflet" [(ngModel)]="form.soufflet" [min]="0" [mode]="'decimal'"
+                        [minFractionDigits]="0" [maxFractionDigits]="2" [locale]="'en-US'" [useGrouping]="false"
+                        suffix=" cm" [showButtons]="true" [step]="0.1"></p-inputNumber>
+                    </div>
+                  </div>
+                </p-fieldset>
+
+                <p-fieldset legend="Plis" [toggleable]="false">
+                  <div class="grid">
+                    <div class="field col-12 sm:col-6">
+                      <!-- <label>Pli (longueur)</label> -->
+                                     <label>{{ 'EXPORT_COMMANDS.DIALOGS.FOLD_LENGTH' | translate }}</label>
+                      <p-inputNumber [(ngModel)]="form.pliL" [min]="0" [mode]="'decimal'" [minFractionDigits]="0"
+                        [maxFractionDigits]="2" [useGrouping]="false" suffix=" cm" [showButtons]="true"
+                        [step]="0.1"></p-inputNumber>
+                    </div>
+                    <div class="field col-12 sm:col-6">
+                      <!-- <label>Pli (largeur)</label> -->
+                                     <label>{{ 'EXPORT_COMMANDS.DIALOGS.FOLD_WIDTH' | translate }}</label>
+                      <p-inputNumber [(ngModel)]="form.pliW" [min]="0" [mode]="'decimal'" [minFractionDigits]="0"
+                        [maxFractionDigits]="2" [useGrouping]="false" suffix=" cm" [showButtons]="true"
+                        [step]="0.1"></p-inputNumber>
+                    </div>
+                  </div>
+                </p-fieldset>
+              </div>
+            </div>
+          </ng-template>
+
+          <ng-template pTemplate="footer">
+            <div class="flex justify-content-end gap-2 w-full">
+              <!-- <button pButton label="Annuler" icon="pi pi-times" class="p-button-text"
+                (click)="dialogVisible=false"></button> -->
+                    <button pButton 
+              [label]="'EXPORT_COMMANDS.DIALOGS.CANCEL' | translate" 
+                    icon="pi pi-times" 
+                    class="p-button-text"
+                (click)="dialogVisible=false"></button>
+              <!-- <button pButton label="Enregistrer" icon="pi pi-check" class="p-button-text" (click)="save()"></button> -->
+                             <button pButton 
+              [label]="'EXPORT_COMMANDS.DIALOGS.SAVE' | translate" 
+                             icon="pi pi-check" 
+                             class="p-button-text" 
+                             (click)="save()"></button>
+            </div>
+          </ng-template>
+        </p-dialog>
+
+        <!-- SUPPRESSION SIMPLE -->
+        <!-- <p-dialog [(visible)]="deleteDialog" 
+        header="Confirmation" 
+        [modal]="true" 
+        [style]="{ width: '400px' }"> -->
+        <p-dialog [(visible)]="deleteDialog" 
+          [header]="'EXPORT_COMMANDS.DIALOGS.DELETE_TITLE' | translate" 
+          [modal]="true" 
+          [style]="{ width: '400px' }">
+
+          <div class="confirmation-content">
+            <i class="pi pi-exclamation-triangle mr-3" style="font-size: 2rem"></i>
+            <!-- <span>Confirmez-vous la suppression de cette commande ?</span> -->
+                 <span>{{ 'EXPORT_COMMANDS.DIALOGS.DELETE_MESSAGE' | translate }}</span>
+
+          </div>
+          <ng-template pTemplate="footer">
+            <!-- <button pButton label="Non" icon="pi pi-times" class="p-button-text" (click)="deleteDialog=false"></button> -->
+              <button pButton 
+            [label]="'EXPORT_COMMANDS.DIALOGS.NO' | translate" 
+            icon="pi pi-times" 
+            class="p-button-text" 
+            (click)="deleteDialog=false"></button>
+
+            <!-- <button pButton label="Oui" icon="pi pi-check" class="p-button-text" (click)="confirmDelete()"></button> -->
+               <button pButton 
+            [label]="'EXPORT_COMMANDS.DIALOGS.YES' | translate" 
+            icon="pi pi-check" 
+            class="p-button-text" 
+            (click)="confirmDelete()"></button>
+
+          </ng-template>
+        </p-dialog>
+
+        <!-- SUPPRESSION MULTIPLE -->
+        <!-- <p-dialog [(visible)]="deleteManyDialog" 
+        header="Confirmation" 
+        [modal]="true" 
+        [style]="{ width: '400px' }"> -->
+
+        <p-dialog [(visible)]="deleteManyDialog" 
+          [header]="'EXPORT_COMMANDS.DIALOGS.DELETE_TITLE' | translate" 
+          [modal]="true" 
+          [style]="{ width: '400px' }">
+
+          <div class="confirmation-content">
+            <i class="pi pi-exclamation-triangle mr-3" style="font-size: 2rem"></i>
+            <!-- <span>Confirmez-vous la suppression des commandes sélectionnées ?</span> -->
+                 <span>{{ 'EXPORT_COMMANDS.DIALOGS.DELETE_MULTIPLE_MESSAGE' | translate }}</span>
+          </div>
+          <ng-template pTemplate="footer">
+            <!-- <button pButton label="Non" icon="pi pi-times" class="p-button-text"
+              (click)="deleteManyDialog=false"></button> -->
+                  <button pButton 
+            [label]="'EXPORT_COMMANDS.DIALOGS.NO' | translate" 
+            icon="pi pi-times" 
+            class="p-button-text"
+            (click)="deleteManyDialog=false"></button>
+
+
+            <!-- <button pButton label="Oui" icon="pi pi-check" class="p-button-text"
+              (click)="confirmDeleteSelected()"></button> -->
+                  <button pButton 
+            [label]="'EXPORT_COMMANDS.DIALOGS.YES' | translate" 
+            icon="pi pi-check" 
+            class="p-button-text"
+            (click)="confirmDeleteSelected()"></button>
+          </ng-template>
+        </p-dialog>
+      </div>
+    </div>
+
+
+
+    <!-- <p-dialog 
+    header="Mise à jour Export" 
+    [(visible)]="exportDialogVisible" [modal]="true" [closable]="true"
+      [style]="{width: '400px'}"> -->
+         <p-dialog 
+   [header]="'EXPORT_COMMANDS.DIALOGS.EXPORT_UPDATE' | translate"
+    [(visible)]="exportDialogVisible" 
+    [modal]="true" 
+    [closable]="true"
+      [style]="{width: '400px'}">
+
+      <div class="p-fluid">
+        <div class="field">
+          <!-- <label for="status">Statut export</label> -->
+                    <label for="status">{{ 'EXPORT_COMMANDS.DIALOGS.EXPORT_STATUS_LABEL' | translate }}</label>
+
+          <!-- <p-dropdown id="status" 
+          [options]="exportStatusOptions" 
+          appendTo="body" 
+          [(ngModel)]="selectedExportStatus"
+            placeholder="Choisir un statut">
+          </p-dropdown> -->
+           <p-dropdown id="status" 
+          [options]="exportStatusOptions" 
+          appendTo="body" 
+          [(ngModel)]="selectedExportStatus"
+            [placeholder]="'EXPORT_COMMANDS.DIALOGS.CHOOSE_STATUS' | translate">
+          </p-dropdown>
+        </div>
+      </div>
+
+      <ng-template pTemplate="footer">
+        <!-- <button pButton 
+        label="Annuler" 
+        icon="pi pi-times" 
+        class="p-button-text"
+          (click)="exportDialogVisible=false"></button> -->
+          <button pButton 
+      [label]="'EXPORT_COMMANDS.DIALOGS.CANCEL' | translate"
+        icon="pi pi-times" 
+        class="p-button-text"
+          (click)="exportDialogVisible=false"></button>
+       
+       
+          <!-- <button pButton label="Valider" icon="pi pi-check" (click)="validerExport()"
+          [disabled]="!selectedExportStatus"></button> -->
+          <button pButton 
+         [label]="'EXPORT_COMMANDS.DIALOGS.VALIDATE' | translate"
+          icon="pi pi-check" 
+          (click)="validerExport()"
+          [disabled]="!selectedExportStatus"></button>
+
+      </ng-template>
+    </p-dialog>

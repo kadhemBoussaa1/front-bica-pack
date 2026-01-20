@@ -1,0 +1,158 @@
+<ng-container *ngIf="loading">
+    <div class="spinner-overlay">
+        <p-progressSpinner styleClass="w-6rem h-6rem" strokeWidth="2" fill="var(--surface-ground)"
+            animationDuration=".5s"></p-progressSpinner>
+    </div>
+</ng-container>
+
+<!-- ✨ SPLASH SCREEN BICAPACK - DESIGN PREMIUM AVEC ANIMATIONS -->
+<!-- ✨ SPLASH SCREEN BICAPACK - DESIGN PREMIUM AVEC ANIMATIONS -->
+<div class="bicapack-splash" *ngIf="showSplash">
+  <!-- Background avec dégradé sombre + effet de lueur -->
+  <div class="splash-bg">
+    <div class="glow-orb glow-orb-1"></div>
+    <div class="glow-orb glow-orb-2"></div>
+  </div>
+  
+  <div class="splash-content">
+    <!-- Logo avec cercles animés autour (comme l'image) -->
+    <div class="logo-container">
+      <!-- Cercles de chargement animés -->
+      <div class="loading-circle">
+        <div class="circle-segment"></div>
+        <div class="circle-segment"></div>
+        <div class="circle-segment"></div>
+      </div>
+      
+      <!-- Logo Bica Pack centré -->
+      <img src="assets/layout/images/logo-bicapack.png" 
+           alt="Bica Pack" 
+           class="bicapack-logo">
+    </div>
+    
+    
+    <!-- Titre principal avec style identique -->
+    <h1 class="splash-title">
+      <span class="title-white">Bienvenue chez </span>
+      <span class="title-orange">Bica Pack</span>
+    </h1>
+    
+<!-- Sous-titre -->
+    <p class="splash-subtitle">
+      Votre partenaire d'excellence pour des solutions d'emballage<br>
+      innovantes et durables
+    </p>
+    
+    <!-- Barre de chargement avec texte animé -->
+    <div class="loading-bar-container">
+      <div class="loading-bar">
+        <div class="loading-progress" [style.width]="loadingProgress + '%'"></div>
+      </div>
+      <p class="loading-text">Chargement... {{ loadingProgress | number:'1.0-0' }}%</p>
+    </div>
+  </div>
+</div>
+
+
+
+<div class="background-container">
+    <!-- Image floue en arrière-plan COMPLET -->
+    <div class="background-blur">
+         <img src="assets/layout/images/background-auth.webp" alt="Background"  />
+    </div>
+      
+    
+    <!-- Container central avec bordure blanche -->
+    <div class="login-wrapper">
+        <div class="main-container">
+            <!-- Partie gauche : Image nette de l'atelier -->
+            <div class="left-section">
+                <img src="assets/layout/images/autht.webp" alt="Workshop" class="workshop-image" />
+            </div>
+            
+            <!-- Partie droite : Formulaire -->
+            <div class="right-section">
+                <div class="login-card">
+                    <p-toast></p-toast>
+
+                    <!-- Logo Bica Pack en haut à droite -->
+                    <img src="assets/layout/images/bicapack.webp" alt="Bica Pack" class="logo-top-right" />
+
+                    <!-- Formulaire -->
+                    <div class="form-container">
+                       <div class="text-center mb-5">
+    <div class="welcome-title">
+        <div class="welcome-text">Welcome to</div>
+        <div class="brand-text">
+            <span class="b-orange">B</span>ica<span class="p-orange">P</span>ack
+        </div>
+    </div>
+    <span class="subtext">Log in to your account</span>
+</div>
+
+                        <form (ngSubmit)="login()">
+                            <!-- Champ utilisateur -->
+                            <div class="input-wrapper">
+                                <i class="pi pi-user input-icon"></i>
+                                <input id="username" type="text" [(ngModel)]="username" name="username"
+                                    placeholder="user name" pInputText class="input-field" />
+                            </div>
+
+                            <!-- Champ mot de passe -->
+                            <div class="input-wrapper">
+                                <i class="pi pi-lock input-icon"></i>
+                                <p-password id="password" [(ngModel)]="password" name="password" 
+                                    placeholder="password" [toggleMask]="true" [feedback]="false"
+                                    inputStyleClass="input-field"></p-password>
+                            </div>
+
+                            <!-- Options -->
+                            <div class="options-row">
+                                <div class="remember-section">
+                                    <p-checkbox id="rememberme1" [binary]="true"></p-checkbox>
+                                    <label for="rememberme1" class="remember-text">Rmember me</label>
+                                </div>
+                                <a class="forgot-password">forgot password</a>
+                            </div>
+
+                            <!-- Bouton de connexion -->
+                            <button pButton pRipple label="log in" icon="pi pi-arrow-right" 
+                                    iconPos="right" type="submit" class="submit-btn"></button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   <div class="input-wrapper">
+        <label class="input-label" for="password">Password</label>
+        <div class="input-container">
+            <i class="pi pi-lock input-icon"></i>
+            <input id="password" 
+                   [type]="showPassword ? 'text' : 'password'"
+                   [(ngModel)]="password" 
+                   name="password" 
+                   placeholder="Enter your password"
+                   class="input-field" />
+            <button type="button" 
+                    class="toggle-password" 
+                    (click)="togglePasswordVisibility()">
+                <i [class]="showPassword ? 'pi pi-eye-slash' : 'pi pi-eye'"></i>
+            </button>
+        </div>
+    </div>

@@ -1,0 +1,66 @@
+<div class="bag-viewer-container">
+  <!-- Canvas container -->
+  <div class="canvas-wrapper">
+    <canvas #canvas3d class="viewer-canvas"></canvas>
+    
+    <!-- Loading overlay -->
+    <div class="loading-overlay" *ngIf="isLoading">
+      <p-progressSpinner 
+        styleClass="w-4rem h-4rem" 
+        strokeWidth="3" 
+        fill="transparent" 
+        animationDuration=".5s">
+      </p-progressSpinner>
+      <span class="loading-text">Génération du modèle 3D...</span>
+    </div>
+
+    <!-- Error message -->
+    <div class="error-overlay" *ngIf="errorMessage">
+      <i class="pi pi-exclamation-triangle"></i>
+      <span>{{ errorMessage }}</span>
+    </div>
+
+    <!-- Controls overlay -->
+    <div class="viewer-controls">
+      <button 
+        pButton 
+        pRipple 
+        icon="pi pi-refresh" 
+        class="p-button-rounded p-button-text p-button-sm control-btn"
+        pTooltip="Réinitialiser la vue"
+        tooltipPosition="left"
+        (click)="resetCamera()">
+      </button>
+    </div>
+
+    <!-- Info badge -->
+    <div class="viewer-info">
+      <span class="info-badge">
+        <i class="pi pi-info-circle"></i>
+        Cliquez et glissez pour tourner | Molette pour zoomer
+      </span>
+    </div>
+  </div>
+
+  <!-- Dimension display (optional) -->
+  <!-- <div class="dimension-display" *ngIf="dimensions">
+    <div class="dimension-item">
+      <span class="dim-label">Largeur:</span>
+      <span class="dim-value">{{ dimensions.largeur }} cm</span>
+    </div>
+    <div class="dimension-item">
+      <span class="dim-label">Longueur:</span>
+      <span class="dim-value">{{ dimensions.longueur }} cm</span>
+    </div>
+    <div class="dimension-item">
+      <span class="dim-label">Soufflet:</span>
+      <span class="dim-value">{{ dimensions.soufflet }} cm</span>
+    </div>
+    <div class="dimension-item" *ngIf="dimensions.typeSac">
+      <span class="dim-label">Type:</span>
+      <span class="dim-value badge-type">
+        {{ dimensions.typeSac === 'FOND_V' ? 'Fond V' : 'Fond Carré' }}
+      </span>
+    </div>
+  </div> -->
+</div>

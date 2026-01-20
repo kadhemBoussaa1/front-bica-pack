@@ -1,0 +1,1072 @@
+<p-toast></p-toast>
+<p-confirmDialog></p-confirmDialog>
+
+<!-- Spinner de chargement -->
+<ng-container *ngIf="loading">
+  <div class="spinner-overlay">
+    <p-progressSpinner styleClass="w-6rem h-6rem" strokeWidth="2" fill="var(--surface-ground)"
+      animationDuration=".5s"></p-progressSpinner>
+  </div>
+</ng-container>
+
+<div class="content-wrapper bounce-animation glass-container">
+<div class="background-image-wrapper">
+<div class="content-wrapper glass-container">
+<div class="grid detail-commande-page">
+  <div class="col-12">
+     <div class="card-glass px-6 py-6"  *ngIf="!loading && !notFound && commande as c">
+
+    <!-- ========== HEADER  ========== -->
+<div class="modern-header">
+  <div class="header-content-wrapper">
+    
+    <!-- SECTION TITRE & MÉTADONNÉES -->
+    <div class="header-top-section">
+      
+      <!-- PARTIE GAUCHE - Informations principales -->
+      <div class="header-info-group">
+        <div class="header-title-row">
+          <h1 class="main-title">
+            <span class="title-label">Commande</span>
+            <span class="order-number">{{ c.numeroCommande }}</span>
+          </h1>
+          <button pButton icon="pi pi-copy" 
+            class="copy-badge-btn" 
+            (click)="copyNumero()" 
+            pTooltip="Copier le numéro"
+            tooltipPosition="bottom">
+          </button>
+        </div>
+
+        <!-- <p class="header-subtitle">Commande détaillée</p> -->
+        
+        <div class="meta-badges-row">
+          <span class="info-badge">
+            <i class="pi pi-info-circle"></i>
+            {{ c.description || 'Sans description' }}
+          </span>
+          <span class="separator-dot"></span>
+          <span class="quantity-badge">
+            <i class="pi pi-box"></i>
+            Quantité: {{ formatQtyNoGroup(c.quantite) }}
+          </span>
+        </div>
+      </div>
+
+      <!-- PARTIE DROITE - Certifications -->
+      <div class="header-certifications-group">
+        <span class="certifications-label">Certifications</span>
+        <div class="certification-badges">
+          <div class="badge-circle" 
+            pTooltip="FSC Certified" 
+            tooltipPosition="bottom">
+            <img src="assets/layout/images/badge-logo-fsc.png" alt="FSC">
+          </div>
+          <div class="badge-circle" 
+            pTooltip="Recyclable" 
+            tooltipPosition="bottom">
+            <img src="assets/layout/images/badge-logo-recyclage.png" alt="Recyclage">
+          </div>
+          <div class="badge-circle" 
+            pTooltip="Eco-Friendly" 
+            tooltipPosition="bottom">
+            <img src="assets/layout/images/badge-logo-poubelle.png" alt="Eco">
+          </div>
+          <div class="badge-circle" 
+            pTooltip="Quality Certified" 
+            tooltipPosition="bottom">
+            <img src="assets/layout/images/badge-logo-men.png" alt="Quality">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION ACTIONS -->
+    <div class="header-actions-section">
+      
+      <!-- BOUTONS PRINCIPAUX -->
+      <div class="actions-primary-group">
+        <button pButton 
+          icon="pi pi-arrow-left" 
+          label="Retour" 
+          class="btn-back-modern" 
+          (click)="backToList()">
+        </button>
+        <button pButton 
+          icon="pi pi-save" 
+          label="Enregistrer" 
+          class="btn-save-modern" 
+          (click)="saveCommande()">
+        </button>
+      </div>
+
+      <!-- TOGGLE DE VUE -->
+      <div class="view-toggle-modern">
+        <button pButton 
+          [class.active]="viewMode==='details'"
+          icon="pi pi-list" 
+          label="Détails"
+          (click)="switch('details')">
+        </button>
+        <button pButton 
+          *ngIf="c.offreDePrix!==true"
+          [class.active]="viewMode==='production'"
+          icon="pi pi-chart-line" 
+          label="Production"
+          (click)="switch('production')">
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+  <!-- ========== MODE DÉTAILS ========== -->
+  <ng-container *ngIf="viewMode === 'details'">
+    
+    <div class="main-grid-modern">
+      
+      <!-- ===== COLONNE GAUCHE ===== -->
+      <div class="left-column-modern">
+        
+        <!-- GALERIE D'IMAGES  -->
+        <div class="card-modern gallery-card-professional">
+          <div class="gallery-header-professional">
+            <h3 class="card-title-modern">
+              <i class="pi pi-images"></i>
+              Aperçu du produit
+            </h3>
+            <p class="gallery-subtitle">Images haute qualité du produit</p>
+          </div>
+          
+          <div class="gallery-layout-professional">
+            <div class="main-gallery-area">
+              <div class="main-image-container-pro">
+                <ng-container [ngSwitch]="activeImage">
+                  <ng-container *ngSwitchCase="1">
+                    <p-image *ngIf="c.imageSac; else noMainImg" 
+                      [src]="c.imageSac + (cacheBust ? ('?t=' + cacheBust) : '')" 
+                      [preview]="true" 
+                      width="100%"
+                      alt="Face avant">
+                    </p-image>
+                  </ng-container>
+                  <ng-container *ngSwitchCase="2">
+                    <p-image *ngIf="c.imageSac2; else noMainImg" 
+                      [src]="c.imageSac2 + (cacheBust ? ('?t=' + cacheBust) : '')" 
+                      [preview]="true" 
+                      width="100%"
+                      alt="Face arrière">
+                    </p-image>
+                  </ng-container>
+                  <ng-container *ngSwitchCase="3">
+                    <p-image *ngIf="c.imageSac3; else noMainImg" 
+                      [src]="c.imageSac3 + (cacheBust ? ('?t=' + cacheBust) : '')" 
+                      [preview]="true" 
+                      width="100%"
+                      alt="Face droite">
+                    </p-image>
+                  </ng-container>
+                  <ng-container *ngSwitchCase="4">
+                    <p-image *ngIf="c.imageSac4; else noMainImg" 
+                      [src]="c.imageSac4 + (cacheBust ? ('?t=' + cacheBust) : '')" 
+                      [preview]="true" 
+                      width="100%"
+                      alt="Face gauche">
+                    </p-image>
+                  </ng-container>
+                </ng-container>
+                <ng-template #noMainImg>
+                  <div class="empty-main-image-pro">
+                    <i class="pi pi-image"></i>
+                    <p>Aucune image disponible</p>
+                    <span class="empty-hint">Ajoutez une image pour voir un aperçu</span>
+                  </div>
+                </ng-template>
+
+                <div class="image-indicator">
+                  <span class="indicator-text">Vue {{ activeImage }} / 4</span>
+                  <div class="indicator-dots">
+                    <span class="dot" [class.active]="activeImage === 1"></span>
+                    <span class="dot" [class.active]="activeImage === 2"></span>
+                    <span class="dot" [class.active]="activeImage === 3"></span>
+                    <span class="dot" [class.active]="activeImage === 4"></span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="thumbnails-grid-professional">
+                <div class="thumbnail-item-pro" [class.active]="activeImage === 1" (click)="activeImage = 1">
+                  <ng-container *ngIf="c.imageSac; else emptyThumb">
+                    <img [src]="c.imageSac + (cacheBust ? ('?t=' + cacheBust) : '')" alt="Face avant">
+                  </ng-container>
+                  <ng-template #emptyThumb>
+                    <div class="empty-thumb-pro"><i class="pi pi-image"></i></div>
+                  </ng-template>
+                  <div class="thumb-overlay">
+                    <span class="thumb-label">Face avant</span>
+                  </div>
+                  <input #fileInput type="file" accept="image/*" class="hidden" (change)="onPickImage($event, c.id!)" />
+                  <button pButton icon="pi pi-upload" 
+                    class="upload-btn-pro" 
+                    [disabled]="uploading"
+                    (click)="fileInput.click()" 
+                    pTooltip="Modifier l'image">
+                  </button>
+                </div>
+
+                <div class="thumbnail-item-pro" [class.active]="activeImage === 2" (click)="activeImage = 2">
+                  <ng-container *ngIf="c.imageSac2; else emptyThumb2">
+                    <img [src]="c.imageSac2 + (cacheBust ? ('?t=' + cacheBust) : '')" alt="Face arrière">
+                  </ng-container>
+                  <ng-template #emptyThumb2>
+                    <div class="empty-thumb-pro"><i class="pi pi-image"></i></div>
+                  </ng-template>
+                  <div class="thumb-overlay">
+                    <span class="thumb-label">Face arrière</span>
+                  </div>
+                  <input #fileInput2 type="file" accept="image/*" class="hidden" (change)="onPickImage2($event, c.id!)" />
+                  <button pButton icon="pi pi-upload" 
+                    class="upload-btn-pro" 
+                    [disabled]="uploading2"
+                    (click)="fileInput2.click()" 
+                    pTooltip="Modifier l'image">
+                  </button>
+                </div>
+
+                <div class="thumbnail-item-pro" [class.active]="activeImage === 3" (click)="activeImage = 3">
+                  <ng-container *ngIf="c.imageSac3; else emptyThumb3">
+                    <img [src]="c.imageSac3 + (cacheBust ? ('?t=' + cacheBust) : '')" alt="Face droite">
+                  </ng-container>
+                  <ng-template #emptyThumb3>
+                    <div class="empty-thumb-pro"><i class="pi pi-image"></i></div>
+                  </ng-template>
+                  <div class="thumb-overlay">
+                    <span class="thumb-label">Face droite</span>
+                  </div>
+                  <input #fileInput3 type="file" accept="image/*" class="hidden" (change)="onPickImage3($event, c.id!)" />
+                  <button pButton icon="pi pi-upload" 
+                    class="upload-btn-pro" 
+                    [disabled]="uploading3"
+                    (click)="fileInput3.click()" 
+                    pTooltip="Modifier l'image">
+                  </button>
+                </div>
+
+                <div class="thumbnail-item-pro" [class.active]="activeImage === 4" (click)="activeImage = 4">
+                  <ng-container *ngIf="c.imageSac4; else emptyThumb4">
+                    <img [src]="c.imageSac4 + (cacheBust ? ('?t=' + cacheBust) : '')" alt="Face gauche">
+                  </ng-container>
+                  <ng-template #emptyThumb4>
+                    <div class="empty-thumb-pro"><i class="pi pi-image"></i></div>
+                  </ng-template>
+                  <div class="thumb-overlay">
+                    <span class="thumb-label">Face gauche</span>
+                  </div>
+                  <input #fileInput4 type="file" accept="image/*" class="hidden" (change)="onPickImage4($event, c.id!)" />
+                  <button pButton icon="pi pi-upload" 
+                    class="upload-btn-pro" 
+                    [disabled]="uploading4"
+                    (click)="fileInput4.click()" 
+                    pTooltip="Modifier l'image">
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- DÉTAILS & DIMENSIONS -->
+        <div class="card-modern">
+          <h3 class="card-title-modern">
+            <i class="pi pi-cog"></i>
+            Détails & Dimensions
+          </h3>
+
+          <div class="form-grid-modern">
+            <div class="form-field-modern">
+              <label>N° Commande</label>
+              <div class="input-with-copy">
+                <input pInputText [value]="c.numeroCommande" readonly class="input-modern">
+                <button pButton icon="pi pi-copy" class="p-button-text p-button-sm" (click)="copyNumero()"></button>
+              </div>
+            </div>
+
+            <div class="form-field-modern">
+              <label>Client</label>
+              <p-autoComplete 
+                [(ngModel)]="commande.client" 
+                [suggestions]="filteredClient"
+                (completeMethod)="filterClient($event)" 
+                (onDropdownClick)="filterClient($event)"
+                optionLabel="name" 
+                [dropdown]="true" 
+                placeholder="Sélectionner un client"
+                styleClass="autocomplete-modern"
+                [style]="{'width':'100%'}">
+                <ng-template let-client pTemplate="item">
+                  <div class="flex align-items-center gap-2">
+                    <div>{{ client.name }}</div>
+                  </div>
+                </ng-template>
+                <ng-template pTemplate="footer">
+                  <div class="flex align-items-center gap-2 p-2">
+                    <p-button label="Ajouter" size="small" 
+                      *ngIf="user?.role==='OWNER'" 
+                      (onClick)="openNewClient()"
+                      [text]="true" 
+                      icon="pi pi-plus" />
+                  </div>
+                </ng-template>
+              </p-autoComplete>
+            </div>
+          </div>
+
+          <div class="divider-modern"></div>
+
+          <h4 class="section-subtitle-modern">Dimensions du sac</h4>
+          <div class="form-grid-modern three-cols">
+            <div class="form-field-modern">
+              <label>Longueur (L)</label>
+              <p-inputNumber 
+                [(ngModel)]="c.longueur" 
+                (ngModelChange)="recalculatePrices()"
+                [min]="0" 
+                [mode]="'decimal'"
+                [minFractionDigits]="0"
+                [maxFractionDigits]="3" 
+                [useGrouping]="false"
+                suffix=" cm"
+                styleClass="input-modern-number">
+              </p-inputNumber>
+            </div>
+
+            <div class="form-field-modern">
+              <label>Largeur (W)</label>
+              <p-inputNumber 
+                [(ngModel)]="c.largeur" 
+                (ngModelChange)="recalculatePrices()"
+                [min]="0" 
+                [mode]="'decimal'" 
+                [minFractionDigits]="0"
+                [maxFractionDigits]="3" 
+                [locale]="'en-US'" 
+                [useGrouping]="false"
+                suffix=" cm"
+                styleClass="input-modern-number">
+              </p-inputNumber>
+            </div>
+
+            <div class="form-field-modern">
+              <label for="dimG">Grammage</label>
+              <p-inputNumber 
+                [(ngModel)]="c.grammage" 
+                (ngModelChange)="recalculatePrices()"
+                [min]="0" 
+                [mode]="'decimal'"
+                [minFractionDigits]="0"
+                [maxFractionDigits]="3" 
+                 [locale]="'en-US'" 
+                [useGrouping]="false"
+                suffix=" g/m²"
+                styleClass="input-modern-number">
+              </p-inputNumber>
+            </div>
+          </div>
+
+          <div class="divider-modern"></div>
+
+          <h4 class="section-subtitle-modern">Surface</h4>
+          <div class="form-field-modern">
+            <label>Surface (par unité)</label>
+            <input pInputText 
+              [readonly]="true" 
+              [value]="formatNoGroup(surfaceUnitaire(c), 'cm²')" 
+              class="input-modern readonly-input" />
+            <small class="formula-hint">
+              S = (L + <span *ngIf="isFondCarre()">½·v + </span>pliL) × ((W + v) × 2 + pliW)
+            </small>
+          </div>
+
+          <div class="divider-modern"></div>
+
+          <h4 class="section-subtitle-modern">Poids</h4>
+          <div class="form-grid-modern three-cols">
+            <div class="form-field-modern">
+              <label>Par unité</label>
+              <input pInputText 
+                [readonly]="true" 
+                [value]="formatNoGroup(calculPoidsTotal(c), 'g')" 
+                class="input-modern readonly-input" />
+            </div>
+            <div class="form-field-modern">
+              <label>Total Commande</label>
+              <input pInputText 
+                [readonly]="true" 
+                [value]="formatWeightSmart(calculPoidsTotalCommande(c), 3, 3)" 
+                class="input-modern readonly-input" />
+            </div>
+            <div class="form-field-modern">
+              <label>Total + Perte</label>
+              <input pInputText 
+                [readonly]="true" 
+                [value]="formatWeightSmart(calculPoidsTotalCommandeAvecMarge(c,c?.tauxPerte), 3, 3)" 
+                class="input-modern readonly-input" />
+            </div>
+          </div>
+
+          <div class="divider-modern"></div>
+
+          <h4 class="section-subtitle-modern">Prix (€)</h4>
+          <div class="form-grid-modern four-cols">
+            <div class="form-field-modern">
+              <label>Par Kilo</label>
+              <p-inputNumber 
+                [(ngModel)]="c.prixKilo" 
+                (ngModelChange)="recalculatePrices()"
+                [min]="0" 
+                [mode]="'decimal'"
+                [minFractionDigits]="0"
+                [maxFractionDigits]="5" 
+                [locale]="'en-US'"
+                [useGrouping]="false"
+                styleClass="input-modern-number">
+              </p-inputNumber>
+            </div>
+            <div class="form-field-modern">
+              <label>Par Unité</label>
+              <input pInputText 
+                [readonly]="true" 
+                [value]="(c.prixUnitaire ?? 0).toFixed(5)" 
+                class="input-modern readonly-input" />
+            </div>
+            <div class="form-field-modern">
+              <label>Marge (%)</label>
+              <p-inputNumber 
+                [(ngModel)]="c.marge" 
+                (ngModelChange)="recalculatePrices()"
+                [min]="0" 
+                [minFractionDigits]="0"
+                [maxFractionDigits]="5" 
+                [useGrouping]="false"
+                suffix="%"
+                styleClass="input-modern-number">
+              </p-inputNumber>
+            </div>
+            <div class="form-field-modern">
+              <label>Par Unité + Marge</label>
+              <input pInputText 
+                [readonly]="true" 
+                [value]="(c.prixUnitaireAvecMarge ?? 0).toFixed(5)" 
+                class="input-modern readonly-input" />
+            </div>
+            <div class="form-field-modern">
+              <label>Taux de perte (%)</label>
+              <p-inputNumber 
+                [(ngModel)]="c.tauxPerte" 
+                (ngModelChange)="recalculatePrices()"
+                [min]="0" 
+                [minFractionDigits]="0"
+                [maxFractionDigits]="2" 
+                [useGrouping]="false"
+                suffix="%"
+                styleClass="input-modern-number">
+              </p-inputNumber>
+            </div>
+            <div class="form-field-modern">
+              <label>Par Unité + Perte</label>
+              <input pInputText 
+                [readonly]="true" 
+                [value]="(c.prixUnitaireAvecPerte ?? 0).toFixed(5)" 
+                class="input-modern readonly-input" />
+            </div>
+            <div class="form-field-modern span-2">
+              <label>Par Unité + Marge + Perte</label>
+              <input pInputText 
+                [readonly]="true" 
+                [value]="(c.prixUnitaireAvecMargeEtPerte ?? 0).toFixed(5)" 
+                class="input-modern readonly-input price-highlight" />
+            </div>
+          </div>
+
+          <div class="divider-modern"></div>
+
+          <h4 class="section-subtitle-modern">Colles</h4>
+          <div class="form-grid-modern" [class.four-cols]="hasPoigner">
+            <div class="form-field-modern">
+              <label>Colle 1 - Quantité</label>
+              <p-inputNumber 
+                [(ngModel)]="c.colle1Quantite" 
+                (ngModelChange)="recalculatePrices()"
+                [min]="0" 
+                [minFractionDigits]="0"
+                [maxFractionDigits]="0" 
+                [useGrouping]="false"
+                styleClass="input-modern-number">
+              </p-inputNumber>
+            </div>
+            <div class="form-field-modern">
+              <label>Colle 1 - Prix total</label>
+              <p-inputNumber 
+                [(ngModel)]="c.colle1PrixTotal" 
+                (ngModelChange)="recalculatePrices()"
+                [min]="0" 
+                [minFractionDigits]="0"
+                [maxFractionDigits]="2" 
+                [useGrouping]="false"
+                styleClass="input-modern-number">
+              </p-inputNumber>
+            </div>
+
+            <ng-container *ngIf="hasPoigner">
+              <div class="form-field-modern">
+                <label>Colle 2 - Quantité</label>
+                <p-inputNumber 
+                  [(ngModel)]="c.colle2Quantite" 
+                  (ngModelChange)="recalculatePrices()"
+                  [min]="0" 
+                  [minFractionDigits]="0"
+                  [maxFractionDigits]="0" 
+                  [useGrouping]="false"
+                  styleClass="input-modern-number">
+                </p-inputNumber>
+              </div>
+              <div class="form-field-modern">
+                <label>Colle 2 - Prix total</label>
+                <p-inputNumber 
+                  [(ngModel)]="c.colle2PrixTotal" 
+                  (ngModelChange)="recalculatePrices()"
+                  [min]="0" 
+                  [minFractionDigits]="0"
+                  [maxFractionDigits]="2" 
+                  [useGrouping]="false"
+                  styleClass="input-modern-number">
+                </p-inputNumber>
+              </div>
+            </ng-container>
+          </div>
+
+          <div class="divider-modern"></div>
+
+          <h4 class="section-subtitle-modern highlight-title">Prix Client</h4>
+          <div class="form-grid-modern three-cols">
+            <div class="form-field-modern">
+              <label>Nb pièce par colis</label>
+              <p-inputNumber 
+                [(ngModel)]="c.nbPieceColisClient" 
+                [min]="0" 
+                [minFractionDigits]="0"
+                [maxFractionDigits]="0" 
+                [useGrouping]="false"
+                styleClass="input-modern-number">
+              </p-inputNumber>
+            </div>
+            <div class="form-field-modern">
+              <label>Prix Colis Client</label>
+              <p-inputNumber 
+                [(ngModel)]="c.prixColisClient" 
+                [min]="0" 
+                [minFractionDigits]="0"
+                [maxFractionDigits]="4" 
+                [useGrouping]="false"
+                styleClass="input-modern-number">
+              </p-inputNumber>
+            </div>
+            <div class="form-field-modern">
+              <label>Prix Denim Cool</label>
+              <p-inputNumber 
+                [(ngModel)]="c.prixVente" 
+                [min]="0" 
+                [minFractionDigits]="0"
+                [maxFractionDigits]="4" 
+                [useGrouping]="false"
+                styleClass="input-modern-number">
+              </p-inputNumber>
+            </div>
+          </div>
+
+          <div class="divider-modern"></div>
+
+          <h4 class="section-subtitle-modern">Colisage</h4>
+          <div class="colisage-radio-group">
+            <p-radioButton 
+              name="parKilo" 
+              [value]="true" 
+              label="Par Kilo" 
+              [(ngModel)]="c.colisageParkilo">
+            </p-radioButton>
+            <p-radioButton 
+              name="parKilo" 
+              [value]="false" 
+              label="Par Pièce" 
+              [(ngModel)]="c.colisageParkilo">
+            </p-radioButton>
+          </div>
+
+          <div class="form-grid-modern" [class.five-cols]="user?.firstname?.toLowerCase()==='wassim' || user?.firstname?.toLowerCase()==='azer'">
+            <div class="form-field-modern" *ngIf="c.colisageParkilo">
+              <label>Kg Par Colis</label>
+              <p-inputNumber 
+                [(ngModel)]="c.kiloParColis" 
+                [min]="0" 
+                [minFractionDigits]="0"
+                [maxFractionDigits]="4" 
+                [useGrouping]="false"
+                (ngModelChange)="kiloToPiece(c)"
+                styleClass="input-modern-number">
+              </p-inputNumber>
+            </div>
+            <div class="form-field-modern">
+              <label>Nb pièce par colis</label>
+              <p-inputNumber 
+                [(ngModel)]="c.nombreDePieceParColis" 
+                (ngModelChange)="recalculatePrices()"
+                [min]="0" 
+                [minFractionDigits]="0"
+                [maxFractionDigits]="0" 
+                [useGrouping]="false"
+                styleClass="input-modern-number">
+              </p-inputNumber>
+            </div>
+            <div class="form-field-modern">
+              <label>Prix Carton</label>
+              <p-inputNumber 
+                [(ngModel)]="c.prixCarton" 
+                (ngModelChange)="recalculatePrices()"
+                [min]="0" 
+                [minFractionDigits]="0"
+                [maxFractionDigits]="4" 
+                [useGrouping]="false"
+                styleClass="input-modern-number">
+              </p-inputNumber>
+            </div>
+            <div class="form-field-modern">
+              <label>Prix Transport</label>
+              <p-inputNumber 
+                [(ngModel)]="c.prixTransport" 
+                (ngModelChange)="recalculatePrices()"
+                [min]="0" 
+                [minFractionDigits]="0"
+                [maxFractionDigits]="4" 
+                [useGrouping]="false"
+                styleClass="input-modern-number">
+              </p-inputNumber>
+            </div>
+            <div class="form-field-modern">
+              <label>Prix Colis</label>
+              <input pInputText 
+                [readonly]="true" 
+                [value]="(c.prixColis ?? 0) | number:'1.3-3':'fr-FR'" 
+                class="input-modern readonly-input price-highlight" />
+            </div>
+            <div class="form-field-modern" *ngIf="user?.firstname?.toLowerCase()==='wassim' || user?.firstname?.toLowerCase()==='azer'">
+              <label>Marge Colis (%)</label>
+              <p-inputNumber 
+                [(ngModel)]="c.margeColis" 
+                (ngModelChange)="recalculatePrices()"
+                [min]="0" 
+                [minFractionDigits]="0"
+                [maxFractionDigits]="2" 
+                [useGrouping]="false"
+                suffix="%"
+                styleClass="input-modern-number">
+              </p-inputNumber>
+            </div>
+            <div class="form-field-modern">
+              <label>Nombre Colis</label>
+              <input pInputText 
+                [readonly]="true" 
+                [value]="getNombreDeColis(c.quantite,c.nombreDePieceParColis) | number:'1.2-2':'fr-FR'" 
+                class="input-modern readonly-input" />
+            </div>
+          </div>
+
+          <button pButton icon="pi pi-save" label="Enregistrer toutes les modifications" 
+            class="btn-save-full" 
+            (click)="saveCommande()">
+          </button>
+        </div>
+
+        <!-- COULEURS UTILISÉES -->
+        <div class="card-modern">
+          <h3 class="card-title-modern">
+            <i class="pi pi-palette"></i>
+            Couleurs utilisées
+          </h3>
+
+          <p-table [value]="produits" styleClass="modern-table" [responsiveLayout]="'scroll'">
+            <ng-template pTemplate="header">
+              <tr>
+                <th>Couleur</th>
+                <th>Prix (€)</th>
+                <th class="text-center" style="width: 80px;">Actions</th>
+              </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-prod>
+              <tr>
+                <td>
+                  <input pInputText 
+                    [(ngModel)]="prod.nom" 
+                    (blur)="updateProduit(prod)"
+                    class="input-table-modern" 
+                    placeholder="Nom de la couleur" />
+                </td>
+                <td>
+                  <p-inputNumber 
+                    [(ngModel)]="prod.prix" 
+                    [min]="0" 
+                    [minFractionDigits]="0"
+                    [maxFractionDigits]="2"
+                    (onBlur)="updateProduit(prod)"
+                    styleClass="input-table-number-modern">
+                  </p-inputNumber>
+                </td>
+                <td class="text-center">
+                  <button pButton 
+                    icon="pi pi-trash" 
+                    class="p-button-rounded p-button-danger p-button-text p-button-sm"
+                    (click)="confirmDeleteProduit(prod.id)" 
+                    pTooltip="Supprimer">
+                  </button>
+                </td>
+              </tr>
+            </ng-template>
+            <ng-template pTemplate="emptymessage">
+              <tr>
+                <td colspan="3" class="text-center py-4" style="color: #999;">
+                  Aucune couleur ajoutée
+                </td>
+              </tr>
+            </ng-template>
+          </p-table>
+        </div>
+
+        <!-- ROULEAUX UTILISÉS -->
+        <div class="card-modern">
+          <div class="card-header-with-action">
+            <h3 class="card-title-modern">
+              <i class="pi pi-shopping-cart"></i>
+              Rouleaux utilisés
+            </h3>
+            <div class="rouleau-add-group">
+              <p-dropdown 
+                [options]="rouleaux" 
+                [(ngModel)]="formAlloc.rouleauId"
+                optionLabel="reference" 
+                optionValue="id" 
+                [filter]="true" 
+                placeholder="Sélectionner..."
+                [showClear]="true"
+                styleClass="dropdown-modern">
+              </p-dropdown>
+              <p-inputNumber 
+                [(ngModel)]="formAlloc.poids" 
+                [min]="0" 
+                [maxFractionDigits]="3"
+                placeholder="Poids (kg)"
+                styleClass="input-modern-number compact">
+              </p-inputNumber>
+              <button pButton 
+                icon="pi pi-plus" 
+                label="Réserver" 
+                class="btn-add-modern"
+                (click)="reserver(formAlloc.rouleauId, formAlloc.poids)">
+              </button>
+            </div>
+          </div>
+
+          <p-table 
+            [value]="displayedAllocations" 
+            [rows]="8" 
+            [paginator]="true" 
+            [rowsPerPageOptions]="[8,16,32]"
+            responsiveLayout="scroll"
+            styleClass="modern-table">
+            <ng-template pTemplate="header">
+              <tr>
+                <th style="width: 60px;">#</th>
+                <th>Rouleau</th>
+                <th class="text-right">Poids (kg)</th>
+                <th class="text-center" style="width: 80px;">Actions</th>
+              </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-a>
+              <tr>
+                <td>{{ a.id }}</td>
+                <td><strong>{{ a.rouleauId }}</strong></td>
+                <td class="text-right">{{ a.poidsReserve }}</td>
+                <td class="text-center">
+                  <button pButton 
+                    icon="pi pi-trash" 
+                    class="p-button-rounded p-button-danger p-button-text p-button-sm"
+                    (click)="removeAllocation(a)" 
+                    pTooltip="Supprimer">
+                  </button>
+                </td>
+              </tr>
+            </ng-template>
+            <ng-template pTemplate="emptymessage">
+              <tr>
+                <td colspan="4" class="text-center py-4" style="color: #999;">
+                  Aucun rouleau réservé
+                </td>
+              </tr>
+            </ng-template>
+          </p-table>
+        </div>
+      </div>
+
+      <!-- ===== COLONNE DROITE (SIDEBAR) ===== -->
+      <div class="right-column-modern">
+        
+        <!-- STATISTIQUES RAPIDES -->
+        <div class="card-modern stats-card">
+          <h3 class="card-title-modern small">
+            <i class="pi pi-chart-bar"></i>
+            Statistiques rapides
+          </h3>
+          <div class="stats-grid-modern">
+            <div class="stat-box">
+              <div class="stat-label">Soufflet (v)</div>
+              <div class="stat-value">
+                {{ (souffletTmp !== null && souffletTmp !== undefined) ? souffletTmp : (c.soufflet || 0) }} 
+                <span class="stat-unit">cm</span>
+              </div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Longueur (L)</div>
+              <div class="stat-value">
+                {{ c.longueur || 0 }} 
+                <span class="stat-unit">cm</span>
+              </div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Largeur (W)</div>
+              <div class="stat-value">
+                {{ c.largeur || 0 }} 
+                <span class="stat-unit">cm</span>
+              </div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Surface</div>
+              <div class="stat-value small">
+                {{ formatNoGroup(surfaceUnitaire(c), '') }} 
+                <span class="stat-unit">cm²</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- OPTIONS & COMPLÉMENTS -->
+        <div class="card-modern">
+          <h3 class="card-title-modern small">
+            <i class="pi pi-sliders-h"></i>
+            Options & Compléments
+          </h3>
+
+          <div class="option-toggle-item">
+            <div class="option-header">
+              <p-checkbox 
+                [(ngModel)]="hasPoigner" 
+                binary="true" 
+                inputId="chkPoigner"
+                (ngModelChange)="onPoignerChange($event)">
+              </p-checkbox>
+              <label for="chkPoigner" class="option-label">Poignée</label>
+            </div>
+            <div class="option-details" *ngIf="hasPoigner">
+              <div class="form-field-modern">
+                <label>Poids poignée</label>
+                <p-inputNumber 
+                  [(ngModel)]="poidsPoignerTmp" 
+                  (ngModelChange)="recalculatePrices()"
+                  [min]="0" 
+                  [minFractionDigits]="0"
+                  [maxFractionDigits]="6" 
+                  [step]="0.1"
+                  [useGrouping]="false"
+                  suffix=" g"
+                  styleClass="input-modern-number">
+                </p-inputNumber>
+              </div>
+            </div>
+          </div>
+
+          <div class="option-toggle-item">
+            <div class="option-header">
+              <p-checkbox 
+                [(ngModel)]="hasSoufflet" 
+                binary="true" 
+                inputId="chkSoufflet"
+                (onChange)="toggleSoufflet()"
+                (ngModelChange)="onSouffletChange($event)">
+              </p-checkbox>
+              <label for="chkSoufflet" class="option-label">Soufflet</label>
+            </div>
+            <div class="option-details" *ngIf="hasSoufflet">
+              <div class="form-field-modern">
+                <label>Soufflet (v)</label>
+                <p-inputNumber 
+                  [(ngModel)]="souffletTmp" 
+                  (ngModelChange)="recalculatePrices()"
+                  [min]="0" 
+                  [minFractionDigits]="0"
+                  [maxFractionDigits]="6" 
+                  [step]="0.1"
+                  [useGrouping]="false"
+                  suffix=" cm"
+                  styleClass="input-modern-number">
+                </p-inputNumber>
+              </div>
+            </div>
+          </div>
+
+          <div class="divider-modern"></div>
+
+          <div class="form-field-modern">
+            <label>Type du sac</label>
+            <p-tag 
+              [value]="($any(commande)?.typeSac || 'FOND_V') === 'FOND_CARRE' ? 'Fond Carré' : 'Fond V'"
+              [severity]="($any(commande)?.typeSac || 'FOND_V') === 'FOND_CARRE' ? 'warning' : 'info'">
+            </p-tag>
+          </div>
+
+          <div class="divider-modern"></div>
+
+          <h4 class="option-label">Plis</h4>
+          <div class="form-grid-modern two-cols">
+            <div class="form-field-modern">
+              <label>Pli L</label>
+              <p-inputNumber 
+                [(ngModel)]="pliLTmp" 
+                (ngModelChange)="recalculatePrices()"
+                [min]="0" 
+                [minFractionDigits]="0"
+                [maxFractionDigits]="2" 
+                [useGrouping]="false"
+                suffix=" cm"
+                styleClass="input-modern-number">
+              </p-inputNumber>
+            </div>
+            <div class="form-field-modern">
+              <label>Pli W</label>
+              <p-inputNumber 
+                [(ngModel)]="pliWTmp" 
+                (ngModelChange)="recalculatePrices()"
+                [min]="0" 
+                [minFractionDigits]="0"
+                [maxFractionDigits]="2" 
+                [useGrouping]="false"
+                suffix=" cm"
+                styleClass="input-modern-number">
+              </p-inputNumber>
+            </div>
+          </div>
+
+          <div class="form-field-modern">
+            <label>Laize</label>
+            <input pInputText 
+              [readonly]="true" 
+              [value]="formatNoGroup(laizeEffective(commande), 'cm')" 
+              class="input-modern readonly-input" />
+          </div>
+        </div>
+
+        <!-- RÉSUMÉ DES PRIX -->
+        <div class="card-modern price-summary-card">
+          <h3 class="card-title-modern small">
+            <i class="pi pi-money-bill"></i>
+            Résumé des prix
+          </h3>
+          <div class="price-list">
+            <div class="price-item">
+              <span class="price-label">Prix unitaire</span>
+              <span class="price-value">{{ (c.prixUnitaire ?? 0).toFixed(5) }} €</span>
+            </div>
+            <div class="price-item">
+              <span class="price-label">Prix + Marge</span>
+              <span class="price-value">{{ (c.prixUnitaireAvecMarge ?? 0).toFixed(5) }} €</span>
+            </div>
+            <div class="price-item">
+              <span class="price-label">Prix + Perte</span>
+              <span class="price-value">{{ (c.prixUnitaireAvecPerte ?? 0).toFixed(5) }} €</span>
+            </div>
+            <div class="price-item total">
+              <span class="price-label">Prix Unité + Marge + Perte</span>
+              <span class="price-value">{{ (c.prixUnitaireAvecMargeEtPerte ?? 0).toFixed(5) }} €</span>
+            </div>
+            <div class="divider-modern small"></div>
+            <div class="price-item">
+              <span class="price-label">Prix colis</span>
+              <span class="price-value highlight">{{ (c.prixColis ?? 0) | number:'1.3-3':'fr-FR' }} €</span>
+            </div>
+            <div class="price-item">
+              <span class="price-label">Nombre de colis</span>
+              <span class="price-value">{{ getNombreDeColis(c.quantite,c.nombreDePieceParColis) | number:'1.2-2':'fr-FR' }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </ng-container>
+
+  <!-- ========== MODE PRODUCTION ========== -->
+  <ng-container *ngIf="viewMode === 'production' && commande as c">
+    <div id="productionTop"></div>
+    <app-production-card 
+      [commandeId]="c.id!" 
+      [cible]="c.quantite || 0"
+      [nombreDeColis]="getNombreDeColis(c.quantite, c.nombreDePieceParColis)" 
+      [prixColis]="c.prixColis">
+    </app-production-card>
+  </ng-container>
+</div>
+
+<!-- ÉTATS D'ERREUR -->
+<div *ngIf="loading" class="state-message">
+  <i class="pi pi-spin pi-spinner"></i> Chargement en cours...
+</div>
+<div *ngIf="!loading && notFound" class="state-message error">
+  <i class="pi pi-exclamation-triangle"></i> Commande introuvable.
+  <button pButton class="p-button-text" (click)="backToList()">Retour à la liste</button>
+</div>
+
+<!-- DIALOG CLIENT -->
+<p-dialog 
+  [(visible)]="clientDialogCreate" 
+  [style]="{ width: '450px' }" 
+  header="Nouveau Client" 
+  [modal]="true" 
+  [closable]="true"
+  styleClass="modern-dialog">
+  <ng-template pTemplate="content">
+    <div class="form-field-modern">
+      <label>Nom du client</label>
+      <input type="text" 
+        pInputText 
+        [(ngModel)]="client.name" 
+        required 
+        autofocus 
+        class="input-modern"
+        placeholder="Entrez le nom du client" />
+    </div>
+  </ng-template>
+  <ng-template pTemplate="footer">
+    <button pButton label="Annuler" 
+      icon="pi pi-times" 
+      class="p-button-text p-button-secondary"
+      (click)="hideDialogClient()">
+    </button>
+    <button pButton label="Enregistrer" 
+      icon="pi pi-check" 
+      class="p-button-success"
+      (click)="saveClient()">
+    </button>
+  </ng-template>
+</p-dialog>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- FIN DU CODE HTML COMPLET -->

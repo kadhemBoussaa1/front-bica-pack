@@ -1,0 +1,94 @@
+/* ============================= */
+/* PALETTE DE COULEURS */
+/* ============================= */
+$orange-primary: #FF8C42;
+$text-dark: #1F2937;
+$text-gray: #6B7280;
+$white: #FFFFFF;
+
+/* ============================= */
+/* SIDEBAR CONTAINER */
+/* ============================= */
+.sidebar-m {
+  background: transparent !important;
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 0;
+  
+  /* Scrollbar personnalisée */
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 140, 66, 0.3) transparent;
+  
+  &::-webkit-scrollbar {
+    width: 6px;
+  }
+  
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  
+  &::-webkit-scrollbar-thumb {
+    background: rgba(255, 140, 66, 0.3);
+    border-radius: 3px;
+    
+    &:hover {
+      background: rgba(255, 140, 66, 0.5);
+    }
+  }
+}
+
+/* ============================= */
+/* SIDEBAR CONTAINER AMÉLIORÉ */
+/* ============================= */
+.sidebar-m {
+  background: transparent !important;
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 0;
+  
+  /* Scrollbar ultra moderne */
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 140, 66, 0.4) transparent;
+  
+  &::-webkit-scrollbar {
+    width: 5px;
+  }
+  
+  &::-webkit-scrollbar-track {
+    background: transparent;
+    margin: 8px 0;
+  }
+  
+  &::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, 
+      rgba(255, 140, 66, 0.5), 
+      rgba(255, 140, 66, 0.3)
+    );
+    border-radius: 10px;
+    
+    &:hover {
+      background: linear-gradient(180deg, 
+        rgba(255, 140, 66, 0.7), 
+        rgba(255, 140, 66, 0.5)
+      );
+    }
+  }
+
+  /* Animation d'apparition du menu */
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 60px;
+    background: linear-gradient(180deg, 
+      rgba(255, 255, 255, 0.8), 
+      transparent
+    );
+    pointer-events: none;
+    z-index: 10;
+  }
+}

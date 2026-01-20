@@ -1,0 +1,283 @@
+<div class="content-wrapper bounce-animation glass-container">
+<!-- AJOUT : Background Image -->
+<div class="background-image-wrapper">
+<div class="content-wrapper glass-container">
+<div class="grid employe-page ">
+    <div class="col-12">
+
+        <!-- ===== HERO ===== -->
+        <div class="page-hero px-5 py-4">
+            <div class="flex align-items-center justify-content-between flex-wrap gap-3">
+                <div class="flex align-items-center gap-3">
+                    <div class="hero-icon flex align-items-center justify-content-center">
+                        <i class="pi pi-briefcase text-2xl text-white"></i>
+                    </div>
+                    <div>
+                        <h2 class="m-0">Détail employé</h2>
+                        <small class="text-600">Suivi  des commandes en facturations</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    <div class="card-glass px-6 py-6">
+
+
+        
+              <!-- ===== HERO ===== -->
+  <!-- ===== EN-TÊTE DÉTAILS EMPLOYÉ - DESIGN MODERNE ===== -->
+<div class="employee-details-header">
+  <!-- Container principal avec glassmorphism -->
+  <div >
+    
+    <!-- Section supérieure : Photo + Titre -->
+    <div class="header-top-section">
+      <!-- Photo de profil carrée -->
+      <div class="employee-photo-square">
+        <img *ngIf="employee.photo" 
+             [src]="employee.photo" 
+             [alt]="employee.firstname + ' ' + employee.lastname" />
+        <div *ngIf="!employee.photo" class="photo-placeholder">
+          <i class="pi pi-user"></i>
+        </div>
+        <!-- Badge statut en ligne -->
+        <span class="status-badge online"></span>
+      </div>
+      
+      <!-- Informations principales -->
+      <div class="employee-main-info">
+        <div class="title-wrapper">
+          <span class="page-label">Détails Employé</span>
+          <h1 class="employee-name">
+            {{ employee.firstname | uppercase }} {{ employee.lastname | uppercase }}
+          </h1>
+        </div>
+        
+        <!-- Informations de contact -->
+        <div class="contact-info">
+          <div class="info-item job-title">
+            <i class="pi pi-briefcase"></i>
+            <span>{{ employee.jobTitle || 'Poste non défini' }}</span>
+          </div>
+          <div class="info-item phone">
+            <i class="pi pi-phone"></i>
+            <span>{{ employee.phoneNumber || 'N/A' }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Section inférieure : Boutons d'action -->
+    <div class="header-actions">
+      <button pButton 
+              type="button" 
+              icon="pi pi-arrow-left" 
+              label="Retour" 
+              class="btn-secondary btn-return"
+              (click)="goBackToEmploye()">
+      </button>
+      
+      <button pButton 
+              icon="pi pi-save" 
+              label="Enregistrer" 
+              class="btn-primary btn-save"
+              (click)="updateEmployee()">
+      </button>
+    </div>
+  </div>
+</div>
+
+       
+
+        <br>
+
+        <p-toast></p-toast>
+        <p-messages *ngIf="!checkForChanges()" [(value)]="messages" [enableService]="false" [closable]="false" />
+
+    
+
+        <!-- ===== LAYOUT 2 COLONNES : INFOS PERSONNELLES + PROFESSIONNELLES ===== -->
+        <div class="grid-two-columns mb-4">
+            
+            <!-- ===== COLONNE GAUCHE : INFORMATIONS PERSONNELLES ===== -->
+            <div class="card">
+                <h5>
+                    <span class="icon-wrapper">
+                        <i class="pi pi-user"></i>
+                    </span>
+                    Informations Personnelles
+                </h5>
+                <div class="p-fluid flex flex-column gap-3">
+                    <div class="field">
+                        <label htmlFor="firstname2">Prénom</label>
+                        <input pInputText id="firstname2" [(ngModel)]="employee.firstname" type="text" />
+                    </div>
+                    <div class="field">
+                        <label htmlFor="lastname2">Nom</label>
+                        <input pInputText id="lastname2" [(ngModel)]="employee.lastname" type="text" />
+                    </div>
+                    <div class="field">
+                        <label htmlFor="birthDate">Date de naissance</label>
+                        <p-calendar [iconDisplay]="'input'" [showIcon]="true" [autoZIndex]="true" dateFormat="dd/mm/yy"
+                            [(ngModel)]="employee.birthDate" inputId="birthDate" />
+                    </div>
+                    <div class="field">
+                        <label for="gender">Genre</label>
+                        <p-dropdown [options]="genders" [(ngModel)]="employee.gender" optionValue="value"
+                            optionLabel="label" placeholder="Sélectionner un genre" inputId="gender"></p-dropdown>
+                    </div>
+                    <div class="field">
+                        <label htmlFor="cin">Numéro CIN</label>
+                        <input pInputText id="cin" [(ngModel)]="employee.cin" type="text" />
+                    </div>
+                    <div class="field">
+                        <label htmlFor="email">Email</label>
+                        <input pInputText id="email" [(ngModel)]="employee.email" type="email" />
+                    </div>
+                    <div class="field">
+                        <label htmlFor="phoneNumber">Numéro Téléphone</label>
+                        <input pInputText id="phoneNumber" [(ngModel)]="employee.phoneNumber" type="text" />
+                    </div>
+                    <div class="field">
+                        <label htmlFor="address">Adresse</label>
+                        <textarea rows="4" [(ngModel)]="employee.address" pInputTextarea [autoResize]="true"></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== COLONNE DROITE : INFORMATIONS PROFESSIONNELLES ===== -->
+            <div class="card">
+                <h5>
+                    <span class="icon-wrapper">
+                        <i class="pi pi-briefcase"></i>
+                    </span>
+                    Informations Professionnelles
+                </h5>
+                <div class="p-fluid flex flex-column gap-3">
+                    <div class="field">
+                        <label htmlFor="jobTitle">Poste Occupé</label>
+                        <input pInputText id="jobTitle" [(ngModel)]="employee.jobTitle" type="text" />
+                    </div>
+                    <div class="field">
+                        <label htmlFor="matricule">Matricule</label>
+                        <input pInputText id="matricule" [(ngModel)]="employee.matricule" type="text" />
+                    </div>
+                    <div class="field">
+                        <label for="employmentType">Type Contrat</label>
+                        <p-dropdown [options]="types" [(ngModel)]="employee.employmentType" optionLabel="label"
+                            optionValue="value" placeholder="Sélectionner un type" inputId="employmentType"></p-dropdown>
+                    </div>
+                    <div class="grid grid-nogutter gap-2">
+                        <div class="col">
+                            <label for="categorie">Catégorie</label>
+                            <input type="text" pInputText id="categorie" [(ngModel)]="employee.categorie" />
+                        </div>
+                        <div class="col-3">
+                            <label for="echelon">Échelon</label>
+                            <input type="text" pInputText id="echelon" [(ngModel)]="employee.echelon" />
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label htmlFor="department">Département</label>
+                        <input pInputText id="department" [(ngModel)]="employee.department" type="text" />
+                    </div>
+                    <div class="field">
+                        <label htmlFor="salary">Salaire Net</label>
+                        <p-inputNumber [(ngModel)]="employee.salary" suffix=" DT" inputId="salary"
+                            [minFractionDigits]="3" [maxFractionDigits]="3" locale="en-US">
+                        </p-inputNumber>
+                    </div>
+                    <div class="field">
+                        <label htmlFor="hireDate">Date d'embauche</label>
+                        <p-calendar [iconDisplay]="'input'" [showIcon]="true" [autoZIndex]="true" dateFormat="dd/mm/yy"
+                            [(ngModel)]="employee.hireDate" inputId="hireDate" />
+                    </div>
+                    <div class="field">
+                        <label htmlFor="contractEndDate">Date fin de contrat</label>
+                        <p-calendar [iconDisplay]="'input'" [showIcon]="true" [autoZIndex]="true" dateFormat="dd/mm/yy"
+                            [(ngModel)]="employee.contractEndDate" inputId="contractEndDate" />
+                    </div>
+                    <div class="field">
+                        <label htmlFor="socialSecurityNumber">Numéro Sécurité Sociale</label>
+                        <input pInputText id="socialSecurityNumber" [(ngModel)]="employee.socialSecurityNumber" type="text" />
+                    </div>
+                    
+                    <!-- ✅ Checkbox Contrat suspendu -->
+                    <div class="field-checkbox">
+                        <p-checkbox inputId="suspended" [(ngModel)]="employee.suspended" binary="true"></p-checkbox>
+                        <label for="suspended">Contrat suspendu ?</label>
+                    </div>
+
+                    <!-- ✅ Champs conditionnels si suspendu -->
+                    <ng-container *ngIf="employee.suspended">
+                        <div class="field">
+                            <label for="dateSuspension">Date de suspension</label>
+                            <p-calendar inputId="dateSuspension" [(ngModel)]="employee.dateSuspension" 
+                                dateFormat="dd/mm/yy" [showIcon]="true" [autoZIndex]="true">
+                            </p-calendar>
+                        </div>
+                        <div class="field">
+                            <label for="raisonSuspension">Raison de la suspension</label>
+                            <textarea pInputTextarea id="raisonSuspension" [(ngModel)]="employee.raisonSuspension" 
+                                rows="4" autoResize="true" placeholder="Décrivez brièvement la raison..."></textarea>
+                        </div>
+                    </ng-container>
+                </div>
+            </div>
+        </div>
+
+
+
+
+
+        <!-- ===== TABLEAU ABSENCES ===== -->
+   <!-- ===== HISTORIQUE DES ABSENCES ===== -->
+<div class="absence-history-section">
+  <div class="absence-header">
+    <div class="absence-title-wrapper">
+      <div class="icon-badge">
+        <i class="pi pi-calendar"></i>
+      </div>
+      <h3 class="absence-title">Historique des Absences</h3>
+    </div>
+    <div class="absence-count-badge">
+      {{ absences?.length || 0 }} absences
+    </div>
+  </div>
+
+  <div class="absence-list-container">
+    <div class="absence-list">
+      <div *ngIf="absences && absences.length > 0; else noAbsences">
+        <div *ngFor="let a of absences; trackBy: trackByAbsenceId" class="absence-item">
+          <div class="absence-indicator"></div>
+          
+          <div class="absence-content">
+            <div class="absence-top-row">
+              <span class="absence-date-text">{{ a.date | date:'EEEE d MMMM yyyy':'':'fr' }}</span>
+              <span class="absence-type-badge">{{ a.reason || 'AUTRE' }}</span>
+            </div>
+            
+            <div class="absence-bottom-row">
+              <span class="meta-compact">
+                <i class="pi pi-info-circle"></i>
+                {{ a.note || 'Aucune note' }}
+              </span>
+              <span class="meta-compact meta-date">
+                <i class="pi pi-clock"></i>
+                Créé le {{ a.createdAt | date:'d/M/yy, h:mm a':'':'fr' }}
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <ng-template #noAbsences>
+        <div class="absence-empty">
+          <i class="pi pi-calendar-times"></i>
+          <p class="font-semibold">Aucune absence enregistrée</p>
+          <small>Les données s'afficheront ici dès qu'elles seront disponibles.</small>
+        </div>
+      </ng-template>
+    </div>
+  </div>
+</div>

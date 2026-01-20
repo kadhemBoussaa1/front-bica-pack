@@ -1,0 +1,600 @@
+<ng-container *ngIf="loading">
+  <div class="spinner-overlay">
+    <p-progressSpinner styleClass="w-6rem h-6rem" strokeWidth="2" fill="var(--surface-ground)" animationDuration=".5s"></p-progressSpinner>
+  </div>
+</ng-container>
+
+<div class="grid">
+  <div class="col-12">
+    <div class="card p-0">
+
+      <!-- Toast -->
+      <p-toast></p-toast>
+<p-confirmDialog></p-confirmDialog>
+      <!-- ===== HERO ===== -->
+      <div class="page-hero px-5 py-4">
+        <div class="flex align-items-center justify-content-between flex-wrap gap-3">
+          <div class="flex align-items-center gap-3">
+            <div class="hero-icon flex align-items-center justify-content-center">
+              <i class="pi pi-briefcase text-2xl text-white"></i>
+            </div>
+            <div>
+              <h2 class="m-0">Stock Rouleaux</h2>
+              <small class="text-600">Gestion & suivi des Rouleaux</small>
+            </div>
+          </div>
+
+          <div class="kpi-row flex gap-3">
+            <div class="kpi-card">
+              <span class="kpi-value">{{ rows?.length || 0 }}</span>
+              <span class="kpi-label">Total</span>
+            </div>
+            <div class="kpi-card alt" *ngIf="selected?.length">
+              <span class="kpi-value">{{ selected.length }}</span>
+              <span class="kpi-label">Sélection</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== FILTRES ===== -->
+      <div class="filters px-5 py-3">
+        <div class="filters-row">
+          <div class="filters-left">
+            <button pButton pRipple label="Nouveau rouleau" icon="pi pi-plus"
+                    class="p-button-success p-button-sm"
+                    (click)="openNew()"></button>
+
+            <!-- <button pButton pRipple label="Supprimer" icon="pi pi-trash"
+                    class="p-button-danger p-button-sm"
+                    (click)="deleteSelected()"
+                    [disabled]="!selected || !selected.length"></button> -->
+          </div>
+
+          <div class="filters-right">
+            <span class="p-input-icon-left w-full md:w-22rem">
+              <i class="pi pi-search"></i>
+              <input pInputText type="text"
+                     (input)="onGlobalFilter(dt,$event)"
+                     placeholder="Rechercher ....."
+                     class="w-full" />
+            </span>
+            <button pButton pRipple icon="pi pi-times" class="p-button-text p-button-sm"
+                    (click)="onGlobalFilter(dt, { target: { value: '' } })"
+                    aria-label="Effacer la recherche"></button>
+
+            <!-- ================= ADDED: SWITCH TABLE/CARD ================= -->
+            <!-- <div class="ml-2 flex gap-2 view-switch">
+              <button pButton label="Table" icon="pi pi-table"
+                      [ngClass]="{'is-active': viewMode==='table'}"
+                      (click)="toggleView('table')"></button>
+
+              <button pButton label="Card" icon="pi pi-id-card"
+                      [ngClass]="{'is-active': viewMode==='card'}"
+                      (click)="toggleView('card')"></button>
+            </div> -->
+
+            <!-- ================= /ADDED ================= -->
+          </div>
+        </div>
+      </div>
+
+      <!-- ================= ADDED: WRAP TABLE WITH *ngIf ================= -->
+      <ng-container *ngIf="viewMode==='table' || !viewMode">
+      <!-- ===== TABLE ===== -->
+      <div class="table-wrap px-3 pb-4">
+        <p-table #dt
+                 [value]="rows"
+                 [rows]="10"
+                 [paginator]="true"
+                 [rowsPerPageOptions]="rowsPerPageOptions"
+                 [globalFilterFields]="['numeroCommande','quantite','client.name']"
+                 [(selection)]="selected"
+                 selectionMode="multiple"
+                 dataKey="id"
+                 responsiveLayout="scroll"
+                 [rowHover]="true"
+                 styleClass="bica-table is-sticky">
+
+          <!-- Caption -->
+          <ng-template pTemplate="caption">
+            <div class="table-caption">
+              <div class="flex align-items-center gap-2">
+                <i class="pi pi-list text-700"></i>
+                <span class="font-semibold">Liste des rouleaux</span>
+              </div>
+              <div class="text-600 text-sm" *ngIf="selected?.length" aria-live="polite">
+                {{ selected.length }} sélectionnée(s)
+              </div>
+            </div>
+          </ng-template>
+
+          <!-- Header -->
+          <ng-template pTemplate="header">
+            <tr>
+              <th class="th-select">
+                <p-tableHeaderCheckbox></p-tableHeaderCheckbox>
+              </th>
+
+              <!-- N° commande -->
+              <th pSortableColumn="numeroCommande" class="th-num">
+                <div class="th-line">
+                  <span class="th-title">
+                    <i class="pi pi-hashtag"></i>
+                    N° Commande
+                  </span>
+                  <p-sortIcon field="numeroCommande"></p-sortIcon>
+                </div>
+              </th>
+
+              <!-- Quantité -->
+              <th pSortableColumn="quantite" class="th-qty text-right">
+                <div class="th-line is-right">
+                  <span class="th-title">
+                    <i class="pi pi-box"></i>
+                    Quantité
+                  </span>
+                  <p-sortIcon field="quantite"></p-sortIcon>
+                </div>
+              </th>
+              <!-- header -->
+              <th class="th-produced text-right">
+                <div class="th-line is-right">
+                  <span class="th-title"><i class="pi pi-cog"></i> Quantité Produite</span>
+                </div>
+              </th>
+
+              <!-- Poids (non triable) -->
+              <th class="th-weight text-right">
+                <div class="th-line is-right">
+                  <span class="th-title">
+                    <i class="pi pi-weight"></i>
+                    Poids (unité)
+                  </span>
+                </div>
+              </th>
+
+              <!-- Image
+              <th class="th-image">
+                <div class="th-line">
+                  <span class="th-title">Aperçu</span>
+                </div>
+              </th> -->
+
+              <!-- Actions -->
+              <th class="th-actions text-right">
+                <div class="th-line is-right">
+                  <span class="th-title">Actions</span>
+                </div>
+              </th>
+            </tr>
+          </ng-template>
+
+          <!-- Body -->
+          <ng-template pTemplate="body" let-c>
+            <tr>
+              <td class="td-select">
+                <p-tableCheckbox [value]="c"></p-tableCheckbox>
+              </td>
+
+              <!-- N° Commande -->
+              <td class="td-num">
+                <div class="cell-id flex align-items-center gap-3">
+                  <div class="avatar-badge">
+                    <i class="pi pi-ticket"></i>
+                  </div>
+                  <div class="flex flex-column">
+                    <span class="font-medium mono">{{ c.numeroCommande }}</span>
+                    <small class="text-500">ID: {{ c.id }}</small>
+                  </div>
+                </div>
+              </td>
+
+              <!-- Quantité -->
+              <td class="td-qty text-right mono">
+                {{ c.quantite | number:'1.0-0':'fr-FR' }} <!-- CHANGED -->
+              </td>
+
+              <!-- quantité produite -->
+              <td class="td-produced text-right mono">
+                {{ (c.prodTotal || 0) | number:'1.0-0':'fr-FR' }} <!-- CHANGED -->
+              </td>
+
+              <!-- Poids -->
+              <td class="td-weight text-right mono">{{ formatGrams(calculPoidsUnitaireFromRow(c)) }}</td>
+
+              <!-- Image -->
+              <!-- <td class="td-image">
+                <div class="flex align-items-center">
+                  <p-image *ngIf="c.imageSac" [src]="c.imageSac" [preview]="true" alt="image"
+                           width="52" height="52" styleClass="border-round-md"></p-image>
+                  <span *ngIf="!c.imageSac" class="text-400">—</span>
+                </div>
+              </td> -->
+
+              <!-- Actions -->
+              <td class="td-actions text-right">
+                <div class="row-actions flex align-items-center justify-content-end gap-2">
+                 <!-- Bouton Détails -->
+<button pButton pRipple icon="pi pi-eye"
+        class="p-button-rounded p-button-sm p-button-info"
+        pTooltip="Détails"
+        [routerLink]="['/pages/detail-commande', c.id]">
+</button>
+
+<!-- Bouton Production -->
+<button pButton pRipple icon="pi pi-chart-line"
+        class="p-button-rounded p-button-sm p-button-warning"
+        pTooltip="Production"
+        [routerLink]="['/pages/detail-commande', c.id]"
+        [queryParams]="{ view: 'production' }">
+</button>
+
+<!-- Bouton Modifier -->
+<button pButton pRipple icon="pi pi-pencil"
+        class="p-button-rounded p-button-sm p-button-success"
+        (click)="edit(c)"
+        pTooltip="Modifier">
+</button>
+
+<!-- Bouton Supprimer -->
+<button pButton pRipple icon="pi pi-trash"
+        class="p-button-rounded p-button-sm p-button-danger"
+        (click)="askDelete($event, c)"
+        pTooltip="Supprimer">
+</button>
+<!-- ✅ Nouveau bouton Facturer -->
+<button pButton pRipple icon="pi pi-receipt" tooltipPosition="left" 
+        class="p-button-rounded p-button-sm p-button-primary"
+        (click)="confirmerFacturation(c.id)"
+        pTooltip="Facturation">
+</button>
+<!-- ✅ Nouveau bouton Exporter -->
+<!-- <button pButton pRipple icon="pi pi-upload"
+        class="p-button-rounded p-button-sm p-button-secondary"
+        (click)="confirmerExport(c.id)"
+        pTooltip="Exporter">
+</button> -->
+
+
+
+                </div>
+              </td>
+            </tr>
+          </ng-template>
+
+          <!-- Empty -->
+          <ng-template pTemplate="emptymessage">
+            <tr>
+              <td colspan="6" class="text-center py-6">
+                <i class="pi pi-inbox text-400 mr-2"></i> Aucune commande
+              </td>
+            </tr>
+          </ng-template>
+        </p-table>
+      </div>
+      </ng-container>
+      
+      <!-- ================= ADDED: CARD VIEW ================= -->
+      <div class="px-5 pb-4 cards-section" *ngIf="viewMode==='card'">
+        <div class="grid cards-row">
+          <!-- 🔁 pagination côté TS via cardsSlice -->
+          <div class="col-12 sm:col-6 lg:col-4 xl:col-3" *ngFor="let c of cardsSlice; trackBy: trackByRouleauId">
+            <p-card class="cmd-card">
+              <!-- Header visuel + badges -->
+              <ng-template pTemplate="header">
+                <div class="cmd-media">
+                  <!-- ✅ même rendu que le tableau : vignette 52x52 + preview -->
+                  <p-image *ngIf="c.imageSac"
+                          [src]="c.imageSac"
+                          [preview]="false"
+                          alt="image"
+                          
+                          styleClass="border-round-md">
+                  </p-image>
+                  <div *ngIf="!c.imageSac" class="no-img">
+                    <i class="pi pi-image"></i> Aperçu
+                  </div>
+
+                  <!-- badges overlay -->
+                  <div class="cmd-badges">
+                    <span class="chip">{{ c.typeSac === 'FOND_CARRE' ? 'Fond Carré' : 'Fond V' }}</span>
+                    <span class="chip alt">{{ c.grammage | number:'1.0-0':'fr-FR' }} g/m²</span>
+                  </div>
+                </div>
+              </ng-template>
+
+              <!-- Corps -->
+              <div class="cmd-body">
+                <div class="row-top">
+                  <div class="title">
+                    <span class="muted">Commande:</span>
+                    <span class="mono">#{{ c.numeroCommande }}</span>
+                  </div>
+                  <span class="id-pill">ID: {{ c.id }}</span>
+                </div>
+
+                <div class="meta">
+                  <span class="muted">Poids (unité):</span>
+                  <span class="meta-item">
+                    <i class="pi pi-weight"></i>{{ formatGrams(calculPoidsUnitaireFromRow(c)) }}
+                  </span>
+                </div>
+
+                <!-- Progress production -->
+                <div class="progress-wrap" *ngIf="c.quantite">
+                  <div class="progress-row">
+                    <span class="label">Avancement</span>
+                    <span class="value mono">
+                      {{(c.prodTotal || 0) | number:'1.0-0':'fr-FR' }}/{{ c.quantite | number:'1.0-0':'fr-FR' }}
+                    </span>
+                  </div>
+                  <div class="progress">
+                    <div class="bar"
+                        [style.width.%]="((c.prodTotal || 0) / c.quantite) * 100"
+                        [ngClass]="{
+                          'is-green': ((c.prodTotal || 0) / c.quantite) >= 0.5 && ((c.prodTotal || 0) / c.quantite) < 1,
+                          'is-complete': ((c.prodTotal || 0) / c.quantite) >= 1
+                        }">
+                    </div>
+                  </div>
+                  <div class="today" *ngIf="(c.prodToday || 0) > 0">
+                    <i class="pi pi-bolt"></i> {{ (c.prodToday || 0) | number:'1.0-0':'fr-FR' }} aujourd’hui
+                  </div>
+                  
+                  <!-- AJOUTE ICI -->
+                  <div class="card-colisage-row">
+                    <span class="card-colisage-item">
+                      <i class="pi pi-box"></i>
+                      {{ c.nombreDeColis }} colis
+                    </span>
+                    <span class="card-colisage-item">
+                      <i class="pi pi-euro"></i>
+                      {{ c.prixColis | number:'1.2-2':'fr-FR' }} €
+                    </span>
+                  </div>
+                </div>
+
+                <div class="divider"></div>
+
+                <!-- Actions -->
+                <div class="actions">
+                  <button pButton pRipple icon="pi pi-eye" class="p-button-rounded p-button-sm p-button-info" tooltipPosition="top" 
+                          pTooltip="Détails" [routerLink]="['/pages/detail-commande', c.id]"></button>
+                  <button pButton pRipple icon="pi pi-chart-line" class="p-button-rounded p-button-sm p-button-warning"tooltipPosition="top" 
+                          pTooltip="Production" [routerLink]="['/pages/detail-commande', c.id]"
+                          [queryParams]="{ view: 'production' }"></button>
+                  <button pButton pRipple icon="pi pi-pencil" class="p-button-rounded p-button-sm p-button-success"tooltipPosition="top" 
+                          (click)="edit(c)" pTooltip="Modifier"></button>
+                  <button pButton pRipple icon="pi pi-trash" class="p-button-rounded p-button-sm p-button-danger" tooltipPosition="top" 
+                          (click)="askDelete($event, c)" pTooltip="Supprimer"></button>
+                          <button pButton pRipple icon="pi pi-receipt" tooltipPosition="top" 
+        class="p-button-rounded p-button-sm p-button-primary"
+        (click)="confirmerFacturation(c.id)"
+        pTooltip="Facturation">
+</button>
+                          <!-- <button pButton pRipple icon="pi pi-upload"
+        class="p-button-rounded p-button-sm p-button-secondary"
+        (click)="confirmerExport(c.id)" tooltipPosition="top" 
+        pTooltip="Exporter">
+</button> -->
+
+<!-- ✅ Nouveau bouton Facturer -->
+
+                </div>
+              </div>
+            </p-card>
+          </div>
+        </div>
+
+        <!-- ✅ Paginator pour la vue Card -->
+        <p-paginator
+          [rows]="cardRows"
+          [first]="cardFirst"
+          [totalRecords]="cardTotal"
+          [rowsPerPageOptions]="cardRowsOptions"
+          (onPageChange)="onCardPageChange($event)"
+          styleClass="mt-3">
+        </p-paginator>
+      </div>
+
+      <!-- ================= /ADDED ================= -->
+
+    </div>
+
+    <!-- ===== DIALOGS ===== -->
+
+    <!-- CRUD -->
+    <p-dialog [(visible)]="dialogVisible"
+              header="Détails Commande"
+              [modal]="true"
+              [style]="{ width: '760px', maxWidth: '95vw' }"
+              styleClass="p-fluid">
+      <ng-template pTemplate="content">
+        <div class="grid">
+          <div class="col-12 md:col-5">
+            <p-fieldset legend="Identité" [toggleable]="false" class="mb-3">
+              <!-- <div class="field">
+                <label for="numeroCommande">N° Commande</label>
+                <input pInputText id="numeroCommande" [(ngModel)]="form.numeroCommande" required />
+              </div> -->
+               <div class="field">
+                <label for="client">Client</label>
+   <p-autoComplete [(ngModel)]="form.client" [suggestions]="filteredClient"
+                    class="stat-value"
+                    (completeMethod)="filterClient($event)"
+                        (onDropdownClick)="filterClient($event)"
+                        (onLazyLoad)="filterClient($event)" optionLabel="name" [dropdown]="true"
+                        styleClass="my-autocomplete" showEmptyMessage="true" #client1="ngModel" required>
+                        <ng-template let-client pTemplate="item">
+                            <div class="flex align-items-center gap-2">
+                                <div>{{ client.name }}</div>
+                            </div>
+                        </ng-template>
+
+                        <ng-template pTemplate="footer">
+                            <div class="flex align-items-center gap-2">
+                                <p-button label="Ajouter" size="small" 
+                                    (onClick)="openNewClient()" [text]="true" icon="pi pi-plus" />
+                            </div>
+                        </ng-template>
+                    </p-autoComplete>
+              </div>
+              <div class="field">
+                <label for="description">Description</label>
+                <input pInputText id="description" [(ngModel)]="form.description" />
+              </div>
+              <div class="field">
+                <label>Type du sac</label>
+                <p-dropdown
+                  [options]="[{label:'Fond V',value:'FOND_V'},{label:'Fond Carré',value:'FOND_CARRE'}]"
+                  optionLabel="label" optionValue="value"
+                  [(ngModel)]="form.typeSac" placeholder="Sélectionner">
+                </p-dropdown>
+              </div>
+            </p-fieldset>
+
+            <p-fieldset legend="Quantité" [toggleable]="false">
+              <div class="field">
+                <label for="quantite">Quantité</label>
+                <p-inputNumber inputId="quantite" [(ngModel)]="form.quantite" [min]="0"></p-inputNumber>
+              </div>
+            </p-fieldset>
+            <p-fieldset legend="Couleurs / Produits" [toggleable]="false" class="mb-3">
+  <!-- Chips raccourcis -->
+  <div class="flex flex-wrap gap-2 align-items-center mb-2">
+<p-chip label="BRUTE" class="p-chip-warning"
+        [style.cursor]="'pointer'"
+        (click)="form.nombreCouleurs = 0"></p-chip>
+
+<p-chip *ngFor="let c of [1,2,3,4,5]; trackBy: trackByIndex" label="{{c}}" class="p-chip-info"
+        [style.cursor]="'pointer'"
+        (click)="form.nombreCouleurs = c"></p-chip>
+
+  </div>
+
+  <!-- Input manuel -->
+  <div class="field flex align-items-center gap-2">
+    <label for="nombreCouleurs">Nombre de couleurs</label>
+    <p-inputNumber inputId="nombreCouleurs" [(ngModel)]="form.nombreCouleurs"
+                   [min]="0" [showButtons]="true" [step]="1"></p-inputNumber>
+  </div>
+</p-fieldset>
+<div class="field mt-3" *ngIf="user?.firstname?.toLowerCase()==='wassim' || user?.firstname?.toLowerCase()==='azer'">
+  <p-checkbox 
+      inputId="offreDePrix"
+      [(ngModel)]="form.offreDePrix"
+      binary="true">
+  </p-checkbox>
+  <label for="offreDePrix" class="ml-2">Offre de prix</label>
+</div>
+          </div>
+
+          <div class="col-12 md:col-7">
+            <p-fieldset legend="Dimensions" [toggleable]="false" class="mb-3 dim-fieldset">
+              <div class="grid dim-grid">
+                <div class="field col-12 sm:col-6">
+                  <label for="largeur">Largeur (cm)</label>
+                  <p-inputNumber inputId="largeur" [(ngModel)]="form.largeur" [min]="0"
+                                 [mode]="'decimal'" [minFractionDigits]="0" [maxFractionDigits]="2"
+                                 [locale]="'en-US'" [useGrouping]="false" suffix=" cm"
+                                 [showButtons]="true" [step]="0.1"></p-inputNumber>
+                </div>
+                <div class="field col-12 sm:col-6">
+                  <label for="longueur">Longueur (cm)</label>
+                  <p-inputNumber inputId="longueur" [(ngModel)]="form.longueur" [min]="0"
+                                 [mode]="'decimal'" [minFractionDigits]="0" [maxFractionDigits]="2"
+                                 [locale]="'en-US'" [useGrouping]="false" suffix=" cm"
+                                 [showButtons]="true" [step]="0.1"></p-inputNumber>
+                </div>
+                <div class="field col-12 sm:col-6">
+                  <label for="grammage">Grammage (g/m²)</label>
+                  <p-inputNumber inputId="grammage" [(ngModel)]="form.grammage" [min]="0"
+                                 [mode]="'decimal'" [minFractionDigits]="0" [maxFractionDigits]="2"
+                                 [locale]="'en-US'" [useGrouping]="false" suffix=" g/m²"
+                                 [showButtons]="true" [step]="0.1"></p-inputNumber>
+                </div>
+                <div class="field col-12 sm:col-6">
+                  <label for="soufflet">Soufflet (v) — cm</label>
+                  <p-inputNumber inputId="soufflet" [(ngModel)]="form.soufflet" [min]="0"
+                                 [mode]="'decimal'" [minFractionDigits]="0" [maxFractionDigits]="2"
+                                 [locale]="'en-US'" [useGrouping]="false" suffix=" cm"
+                                 [showButtons]="true" [step]="0.1"></p-inputNumber>
+                </div>
+              </div>
+            </p-fieldset>
+
+            <p-fieldset legend="Plis" [toggleable]="false">
+              <div class="grid">
+                <div class="field col-12 sm:col-6">
+                  <label>Pli (longueur)</label>
+                  <p-inputNumber [(ngModel)]="form.pliL" [min]="0" [mode]="'decimal'"
+                                 [minFractionDigits]="0" [maxFractionDigits]="2"
+                                 [useGrouping]="false" suffix=" cm"
+                                 [showButtons]="true" [step]="0.1"></p-inputNumber>
+                </div>
+                <div class="field col-12 sm:col-6">
+                  <label>Pli (largeur)</label>
+                  <p-inputNumber [(ngModel)]="form.pliW" [min]="0" [mode]="'decimal'"
+                                 [minFractionDigits]="0" [maxFractionDigits]="2"
+                                 [useGrouping]="false" suffix=" cm"
+                                 [showButtons]="true" [step]="0.1"></p-inputNumber>
+                </div>
+              </div>
+            </p-fieldset>
+
+
+          </div>
+        </div>
+      </ng-template>
+
+      <ng-template pTemplate="footer">
+        <div class="flex justify-content-end gap-2 w-full">
+          <button pButton label="Annuler" icon="pi pi-times" class="p-button-text" (click)="dialogVisible=false"></button>
+          <button pButton label="Enregistrer" icon="pi pi-check" class="p-button-text" (click)="save()"></button>
+        </div>
+      </ng-template>
+    </p-dialog>
+
+    <!-- SUPPRESSION SIMPLE -->
+    <p-dialog [(visible)]="deleteDialog" header="Confirmation" [modal]="true" [style]="{ width: '400px' }">
+      <div class="confirmation-content">
+        <i class="pi pi-exclamation-triangle mr-3" style="font-size: 2rem"></i>
+        <span>Confirmez-vous la suppression de cette commande ?</span>
+      </div>
+      <ng-template pTemplate="footer">
+        <button pButton label="Non" icon="pi pi-times" class="p-button-text" (click)="deleteDialog=false"></button>
+        <button pButton label="Oui" icon="pi pi-check" class="p-button-text" (click)="confirmDelete()"></button>
+      </ng-template>
+    </p-dialog>
+
+    <!-- SUPPRESSION MULTIPLE -->
+    <p-dialog [(visible)]="deleteManyDialog" header="Confirmation" [modal]="true" [style]="{ width: '400px' }">
+      <div class="confirmation-content">
+        <i class="pi pi-exclamation-triangle mr-3" style="font-size: 2rem"></i>
+        <span>Confirmez-vous la suppression des commandes sélectionnées ?</span>
+      </div>
+      <ng-template pTemplate="footer">
+        <button pButton label="Non" icon="pi pi-times" class="p-button-text" (click)="deleteManyDialog=false"></button>
+        <button pButton label="Oui" icon="pi pi-check" class="p-button-text" (click)="confirmDeleteSelected()"></button>
+      </ng-template>
+    </p-dialog>
+  </div>
+</div>
+
+
+<p-dialog [(visible)]="clientDialogCreate" [style]="{ width: '400px', height: '30%' }" [maximizable]="true"
+    header="Nouveau Client" [modal]="true" class="p-fluid" [closable]="true">
+    <ng-template pTemplate="content">
+        <div class="field">
+            <label for="name">Nom</label>
+            <input type="text" pInputText id="name" [(ngModel)]="client.name" required autofocus />
+        </div>
+    </ng-template>
+
+    <ng-template pTemplate="footer">
+        <button pButton pRipple label="Cancel" icon="pi pi-times" class="p-button-text"
+            (click)="hideDialogClient()"></button>
+        <button pButton pRipple label="Save" icon="pi pi-check" class="p-button-text" (click)="saveClient()"></button>
+    </ng-template>
+</p-dialog>

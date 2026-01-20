@@ -1,0 +1,1747 @@
+/* =========================
+   Background spécifique - Offres de Prix
+   ========================= */
+// ::ng-deep body {
+//      background: url('/assets/layout/images/fscc.webp') no-repeat center center fixed !important;
+//   background-size: cover !important;
+// }
+
+
+:host {
+  display: block;
+  position: relative;
+  min-height: 100vh;
+  
+  // Background layer that covers entire viewport
+  &::before {
+    content: '';
+    position: fixed; // Fixed to viewport
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100vw;
+    height: 100vh;
+    background: url('/assets/layout/images/fscc.webp') no-repeat center center;
+    background-size: cover;
+    background-color: #f8f5f0;
+    background-attachment: scroll; // Changed from 'fixed'
+    z-index: -1;
+    pointer-events: none;
+    
+    // Performance optimizations
+    will-change: transform;
+    transform: translateZ(0); // GPU acceleration
+    contain: strict; // Maximum containment
+  }
+}
+
+// Overlay pour lisibilité
+.bon-de-commande-page {
+  position: relative;
+  min-height: 100vh;
+  
+  &::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: -1;
+    pointer-events: none;
+  }
+}
+
+/* =========================
+   GLASSMORPHISM - Palette Neutre avec Orange
+   ========================= */
+
+:host {
+  --glass-bg: rgba(255, 255, 255, 0.25);
+  --glass-border: rgba(255, 255, 255, 0.18);
+  --glass-shadow: rgba(0, 0, 0, 0.1);
+  --orange-primary: #FF8C42;
+  --orange-hover: #FF7425;
+  --text-dark: #2D2D2D;
+  --text-light: #6B6B6B;
+  --success-glass: rgba(34, 197, 94, 0.85);
+  --warning-glass: rgba(251, 146, 60, 0.85);
+  --danger-glass: rgba(239, 68, 68, 0.85);
+  --info-glass: rgba(59, 130, 246, 0.85);
+}
+
+/* =========================
+   FOND FLOU (Background blur)
+   ========================= */
+.background-blur {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  background: linear-gradient(135deg, #E8E8E8 0%, #FFFFFF 50%, #F5F5F5 100%);
+  
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+      radial-gradient(circle at 20% 30%, rgba(255, 140, 66, 0.15) 0%, transparent 50%),
+      radial-gradient(circle at 80% 70%, rgba(59, 130, 246, 0.1) 0%, transparent 50%);
+    filter: blur(60px);
+  }
+}
+
+/* Container principal avec effet verre */
+.glass-container {
+  position: relative;
+  z-index: 1;
+}
+
+.card-glass {
+  background: rgba(255, 255, 255, 0.6) !important;
+  // backdrop-filter: blur(2px) saturate(180%);
+  // -webkit-backdrop-filter: blur(10px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
+  border-radius: 24px !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08) !important;
+   padding: 1.5rem 1rem !important; /* ✅ Padding horizontal réduit */
+}
+
+
+
+/* =========================
+   Palette & bases
+   ========================= */
+:host{
+  --bica-orange:#F59E0B;
+  --bica-green:#9fb60c;
+  --bica-green-dark:#8d9c2e;
+  --bica-blue:#3B82F6;
+  --bica-red:#DC2626;
+  --bica-teal:#14B8A6;
+  --bica-light:#F3F4F6;
+  --bica-border:var(--surface-border,#E5E7EB);
+  --accent-orange:var(--bica-orange);
+}
+
+
+
+// ============================================
+// PALETTE GLASSMORPHISME - Comme Nouveau Fournisseur
+// ============================================
+$primary-orange: #f59e0b;
+$primary-orange-light: #fbbf24;
+$primary-orange-dark: #d97706;
+$glass-white: rgba(255, 255, 255, 0.85);
+$glass-light: rgba(255, 255, 255, 0.7);
+$glass-section: rgba(248, 250, 252, 0.9);
+$glass-hover: rgba(255, 255, 255, 0.95);
+$border-glass: rgba(226, 232, 240, 0.6);
+$border-glass-hover: rgba(148, 163, 184, 0.4);
+$border-focus: rgba(245, 158, 11, 0.5);
+$text-primary: #1e293b;
+$text-secondary: #475569;
+$text-muted: #94a3b8;
+$shadow-glass: 0 8px 32px rgba(31, 38, 135, 0.15);
+$shadow-inner: inset 0 1px 2px rgba(255, 255, 255, 0.5);
+
+*
+::ng-deep {
+  
+  // ==========================================
+  // CONTAINER DU DIALOG
+  // ==========================================
+  .p-dialog {
+    border-radius: 20px !important;
+    overflow: hidden !important;
+    box-shadow: $shadow-glass !important;
+    background: $glass-white !important;
+    // backdrop-filter: blur(20px) saturate(180%) !important;
+    // -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+    border: 1px solid $border-glass !important;
+  }
+
+  // ==========================================
+  // HEADER DU DIALOG
+  // ==========================================
+  .p-dialog-header {
+    background: linear-gradient(135deg, 
+      rgba(255, 255, 255, 0.95) 0%, 
+      rgba(248, 250, 252, 0.9) 100%) !important;
+    // backdrop-filter: blur(10px) !important;
+    padding: 1.75rem 2rem !important;
+    border-bottom: 1px solid $border-glass !important;
+
+    .p-dialog-title {
+      color: $text-primary !important;
+      font-size: 1.35rem !important;
+      font-weight: 700 !important;
+    }
+
+    // Bouton de fermeture (X) - Orange
+    .p-dialog-header-icon {
+      background: linear-gradient(135deg, $primary-orange 0%, $primary-orange-light 100%) !important;
+      border: none !important;
+      color: white !important;
+      width: 38px !important;
+      height: 38px !important;
+      border-radius: 10px !important;
+      box-shadow: 0 2px 8px rgba(245, 158, 11, 0.3) !important;
+      
+      &:hover {
+        background: linear-gradient(135deg, $primary-orange-dark 0%, $primary-orange) !important;
+        transform: scale(1.05) rotate(90deg) !important;
+      }
+    }
+  }
+
+  // ==========================================
+  // CONTENU DU DIALOG
+  // ==========================================
+  .p-dialog-content {
+    padding: 2rem !important;
+    background: linear-gradient(180deg, 
+      rgba(248, 250, 252, 0.5) 0%, 
+      rgba(241, 245, 249, 0.3) 100%) !important;
+    // backdrop-filter: blur(10px) !important;
+
+    // Labels des champs
+    label {
+      color: $text-secondary !important;
+      font-weight: 500 !important;
+      font-size: 0.8125rem !important;
+      display: block;
+      margin-bottom: 0.375rem !important;
+
+      .text-red-500 {
+        color: #ef4444 !important;
+        margin-left: 0.25rem;
+      }
+    }
+
+    // TOUS LES INPUTS
+    input[type="text"],
+    textarea,
+    .p-inputtext {
+      border: 1px solid $border-glass !important;
+      border-radius: 8px !important;
+      background: $glass-light !important;
+      // backdrop-filter: blur(10px) !important;
+      color: $text-primary !important;
+      padding: 0.5rem 0.75rem !important;
+      transition: all 0.2s ease !important;
+      box-shadow: $shadow-inner !important;
+      
+      &:hover {
+        border-color: $border-glass-hover !important;
+        background: rgba(255, 255, 255, 0.85) !important;
+      }
+      
+      &:focus {
+        border-color: $border-focus !important;
+        box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.1) !important;
+        background: rgba(255, 255, 255, 0.95) !important;
+        outline: none !important;
+      }
+
+      &::placeholder {
+        color: $text-muted !important;
+      }
+    }
+
+    textarea {
+      min-height: 90px;
+      resize: vertical;
+    }
+
+    // ==========================================
+    // CALENDAR (Date picker)
+    // ==========================================
+    .p-calendar {
+      .p-inputtext {
+        padding: 0.5rem 0.75rem !important;
+        border: 1px solid $border-glass !important;
+        border-radius: 8px 0 0 8px !important;
+        background: $glass-light !important;
+
+        &:hover {
+          border-color: $border-glass-hover !important;
+          background: rgba(255, 255, 255, 0.85) !important;
+        }
+
+        &:focus {
+          border-color: $border-focus !important;
+          box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.1) !important;
+          background: rgba(255, 255, 255, 0.95) !important;
+        }
+      }
+
+      .p-datepicker-trigger {
+        background: linear-gradient(135deg, $primary-orange 0%, $primary-orange-light 100%) !important;
+        border: none !important;
+        color: white !important;
+        border-radius: 0 8px 8px 0 !important;
+        transition: all 0.2s ease !important;
+
+        &:hover {
+          background: linear-gradient(135deg, $primary-orange-dark 0%, $primary-orange) !important;
+          transform: scale(1.05) !important;
+        }
+      }
+    }
+
+    // ==========================================
+    // DROPDOWN (Fournisseur)
+    // ==========================================
+    .p-dropdown {
+      border: 1px solid $border-glass !important;
+      border-radius: 8px !important;
+      background: $glass-light !important;
+      // backdrop-filter: blur(10px) !important;
+      transition: all 0.2s ease !important;
+
+      &:hover {
+        border-color: $border-glass-hover !important;
+        background: rgba(255, 255, 255, 0.85) !important;
+      }
+
+      &:focus,
+      &.p-focus {
+        outline: none !important;
+        border-color: $border-focus !important;
+        box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.1) !important;
+        background: rgba(255, 255, 255, 0.95) !important;
+      }
+
+      .p-dropdown-label {
+        padding: 0.5rem 0.75rem !important;
+        color: $text-secondary !important;
+        font-weight: 500 !important;
+      }
+
+      .p-dropdown-trigger {
+        color: $primary-orange !important;
+      }
+    }
+
+    // ==========================================
+    // INPUT NUMBER (dans le tableau)
+    // ==========================================
+    .p-inputnumber {
+      .p-inputtext {
+        text-align: center !important;
+      }
+
+      .p-inputnumber-button {
+        background: $glass-light !important;
+        border-color: $border-glass !important;
+        color: $primary-orange !important;
+
+        &:hover {
+          background: $primary-orange !important;
+          border-color: $primary-orange !important;
+          color: white !important;
+        }
+      }
+    }
+  }
+
+  // ==========================================
+  // SECTION TABLEAU "ARTICLES"
+  // ==========================================
+  .p-dialog-content {
+    .table-glass-wrap {
+      background: $glass-section !important;
+      // backdrop-filter: blur(15px) saturate(180%) !important;
+      border: 1px solid $border-glass !important;
+      border-radius: 12px !important;
+      padding: 1rem !important;
+      margin: 1rem 0 !important;
+      box-shadow: 0 4px 16px rgba(31, 38, 135, 0.08) !important;
+    }
+
+    .glass-table {
+      .th-glass {
+        background: linear-gradient(135deg, 
+          rgba(255, 255, 255, 0.95) 0%, 
+          rgba(248, 250, 252, 0.9) 100%) !important;
+        color: $text-primary !important;
+        font-weight: 600 !important;
+        font-size: 0.8125rem !important;
+        text-transform: uppercase !important;
+        letter-spacing: 0.5px !important;
+        padding: 0.75rem 0.5rem !important;
+        border-bottom: 1px solid $border-glass !important;
+      }
+
+      .tr-glass {
+        transition: all 0.2s ease !important;
+
+        &:hover {
+          background: rgba(248, 250, 252, 0.5) !important;
+        }
+
+        .td-glass {
+          padding: 0.625rem 0.5rem !important;
+          border-bottom: 1px solid rgba(226, 232, 240, 0.3) !important;
+
+          input[type="text"],
+          .p-inputtext {
+            padding: 0.5rem 0.625rem !important;
+            font-size: 0.875rem !important;
+          }
+        }
+      }
+    }
+
+    // Bouton "Add Line" - Orange
+    .p-button-success.p-button-outlined {
+      background: linear-gradient(135deg, $primary-orange 0%, $primary-orange-light 100%) !important;
+      border: none !important;
+      color: white !important;
+      border-radius: 10px !important;
+      padding: 0.625rem 1.5rem !important;
+      font-weight: 600 !important;
+      transition: all 0.2s ease !important;
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.25) !important;
+
+      &:hover {
+        background: linear-gradient(135deg, $primary-orange-dark 0%, $primary-orange) !important;
+        transform: translateY(-2px) !important;
+        box-shadow: 0 6px 16px rgba(245, 158, 11, 0.35) !important;
+      }
+    }
+
+    // Boutons "Delete" - Rouge rond
+    .p-button-danger {
+      background: linear-gradient(135deg, #EF4444 0%, #DC2626 100%) !important;
+      border: none !important;
+      color: white !important;
+      width: 36px !important;
+      height: 36px !important;
+      border-radius: 50% !important;
+      padding: 0 !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      transition: all 0.2s ease !important;
+
+      &:hover {
+        transform: scale(1.1) !important;
+        box-shadow: 0 4px 12px rgba(239, 68, 68, 0.4) !important;
+      }
+
+      .pi {
+        font-size: 14px !important;
+      }
+    }
+  }
+
+
+
+  // ==========================================
+  // FOOTER DU DIALOG
+  // ==========================================
+  .p-dialog-footer {
+    background: linear-gradient(180deg, 
+      rgba(255, 255, 255, 0.9) 0%, 
+      rgba(248, 250, 252, 0.95) 100%) !important;
+    // backdrop-filter: blur(15px) !important;
+    padding: 1.25rem 2rem !important;
+    border-top: 1px solid $border-glass !important;
+    display: flex;
+    gap: 0.625rem;
+    justify-content: flex-end;
+
+    .p-button {
+      padding: 0.625rem 1.5rem !important;
+      border-radius: 10px !important;
+      font-size: 0.875rem !important;
+      font-weight: 600 !important;
+      min-width: 120px !important;
+      transition: all 0.2s ease !important;
+    }
+
+    // Bouton "Save" - Orange
+    .p-button-text:not(:has(.pi-times)) {
+      background: linear-gradient(135deg, $primary-orange 0%, $primary-orange-light 100%) !important;
+      color: white !important;
+      border: none !important;
+      box-shadow: 0 4px 16px rgba(245, 158, 11, 0.3) !important;
+
+      &:hover {
+        background: linear-gradient(135deg, $primary-orange-dark 0%, $primary-orange) !important;
+        transform: translateY(-2px) !important;
+        box-shadow: 0 6px 20px rgba(245, 158, 11, 0.4) !important;
+      }
+
+      &:active {
+        transform: translateY(0) !important;
+      }
+    }
+
+    // Bouton "Cancel" - Glassmorphisme
+    .p-button-text:has(.pi-times) {
+      background: rgba(255, 255, 255, 0.7) !important;
+      // backdrop-filter: blur(10px) !important;
+      color: $text-secondary !important;
+      border: 1px solid $border-glass !important;
+      box-shadow: $shadow-inner !important;
+
+      &:hover {
+        background: $glass-hover !important;
+        transform: translateY(-2px) !important;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08) !important;
+      }
+
+      &:active {
+        transform: translateY(0) !important;
+      }
+    }
+  }
+
+  // ==========================================
+  // MESSAGES D'ERREUR
+  // ==========================================
+  small.ng-dirty.ng-invalid {
+    color: #ef4444 !important;
+    font-weight: 600 !important;
+    font-size: 0.8125rem !important;
+    margin-top: 0.375rem !important;
+    display: block !important;
+  }
+
+  .ng-invalid.ng-dirty {
+    border-color: rgba(239, 68, 68, 0.5) !important;
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1) !important;
+  }
+}
+
+// ==========================================
+// DIALOGUES DE CONFIRMATION (Delete)
+// ==========================================
+::ng-deep {
+  .p-dialog:has(.pi-exclamation-triangle) {
+    .p-dialog-header {
+      background: linear-gradient(180deg, 
+        rgba(254, 242, 242, 0.95) 0%, 
+        rgba(254, 226, 226, 0.9) 100%) !important;
+      border-bottom: 1px solid rgba(254, 202, 202, 0.6) !important;
+    }
+
+    .p-dialog-content {
+      background: linear-gradient(180deg, 
+        rgba(255, 255, 255, 0.95) 0%, 
+        rgba(248, 250, 252, 0.9) 100%) !important;
+      // backdrop-filter: blur(10px) !important;
+      padding: 2rem !important;
+
+      .pi-exclamation-triangle {
+        color: #ef4444 !important;
+        font-size: 2.5rem !important;
+      }
+
+      span {
+        color: $text-secondary !important;
+        font-size: 1rem !important;
+        line-height: 1.6 !important;
+      }
+
+      b {
+        color: #DC2626 !important;
+        font-weight: 700 !important;
+      }
+    }
+
+    .p-dialog-footer {
+      background: linear-gradient(180deg, 
+        rgba(255, 255, 255, 0.9) 0%, 
+        rgba(248, 250, 252, 0.95) 100%) !important;
+      // backdrop-filter: blur(15px) !important;
+      border-top: 1px solid $border-glass !important;
+
+      // Bouton "No"
+      .p-button-text:has(.pi-times) {
+        background: rgba(255, 255, 255, 0.7) !important;
+        // backdrop-filter: blur(10px) !important;
+        color: $text-secondary !important;
+        border: 1px solid $border-glass !important;
+
+        &:hover {
+          background: $glass-hover !important;
+          transform: translateY(-2px) !important;
+          box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08) !important;
+        }
+      }
+
+      // Bouton "Yes" - Danger
+      .p-button-text:has(.pi-check) {
+        background: linear-gradient(135deg, #EF4444 0%, #DC2626 100%) !important;
+        color: white !important;
+        border: none !important;
+        box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3) !important;
+
+        &:hover {
+          background: linear-gradient(135deg, #DC2626 0%, #B91C1C 100%) !important;
+          transform: translateY(-2px) !important;
+          box-shadow: 0 6px 16px rgba(239, 68, 68, 0.4) !important;
+        }
+      }
+    }
+  }
+}
+
+// ==========================================
+// PANELS (Calendar & Dropdown) - APPENDTO BODY
+// ==========================================
+::ng-deep {
+  // Calendar Panel
+  body > .p-datepicker,
+  .p-datepicker {
+    background: rgba(255, 255, 255, 0.98) !important;
+    // backdrop-filter: blur(30px) saturate(180%) !important;
+    // -webkit-backdrop-filter: blur(30px) saturate(180%) !important;
+    border: 1px solid $border-glass !important;
+    border-radius: 16px !important;
+    box-shadow: 0 25px 70px rgba(31, 38, 135, 0.3) !important;
+    z-index: 99999 !important;
+    padding: 1.25rem !important;
+  }
+
+  .p-datepicker .p-datepicker-header {
+    background: linear-gradient(135deg, 
+      rgba(248, 250, 252, 0.9) 0%, 
+      rgba(241, 245, 249, 0.8) 100%) !important;
+    border-bottom: 1px solid $border-glass !important;
+    padding: 0.875rem !important;
+    border-radius: 10px !important;
+    margin-bottom: 0.875rem !important;
+  }
+
+  .p-datepicker .p-datepicker-header button {
+    background: transparent !important;
+    color: $primary-orange !important;
+    border: none !important;
+
+    &:hover {
+      background: rgba(245, 158, 11, 0.15) !important;
+    }
+  }
+
+  .p-datepicker .p-datepicker-calendar td > span {
+    border-radius: 8px !important;
+    transition: all 0.2s ease !important;
+
+    &:hover {
+      background: rgba(245, 158, 11, 0.15) !important;
+      color: $primary-orange !important;
+    }
+  }
+
+  .p-datepicker .p-datepicker-calendar td > span.p-highlight {
+    background: linear-gradient(135deg, $primary-orange 0%, $primary-orange-light 100%) !important;
+    color: white !important;
+    box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3) !important;
+  }
+
+  // Dropdown Panel
+  body > .p-dropdown-panel,
+  .p-dropdown-panel {
+    background: rgba(255, 255, 255, 0.98) !important;
+    // backdrop-filter: blur(30px) saturate(180%) !important;
+    // -webkit-backdrop-filter: blur(30px) saturate(180%) !important;
+    border: 1px solid $border-glass !important;
+    border-radius: 16px !important;
+    box-shadow: 0 25px 70px rgba(31, 38, 135, 0.3) !important;
+    z-index: 99999 !important;
+    padding: 0.75rem !important;
+  }
+
+  .p-dropdown-panel .p-dropdown-header {
+    background: linear-gradient(135deg, 
+      rgba(248, 250, 252, 0.9) 0%, 
+      rgba(241, 245, 249, 0.8) 100%) !important;
+    border-bottom: 1px solid $border-glass !important;
+    padding: 0.75rem !important;
+    border-radius: 10px !important;
+    margin-bottom: 0.5rem !important;
+  }
+
+  .p-dropdown-panel .p-dropdown-item {
+    border-radius: 8px !important;
+    transition: all 0.2s ease !important;
+
+    &:hover {
+      background: rgba(245, 158, 11, 0.15) !important;
+      color: $primary-orange !important;
+    }
+  }
+
+  .p-dropdown-panel .p-dropdown-item.p-highlight {
+    background: linear-gradient(135deg, $primary-orange 0%, $primary-orange-light 100%) !important;
+    color: white !important;
+    box-shadow: 0 4px 12px rgba(245, 158, 11, 0.25) !important;
+  }
+}
+
+// ==========================================
+// RESPONSIVE
+// ==========================================
+@media (max-width: 768px) {
+  ::ng-deep {
+    .p-dialog-header {
+      padding: 1.5rem !important;
+      
+      .p-dialog-title {
+        font-size: 1.2rem !important;
+      }
+
+      .p-dialog-header-icon {
+        width: 36px !important;
+        height: 36px !important;
+      }
+    }
+
+    .p-dialog-content {
+      padding: 1.5rem !important;
+
+      .table-glass-wrap {
+        overflow-x: auto !important;
+      }
+    }
+
+    .p-dialog-footer {
+      padding: 1rem 1.5rem !important;
+      flex-direction: column !important;
+
+      .p-button {
+        width: 100% !important;
+        min-width: 100% !important;
+      }
+    }
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ==========================================
+   SCROLLBAR DANS LE TABLEAU - SOLUTION PROFESSIONNELLE
+   ========================================== */
+
+::ng-deep {
+  // Wrapper du tableau avec scrollbar
+  .table-scrollable {
+    max-height: 400px !important; // Hauteur maximale avant scrollbar
+    overflow-y: auto !important; // Scrollbar verticale si nécessaire
+    overflow-x: hidden !important; // Pas de scroll horizontal
+    position: relative !important;
+    
+    // Scrollbar personnalisée (style moderne)
+    &::-webkit-scrollbar {
+      width: 8px !important;
+    }
+    
+    &::-webkit-scrollbar-track {
+      background: rgba(241, 245, 249, 0.5) !important;
+      border-radius: 10px !important;
+    }
+    
+    &::-webkit-scrollbar-thumb {
+      background: linear-gradient(135deg, 
+        rgba(245, 158, 11, 0.6) 0%, 
+        rgba(251, 191, 36, 0.5) 100%) !important;
+      border-radius: 10px !important;
+      transition: all 0.3s ease !important;
+      
+      &:hover {
+        background: linear-gradient(135deg, 
+          rgba(245, 158, 11, 0.8) 0%, 
+          rgba(251, 191, 36, 0.7) 100%) !important;
+      }
+    }
+    
+    // Pour Firefox
+    scrollbar-width: thin !important;
+    scrollbar-color: rgba(245, 158, 11, 0.6) rgba(241, 245, 249, 0.5) !important;
+  }
+
+  // Le tableau lui-même doit avoir une largeur fixe
+  .table-scrollable .p-datatable-wrapper {
+    overflow: visible !important; // Important pour éviter double scrollbar
+  }
+
+  // Header fixe pendant le scroll
+  .table-scrollable .p-datatable-thead > tr > th {
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 10 !important;
+    background: linear-gradient(135deg, 
+      rgba(255, 255, 255, 0.95) 0%, 
+      rgba(248, 250, 252, 0.9) 100%) !important;
+    backdrop-filter: blur(10px) !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08) !important;
+  }
+}
+
+
+
+/* ==========================================
+   AMÉLIORATIONS TABLEAU AVEC SCROLLBAR
+   ========================================== */
+
+::ng-deep {
+  .p-dialog-content {
+    // Le dialog content doit aussi scroller si nécessaire
+    max-height: calc(90vh - 200px) !important;
+    overflow-y: auto !important;
+    
+    // Scrollbar personnalisée pour le dialog
+    &::-webkit-scrollbar {
+      width: 10px !important;
+    }
+    
+    &::-webkit-scrollbar-track {
+      background: rgba(248, 250, 252, 0.5) !important;
+      border-radius: 10px !important;
+    }
+    
+    &::-webkit-scrollbar-thumb {
+      background: linear-gradient(135deg, 
+        rgba(203, 213, 225, 0.8) 0%, 
+        rgba(148, 163, 184, 0.7) 100%) !important;
+      border-radius: 10px !important;
+      
+      &:hover {
+        background: linear-gradient(135deg, 
+          rgba(148, 163, 184, 0.9) 0%, 
+          rgba(100, 116, 139, 0.8) 100%) !important;
+      }
+    }
+  }
+
+  // Tableau - Éviter que les colonnes se réduisent trop
+  .table-scrollable {
+    .p-datatable-table {
+      min-width: 100% !important;
+      table-layout: fixed !important; // Colonnes de taille fixe
+    }
+    
+    // Colonnes avec largeurs spécifiques
+    .th-glass,
+    .td-glass {
+      &:nth-child(1) { width: 200px !important; } // Designation
+      &:nth-child(2) { width: 120px !important; } // Grammage
+      &:nth-child(3) { width: 120px !important; } // Laize
+      &:nth-child(4) { width: 120px !important; } // Poids
+      &:nth-child(5) { width: 120px !important; } // Quantity
+      &:nth-child(6) { width: 120px !important; } // Unit Price
+      &:nth-child(7) { width: 120px !important; } // Total HT
+      &:nth-child(8) { width: 120px !important; } // Total TTC
+      &:nth-child(9) { width: 80px !important; }  // Actions
+    }
+  }
+
+  // Animation smooth pour le scroll
+  .table-scrollable {
+    scroll-behavior: smooth !important;
+  }
+
+  // Indicateur visuel quand il y a plus de contenu en bas
+  .table-scrollable::after {
+    content: '';
+    position: sticky;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 20px;
+    background: linear-gradient(to bottom, 
+      transparent 0%, 
+      rgba(248, 250, 252, 0.9) 100%);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  // Afficher l'indicateur si pas complètement scrollé en bas
+  .table-scrollable:not(:hover)::after {
+    opacity: 1;
+  }
+}
+
+/* ==========================================
+   RESPONSIVE - Tableau scrollable sur mobile
+   ========================================== */
+
+@media (max-width: 768px) {
+  ::ng-deep {
+    .table-scrollable {
+      max-height: 350px !important; // Moins de hauteur sur mobile
+    }
+    
+    // Sur mobile, permettre scroll horizontal aussi
+    .table-scrollable {
+      overflow-x: auto !important;
+    }
+    
+    // Colonnes plus étroites sur mobile
+    .table-scrollable .th-glass,
+    .table-scrollable .td-glass {
+      min-width: 100px !important;
+      width: auto !important;
+    }
+  }
+}
+
+@media (max-width: 576px) {
+  ::ng-deep {
+    .table-scrollable {
+      max-height: 300px !important;
+    }
+  }
+}
+
+
+/* ==========================================
+   FIX Z-INDEX DIALOG - Position au-dessus de tout
+   ========================================== */
+
+// Dialog principal - Doit être au-dessus du sidebar/topbar
+::ng-deep {
+  // Container du dialog (mask + dialog)
+  .p-dialog-mask {
+    z-index: 9999 !important; // Au-dessus de tout
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    
+    // Overlay sombre derrière le dialog
+    background: rgba(0, 0, 0, 0.4) !important;
+    backdrop-filter: blur(4px) !important;
+    -webkit-backdrop-filter: blur(4px) !important;
+  }
+
+  // Dialog lui-même
+  .p-dialog {
+    z-index: 10000 !important; // Encore plus haut
+    position: fixed !important;
+    
+    // Centrage parfait
+   top: 55% !important;
+  left: 50% !important;
+    transform: translate(-50%, -50%) !important;
+    
+      // ✅ Marge pour éviter le sidebar
+  margin-left: 140px !important; // Ajuste selon la largeur de ton sidebar
+
+    // Empêcher le débordement
+    max-height: 90vh !important;
+    max-width: 95vw !important;
+    overflow: auto !important;
+  }
+
+  // Content scrollable si trop grand
+  .p-dialog-content {
+    max-height: calc(90vh - 120px) !important;
+    overflow-y: auto !important;
+  }
+
+}
+
+
+/* ==========================================
+   DROPDOWN FOOTER - Bouton Ajouter Fournisseur GRIS CLAIR
+   ========================================== */
+
+::ng-deep {
+  // Footer personnalisé du dropdown
+  .p-dropdown-footer-custom {
+    padding: 0.75rem !important;
+    border-top: 1px solid rgba(226, 232, 240, 0.6) !important;
+    background: linear-gradient(180deg, 
+      rgba(248, 250, 252, 0.9) 0%, 
+      rgba(241, 245, 249, 0.95) 100%) !important;
+    margin-top: 0.5rem !important;
+  }
+
+  // Bouton "Ajouter nouveau fournisseur" - STYLE GRIS CLAIR
+  .p-dropdown-footer-custom .p-button {
+    // Couleurs grises claires
+    background: linear-gradient(135deg, 
+      rgba(226, 232, 240, 0.95) 0%, 
+      rgba(203, 213, 225, 0.9) 100%) !important;
+    
+    border: 1px solid rgba(148, 163, 184, 0.4) !important;
+    color: #475569 !important; // Texte gris foncé pour contraste
+    
+    border-radius: 10px !important;
+    padding: 0.625rem 1rem !important;
+    font-size: 0.875rem !important;
+    font-weight: 600 !important;
+    
+    box-shadow: 
+      0 2px 8px rgba(100, 116, 139, 0.15),
+      inset 0 1px 0 rgba(255, 255, 255, 0.5) !important;
+    
+    transition: all 0.2s ease !important;
+    
+    // Icône grise
+    .pi {
+      color: #64748b !important;
+    }
+
+    // Hover - Gris un peu plus foncé
+    &:hover {
+      background: linear-gradient(135deg, 
+        rgba(203, 213, 225, 0.95) 0%, 
+        rgba(186, 197, 211, 0.9) 100%) !important;
+      
+      border-color: rgba(100, 116, 139, 0.5) !important;
+      color: #334155 !important;
+      
+      transform: translateY(-1px) !important;
+      box-shadow: 
+        0 4px 12px rgba(100, 116, 139, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.6) !important;
+
+      .pi {
+        color: #475569 !important;
+      }
+    }
+
+    // Active/Click
+    &:active {
+      transform: translateY(0) !important;
+      box-shadow: 
+        0 1px 4px rgba(100, 116, 139, 0.15),
+        inset 0 1px 2px rgba(0, 0, 0, 0.1) !important;
+    }
+
+    // Focus
+    &:focus {
+      outline: none !important;
+      box-shadow: 
+        0 0 0 3px rgba(148, 163, 184, 0.3),
+        0 2px 8px rgba(100, 116, 139, 0.15) !important;
+    }
+  }
+}
+
+.status-shipped {
+  background: linear-gradient(135deg, #34d399 0%, #10b981 100%);
+  color: #064e3b;
+  box-shadow: 0 2px 8px rgba(52, 211, 153, 0.3);
+  
+  &:hover {
+    box-shadow: 0 4px 12px rgba(52, 211, 153, 0.5);
+    transform: translateY(-1px);
+  }
+}
+
+/* Alternative style with icons (optional) */
+.status-badge-with-icon {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  
+  &::before {
+    font-family: 'primeicons';
+    font-size: 0.9rem;
+  }
+  
+  &.status-approved::before {
+    content: '\e924'; // pi-clock
+  }
+  
+  &.status-shipped::before {
+    content: '\e909'; // pi-check-circle
+  }
+}
+
+/* Responsive adjustments */
+@media screen and (max-width: 768px) {
+  .status-badge {
+    padding: 0.3rem 0.7rem;
+    font-size: 0.75rem;
+  }
+}
+
+/* Input suffix unit labels */
+.relative {
+  position: relative;
+  
+  ::ng-deep {
+    .p-inputnumber {
+      width: 100%;
+      
+      .p-inputnumber-input {
+        padding-right: 35px !important;
+      }
+    }
+  }
+}
+
+.input-suffix-unit {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.875rem;
+  color: #6b7280;
+  font-weight: 600;
+  pointer-events: none;
+  z-index: 10;
+  user-select: none;
+}
+
+
+
+// ============================================
+// ALTERNATIVE STYLE "STRIPE-LIKE"
+// ============================================
+
+// ============================================
+// VERSION ULTRA-COMPACTE
+// ============================================
+
+.total-commands-glass {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  
+  background: rgba(255, 255, 255, 0.35);
+  backdrop-filter: blur(10px) saturate(180%);
+  -webkit-backdrop-filter: blur(10px) saturate(180%);
+  
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 12px;
+  
+  padding: 0.5rem 0.875rem;
+  
+  box-shadow: 0 2px 12px rgba(31, 38, 135, 0.1);
+  
+  transition: all 0.2s ease;
+  
+  &:hover {
+    background: rgba(255, 255, 255, 0.45);
+    box-shadow: 0 4px 16px rgba(31, 38, 135, 0.15);
+    transform: translateY(-1px);
+  }
+}
+
+.commands-icon-glass {
+  width: 36px;
+  height: 36px;
+  
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  
+  background: linear-gradient(135deg, #FF8C42 0%, #FF7425 100%);
+  border-radius: 10px;
+  
+  box-shadow: 0 2px 8px rgba(255, 140, 66, 0.25);
+  
+  i {
+    font-size: 1rem;
+    color: white;
+  }
+}
+
+.commands-info-glass {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.commands-label-glass {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: rgba(45, 45, 45, 0.65);
+  white-space: nowrap;
+}
+
+.commands-count-glass {
+  font-size: 1.375rem;
+  font-weight: 900;
+  color: #2D2D2D;
+  line-height: 1;
+  
+  background: linear-gradient(135deg, #FF8C42 0%, #FF7425 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+
+
+
+
+
+
+
+
+
+::ng-deep {
+  .p-dialog-content {
+    // Layout horizontal - 3 colonnes égales
+    .formgrid.grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr); // 3 colonnes égales
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+      
+      // Sur mobile, les colonnes passent en vertical
+      @media (max-width: 768px) {
+        grid-template-columns: 1fr; // Une colonne sur mobile
+        gap: 1rem;
+      }
+      
+      .field {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+        
+        label {
+          font-weight: 600 !important;
+          color: $text-secondary !important;
+          font-size: 0.875rem !important;
+          margin-bottom: 0.5rem !important;
+          display: block;
+          white-space: nowrap; // Empêche le label de se casser
+        }
+        
+        // Calendriers et Dropdown - même hauteur
+        .p-calendar,
+        .p-dropdown {
+          width: 100% !important;
+          
+          .p-inputtext {
+            width: 100% !important;
+          }
+        }
+      }
+    }
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ============================================
+   FORMULAIRE MODERNE - 3 COLONNES ALIGNÉES
+   ============================================ */
+
+::ng-deep {
+  .p-dialog-content {
+    
+    // Conteneur de la ligne moderne - 3 colonnes égales
+    .form-row-modern {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr); // 3 colonnes égales
+      gap: 1.75rem;
+      margin-bottom: 2.5rem;
+      padding: 0 0.5rem;
+      
+      // Responsive - Sur tablette (2 colonnes)
+      @media (max-width: 1024px) {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+      }
+      
+      // Responsive - Sur mobile (1 colonne)
+      @media (max-width: 768px) {
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+      }
+    }
+
+    // Chaque champ moderne
+    .form-field-modern {
+      display: flex;
+      flex-direction: column;
+      gap: 0.625rem;
+      position: relative;
+    }
+
+    // Labels modernes avec icône
+    .form-label-modern {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      
+      font-size: 0.875rem !important;
+      font-weight: 600 !important;
+      color: #334155 !important;
+      letter-spacing: 0.3px;
+      margin-bottom: 0 !important;
+      
+      .label-icon {
+        font-size: 1rem;
+        color: #F59E0B;
+      }
+      
+      .required-star {
+        color: #EF4444;
+        margin-left: 0.25rem;
+        font-weight: 700;
+      }
+    }
+
+    // ==========================================
+    // CALENDARS - Style moderne unifié
+    // ==========================================
+    .calendar-modern {
+      .p-calendar {
+        width: 100% !important;
+      }
+      
+      .p-inputtext {
+        width: 100% !important;
+        height: 44px !important;
+        padding: 0.625rem 1rem !important;
+        
+        background: rgba(255, 255, 255, 0.75) !important;
+        backdrop-filter: blur(10px) !important;
+        
+        border: 2px solid rgba(226, 232, 240, 0.8) !important;
+        border-radius: 12px !important;
+        
+        font-size: 0.9375rem !important;
+        color: #1e293b !important;
+        font-weight: 500 !important;
+        
+        transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
+        
+        box-shadow: 
+          0 2px 8px rgba(0, 0, 0, 0.04),
+          inset 0 1px 2px rgba(255, 255, 255, 0.5) !important;
+        
+        &::placeholder {
+          color: #94a3b8 !important;
+          font-weight: 400 !important;
+        }
+        
+        &:hover {
+          border-color: rgba(245, 158, 11, 0.4) !important;
+          background: rgba(255, 255, 255, 0.85) !important;
+          box-shadow: 
+            0 4px 12px rgba(0, 0, 0, 0.06),
+            inset 0 1px 2px rgba(255, 255, 255, 0.6) !important;
+        }
+        
+        &:focus {
+          border-color: #F59E0B !important;
+          background: rgba(255, 255, 255, 0.95) !important;
+          box-shadow: 
+            0 0 0 4px rgba(245, 158, 11, 0.12),
+            0 4px 16px rgba(245, 158, 11, 0.15) !important;
+          outline: none !important;
+        }
+      }
+      
+      .p-datepicker-trigger {
+        background: linear-gradient(135deg, #F59E0B 0%, #F97316 100%) !important;
+        border: none !important;
+        color: white !important;
+        
+        width: 44px !important;
+        height: 44px !important;
+        border-radius: 0 12px 12px 0 !important;
+        
+        transition: all 0.25s ease !important;
+        
+        box-shadow: 
+          0 2px 8px rgba(245, 158, 11, 0.25),
+          inset 0 1px 0 rgba(255, 255, 255, 0.2) !important;
+        
+        &:hover {
+          background: linear-gradient(135deg, #F97316 0%, #EA580C 100%) !important;
+          transform: scale(1.05) !important;
+          box-shadow: 
+            0 4px 12px rgba(245, 158, 11, 0.35),
+            inset 0 1px 0 rgba(255, 255, 255, 0.3) !important;
+        }
+        
+        &:active {
+          transform: scale(0.98) !important;
+        }
+      }
+    }
+
+    // ==========================================
+    // DROPDOWN - Style moderne unifié
+    // ==========================================
+    .dropdown-modern {
+      .p-dropdown {
+        width: 100% !important;
+        height: 44px !important;
+        
+        background: rgba(255, 255, 255, 0.75) !important;
+        backdrop-filter: blur(10px) !important;
+        
+        border: 2px solid rgba(226, 232, 240, 0.8) !important;
+        border-radius: 12px !important;
+        
+        transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
+        
+        box-shadow: 
+          0 2px 8px rgba(0, 0, 0, 0.04),
+          inset 0 1px 2px rgba(255, 255, 255, 0.5) !important;
+        
+        &:hover {
+          border-color: rgba(245, 158, 11, 0.4) !important;
+          background: rgba(255, 255, 255, 0.85) !important;
+          box-shadow: 
+            0 4px 12px rgba(0, 0, 0, 0.06),
+            inset 0 1px 2px rgba(255, 255, 255, 0.6) !important;
+        }
+        
+        &:not(.p-disabled).p-focus {
+          border-color: #F59E0B !important;
+          background: rgba(255, 255, 255, 0.95) !important;
+          box-shadow: 
+            0 0 0 4px rgba(245, 158, 11, 0.12),
+            0 4px 16px rgba(245, 158, 11, 0.15) !important;
+          outline: none !important;
+        }
+        
+        .p-dropdown-label {
+          padding: 0.625rem 1rem !important;
+          font-size: 0.9375rem !important;
+          color: #1e293b !important;
+          font-weight: 500 !important;
+          
+          &.p-placeholder {
+            color: #94a3b8 !important;
+            font-weight: 400 !important;
+          }
+        }
+        
+        .p-dropdown-trigger {
+          width: 44px !important;
+          color: #F59E0B !important;
+          
+          .p-dropdown-trigger-icon {
+            font-size: 1rem !important;
+          }
+        }
+        
+        .p-dropdown-clear-icon {
+          color: #64748b !important;
+          
+          &:hover {
+            color: #EF4444 !important;
+          }
+        }
+      }
+    }
+
+    // Footer du dropdown - Bouton "Ajouter fournisseur"
+    .dropdown-footer-modern {
+      padding: 0.75rem !important;
+      border-top: 2px solid rgba(226, 232, 240, 0.6) !important;
+      background: linear-gradient(180deg, 
+        rgba(248, 250, 252, 0.95) 0%, 
+        rgba(241, 245, 249, 0.9) 100%) !important;
+      
+      .add-supplier-btn {
+        background: linear-gradient(135deg, #F59E0B 0%, #F97316 100%) !important;
+        color: white !important;
+        border: none !important;
+        border-radius: 10px !important;
+        padding: 0.625rem 1rem !important;
+        font-weight: 600 !important;
+        
+        box-shadow: 
+          0 2px 8px rgba(245, 158, 11, 0.25),
+          inset 0 1px 0 rgba(255, 255, 255, 0.2) !important;
+        
+        transition: all 0.25s ease !important;
+        
+        &:hover {
+          background: linear-gradient(135deg, #F97316 0%, #EA580C 100%) !important;
+          transform: translateY(-2px) !important;
+          box-shadow: 
+            0 4px 12px rgba(245, 158, 11, 0.35),
+            inset 0 1px 0 rgba(255, 255, 255, 0.3) !important;
+        }
+        
+        &:active {
+          transform: translateY(0) !important;
+        }
+      }
+    }
+
+    // ==========================================
+    // MESSAGES D'ERREUR - Style moderne
+    // ==========================================
+    .error-message {
+      display: flex;
+      align-items: center;
+      gap: 0.375rem;
+      
+      color: #EF4444 !important;
+      font-size: 0.8125rem !important;
+      font-weight: 600 !important;
+      
+      margin-top: 0.25rem !important;
+      
+      animation: slideDown 0.3s ease-out;
+      
+      i {
+        font-size: 0.875rem;
+      }
+    }
+    
+    @keyframes slideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    // État invalide - Bordure rouge
+    .p-invalid {
+      border-color: rgba(239, 68, 68, 0.6) !important;
+      
+      &:focus,
+      &.p-focus {
+        border-color: #EF4444 !important;
+        box-shadow: 
+          0 0 0 4px rgba(239, 68, 68, 0.12),
+          0 4px 16px rgba(239, 68, 68, 0.15) !important;
+      }
+    }
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+// ============================================
+// ALTERNATIVE STYLE "STRIPE-LIKE"
+// ============================================
+
+::ng-deep {
+  .p-dialog-content {
+    
+    .totals-inline-premium {
+      margin-top: 1.5rem;
+    }
+
+    .totals-wrapper {
+      display: flex;
+      align-items: stretch;
+      gap: 0;
+      
+      background: linear-gradient(to bottom, #fafbfc 0%, #ffffff 100%);
+      border: 1px solid #e3e8ef;
+      border-radius: 10px;
+      
+      padding: 0;
+      overflow: hidden;
+      
+      box-shadow: 
+        0 1px 2px rgba(0, 0, 0, 0.04),
+        0 0 0 1px rgba(0, 0, 0, 0.02);
+      
+      transition: all 0.2s ease;
+      
+      &:hover {
+        border-color: #cbd5e1;
+        box-shadow: 
+          0 2px 8px rgba(0, 0, 0, 0.06),
+          0 0 0 1px rgba(0, 0, 0, 0.03);
+      }
+    }
+
+    .total-box {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 1rem 1.25rem;
+      
+      position: relative;
+      
+      transition: background 0.2s ease;
+      
+      &:hover {
+        background: rgba(248, 250, 252, 0.8);
+      }
+      
+      // Border left pour Total HT
+      &.total-ht::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        
+        width: 3px;
+        height: 60%;
+        
+        background: linear-gradient(to bottom, #f59e0b, #d97706);
+        border-radius: 0 3px 3px 0;
+      }
+      
+      // Border left pour Quantité
+      &.total-qty::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        
+        width: 3px;
+        height: 60%;
+        
+        background: linear-gradient(to bottom, #3b82f6, #2563eb);
+        border-radius: 0 3px 3px 0;
+      }
+    }
+
+    .total-icon {
+      width: 36px;
+      height: 36px;
+      
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      
+      border-radius: 8px;
+      background: rgba(248, 250, 252, 0.8);
+      
+      flex-shrink: 0;
+      
+      i {
+        font-size: 1.125rem;
+      }
+    }
+
+    .total-ht .total-icon i {
+      color: #f59e0b;
+    }
+
+    .total-qty .total-icon i {
+      color: #3b82f6;
+    }
+
+    .total-info {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      flex: 1;
+    }
+
+    .total-label {
+      font-size: 0.6875rem;
+      font-weight: 600;
+      color: #64748b;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+
+    .total-amount {
+      font-size: 1.375rem;
+      font-weight: 700;
+      color: #0f172a;
+      letter-spacing: -0.03em;
+      font-feature-settings: 'tnum';
+    }
+
+    .totals-separator {
+      width: 1px;
+      background: linear-gradient(to bottom,
+        transparent 0%,
+        rgba(226, 232, 240, 0.6) 15%,
+        rgba(226, 232, 240, 0.6) 85%,
+        transparent 100%);
+    }
+  }
+}
+
+
+
+
+
+
+
+
+// ============================================
+// SECTION TOTAUX & UPLOAD - LAYOUT HORIZONTAL PREMIUM
+// ============================================
+
+::ng-deep {
+  .p-dialog-content {
+    
+    // Container principal - Layout horizontal
+    .totals-upload-section-premium {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr; // Total HT (40%) | Upload (60%)
+      gap: 1.5rem;
+      margin-top: 2rem;
+      margin-bottom: 1.5rem;
+      
+      // Responsive - Mobile (vertical)
+      @media (max-width: 768px) {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+    }
+
+   
+
+
+    
+    
+
+   
+  }
+}

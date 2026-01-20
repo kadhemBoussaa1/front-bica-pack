@@ -1,0 +1,342 @@
+<div class="production-modern-container">
+  
+  <!-- HEADER CARD MODERNE -->
+  <div class="modern-header-card">
+    <div class="header-top">
+      <div class="header-left">
+        <div class="live-badge">
+          <span class="live-dot"></span>
+          Live
+        </div>
+        <div class="header-info">
+          <h1 class="main-title">Production</h1>
+          <p class="subtitle">Tableau de bord en temps réel</p>
+        </div>
+      </div>
+      <button pButton icon="pi pi-plus" label="Ajouter" 
+              class="add-btn-modern" (click)="openAdd()"
+              [disabled]="isCompleted"></button>
+    </div>
+
+    <!-- SECTION PROGRESSION CIRCULAIRE ET CARDS -->
+    <div class="objectives-layout">
+      <!-- Cercle de progression à gauche -->
+      <div class="circular-progress-wrapper">
+        <div class="circular-progress" [attr.data-progress]="getProgressLevel()">
+          <svg class="progress-svg" width="280" height="280" viewBox="0 0 280 280">
+            <defs>
+              <linearGradient id="progressGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" [attr.stop-color]="getProgressColor()" stop-opacity="1"/>
+                <stop offset="100%" [attr.stop-color]="getProgressColorEnd()" stop-opacity="1"/>
+              </linearGradient>
+            </defs>
+            <circle class="progress-bg" cx="140" cy="140" r="120"></circle>
+            <circle class="progress-fill" cx="140" cy="140" r="120"
+                    [style.strokeDashoffset]="754 - (754 * progress / 100)"
+                    stroke="url(#progressGradient)"></circle>
+          </svg>
+          <div class="progress-center">
+            <span class="progress-emoji">{{ getProgressEmoji() }}</span>
+            <span class="progress-percent">{{ progress }}<span class="percent-symbol">%</span></span>
+            <span class="progress-text">{{ getProgressText() }}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cards à droite du cercle (Objectif et Restant) -->
+      <div class="right-cards-container">
+        <!-- Card OBJECTIF -->
+        <div class="obj-card-modern obj-yellow">
+          <div class="obj-icon-modern">
+            <i class="pi pi-bullseye"></i>
+          </div>
+          <div class="obj-content-modern">
+            <span class="obj-label-modern">OBJECTIF</span>
+            <span class="obj-value-modern">{{ cible | number:'1.0-0' }}</span>
+          </div>
+        </div>
+
+        <!-- Card RESTANT -->
+        <div class="obj-card-modern obj-red">
+          <div class="obj-icon-modern">
+            <i class="pi pi-chart-line"></i>
+          </div>
+          <div class="obj-content-modern">
+            <span class="obj-label-modern">RESTANT</span>
+            <span class="obj-value-modern">{{ remain | number:'1.0-0' }}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cards en bas (Total, Colis, Prix) -->
+      <div class="bottom-cards-row">
+        <!-- Card TOTAL -->
+        <div class="obj-card-modern obj-blue">
+          <div class="obj-icon-modern">
+            <i class="pi pi-box"></i>
+          </div>
+          <div class="obj-content-modern">
+            <span class="obj-label-modern">TOTAL</span>
+            <span class="obj-value-modern">{{ total | number:'1.0-0' }}</span>
+          </div>
+          <span class="metric-badge-modern positive">+12%</span>
+        </div>
+
+        <!-- Card COLIS -->
+        <div class="obj-card-modern obj-green">
+          <div class="obj-icon-modern">
+            <i class="pi pi-inbox"></i>
+          </div>
+          <div class="obj-content-modern">
+            <span class="obj-label-modern">COLIS</span>
+            <span class="obj-value-modern">{{ nombreDeColis | number:'1.0-0' }}</span>
+          </div>
+          <span class="metric-badge-modern positive">+8%</span>
+        </div>
+
+        <!-- Card PRIX -->
+        <div class="obj-card-modern obj-orange">
+          <div class="obj-icon-modern">
+            <i class="pi pi-euro"></i>
+          </div>
+          <div class="obj-content-modern">
+            <span class="obj-label-modern">PRIX</span>
+            <span class="obj-value-modern">{{ prixColis | number:'1.2-2':'fr-FR' }} €</span>
+          </div>
+          <span class="metric-badge-modern positive">+3%</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION FILTRES + NOTIFICATION (MÊME LIGNE) -->
+  <div class="filters-notification-wrapper">
+    
+    <!-- FILTRES À GAUCHE -->
+    <div class="filters-horizontal-section">
+      <div class="filters-header">
+        <i class="pi pi-filter"></i>
+        <h3>Filtres de période</h3>
+      </div>
+
+      <div class="filters-content">
+        <div class="time-buttons-horizontal">
+          <button class="time-btn" [class.active]="activeTimeRange === '7'" (click)="quickRange('7')">
+            <i class="pi pi-calendar"></i>
+            7 jours
+          </button>
+          <button class="time-btn" [class.active]="activeTimeRange === '30'" (click)="quickRange('30')">
+            <i class="pi pi-calendar"></i>
+            30 jours
+          </button>
+          <button class="time-btn" [class.active]="activeTimeRange === '90'" (click)="quickRange('90')">
+            <i class="pi pi-calendar"></i>
+            90 jours
+          </button>
+          <button class="time-btn" [class.active]="activeTimeRange === 'YTD'" (click)="quickRange('YTD')">
+            <i class="pi pi-chart-bar"></i>
+            Cette année
+          </button>
+        </div>
+
+        <div class="date-inputs-horizontal">
+          <div class="input-group-horizontal">
+            <label><i class="pi pi-calendar-plus"></i> Date de début</label>
+            <p-calendar
+              [(ngModel)]="filterFrom"
+              [showIcon]="true"
+              dateFormat="dd/mm/yy"
+              (ngModelChange)="onPeriodChange()"
+              appendTo="body">
+            </p-calendar>
+          </div>
+          <div class="input-group-horizontal">
+            <label><i class="pi pi-calendar-minus"></i> Date de fin</label>
+            <p-calendar
+              [(ngModel)]="filterTo"
+              [showIcon]="true"
+              dateFormat="dd/mm/yy"
+              (ngModelChange)="onPeriodChange()"
+              appendTo="body">
+            </p-calendar>
+          </div>
+        </div>
+
+        <button class="reset-horizontal" (click)="resetPeriod()">
+          <i class="pi pi-refresh"></i>
+          Réinitialiser les filtres
+        </button>
+      </div>
+    </div>
+
+    <!-- NOTIFICATION À DROITE -->
+    <div class="notification-section" *ngIf="shouldShowNotification()">
+      <div class="notification-card-exact" [attr.data-mood]="getTodayMood()">
+        <!-- Header avec icône bell et date -->
+        <div class="notif-header-exact">
+          <div class="notif-bell-icon" [attr.data-mood]="getTodayMood()">
+            <i class="pi pi-bell"></i>
+          </div>
+          <div class="notif-title-group">
+            <h3>
+              Notification du jour
+              <span class="notif-date">{{ getCurrentDate() }}</span>
+            </h3>
+            <span class="notif-time">Aujourd'hui</span>
+          </div>
+        </div>
+
+        <!-- Body avec emoji et message -->
+        <div class="notif-body-exact">
+          <div class="notif-emoji-circle" [attr.data-mood]="getTodayMood()">
+            {{ getTodayNotificationEmoji() }}
+          </div>
+          <div class="notif-message-content">
+            <h4 class="notif-status-title" [attr.data-mood]="getTodayMood()">
+              {{ getTodayNotificationTitle() }}
+            </h4>
+            <p class="notif-message-text">{{ getTodayNotificationMessage() }}</p>
+          </div>
+        </div>
+
+        <!-- Footer avec quantité et icône -->
+        <div class="notif-footer-exact">
+          <div class="notif-quantity-display">
+            <span class="notif-quantity-label">QUANTITÉ AUJOURD'HUI</span>
+            <span class="notif-quantity-value">{{ today | number:'1.0-0' }}</span>
+          </div>
+          <div class="notif-status-icon" [attr.data-mood]="getTodayMood()">
+            <i class="pi pi-exclamation-triangle" *ngIf="getTodayAlertLevel() === 'critical'"></i>
+            <i class="pi pi-arrow-up-right" *ngIf="getTodayAlertLevel() === 'warning'"></i>
+            <i class="pi pi-sparkles" *ngIf="getTodayAlertLevel() === 'success'"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION HISTORIQUE -->
+  <div class="history-modern-section">
+    <div class="history-modern-header">
+      <div class="history-title-group">
+        <i class="pi pi-bolt"></i>
+        <h3>Historique</h3>
+      </div>
+      <span class="count-badge">{{ displayedRows.length }} entrées</span>
+    </div>
+
+    <!-- État vide -->
+    <div class="empty-modern" *ngIf="!displayedRows || displayedRows.length === 0">
+      <div class="empty-icon-modern">
+        <i class="pi pi-inbox"></i>
+      </div>
+      <p class="empty-title-modern">Aucune donnée disponible</p>
+    </div>
+
+    <!-- Tableau -->
+    <div class="table-modern-wrap" *ngIf="displayedRows && displayedRows.length > 0">
+      <p-table [value]="displayedRows" responsiveLayout="scroll" 
+               styleClass="table-modern-style">
+        <ng-template pTemplate="header">
+          <tr>
+            <th>DATE</th>
+            <th>QUANTITÉ</th>
+            <th class="text-right" style="width:120px;">ACTIONS</th>
+          </tr>
+        </ng-template>
+
+        <ng-template pTemplate="body" let-r>
+          <tr>
+            <td class="mono">{{ r.dateProduction }}</td>
+            <td class="mono">{{ r.quantite | number:'1.0-0' }}</td>
+            <td class="text-right">
+              <button pButton icon="pi pi-pencil" 
+                      class="p-button-text p-button-sm btn-edit-modern"
+                      (click)="openEdit(r)" pTooltip="Éditer"></button>
+              <button pButton icon="pi pi-trash" 
+                      class="p-button-text p-button-danger p-button-sm"
+                      (click)="deleteRow(r)" pTooltip="Supprimer"></button>
+            </td>
+          </tr>
+        </ng-template>
+      </p-table>
+    </div>
+  </div>
+</div>
+
+<!-- Dialog Ajout -->
+<p-dialog header="Nouvelle saisie" [(visible)]="addVisible" [modal]="true"
+  [style]="{ width: '420px' }" styleClass="modern-dialog" (onHide)="resetAdd()">
+  <div class="dialog-content">
+    <div class="dialog-field">
+      <label class="dialog-label">
+        <i class="pi pi-calendar"></i>
+        Date de production
+      </label>
+      <p-calendar [(ngModel)]="addModel.date" 
+                  [showIcon]="true" 
+                  dateFormat="dd/mm/yy"
+                  styleClass="w-full dialog-input" 
+                  appendTo="body"></p-calendar>
+    </div>
+    <div class="dialog-field">
+      <label class="dialog-label">
+        <i class="pi pi-box"></i>
+        Quantité produite
+      </label>
+      <p-inputNumber [(ngModel)]="addModel.qty" 
+                     [min]="0" 
+                     [showButtons]="true" 
+                     [step]="100"
+                     styleClass="w-full dialog-input"
+                     placeholder="Entrez la quantité"></p-inputNumber>
+    </div>
+  </div>
+  <ng-template pTemplate="footer">
+    <button pButton label="Annuler" icon="pi pi-times" 
+            class="dialog-btn-secondary" (click)="cancelAdd()"></button>
+    <button pButton label="Ajouter" icon="pi pi-check" 
+            class="dialog-btn-primary" 
+            (click)="confirmAdd()" 
+            [disabled]="!canConfirmAdd()"></button>
+  </ng-template>
+</p-dialog>
+
+<!-- Dialog Édition -->
+<p-dialog header="Modifier l'entrée" [(visible)]="editVisible" [modal]="true"
+  [style]="{ width: '420px' }" styleClass="modern-dialog" (onHide)="resetEdit()">
+  <div class="dialog-content">
+    <div class="dialog-field">
+      <label class="dialog-label">
+        <i class="pi pi-calendar"></i>
+        Date de production
+      </label>
+      <p-calendar [(ngModel)]="editModel.date" 
+                  [showIcon]="true" 
+                  dateFormat="dd/mm/yy"
+                  styleClass="w-full dialog-input" 
+                  appendTo="body"></p-calendar>
+    </div>
+    <div class="dialog-field">
+      <label class="dialog-label">
+        <i class="pi pi-box"></i>
+        Quantité produite
+      </label>
+      <p-inputNumber [(ngModel)]="editModel.qty" 
+                     [min]="0" 
+                     [showButtons]="true" 
+                     [step]="100"
+                     styleClass="w-full dialog-input"></p-inputNumber>
+    </div>
+  </div>
+  <ng-template pTemplate="footer">
+    <button pButton label="Annuler" icon="pi pi-times" 
+            class="dialog-btn-secondary" (click)="cancelEdit()"></button>
+    <button pButton label="Enregistrer" icon="pi pi-check" 
+            class="dialog-btn-primary" 
+            (click)="confirmEdit()" 
+            [disabled]="!canConfirmEdit()"></button>
+  </ng-template>
+</p-dialog>
+
+<p-confirmDialog styleClass="modern-confirm-dialog"></p-confirmDialog>

@@ -1,0 +1,273 @@
+<ng-container *ngIf="loading">
+  <div class="spinner-overlay">
+    <p-progressSpinner styleClass="w-6rem h-6rem" strokeWidth="2" fill="var(--surface-ground)" animationDuration=".5s"></p-progressSpinner>
+  </div>
+</ng-container>
+
+
+<div class="content-wrapper bounce-animation glass-container">
+<!-- AJOUT : Background Image -->
+<div class="background-image-wrapper">
+<div class="content-wrapper glass-container">
+<div class="grid import-page">
+  <div class="col-12">
+    <div class="card-glass px-6 py-6">
+
+
+  
+      <p-toast></p-toast>
+
+      
+      <!-- ===== HERO ===== -->
+        <div class="page-hero-glass">
+  <div class="hero-content">
+    <div class="hero-header">
+      
+      <!-- Titre centré -->
+      <div class="hero-title-wrapper-center">
+        <h1 class="hero-title">Importations</h1>
+        <div class="title-underline"></div>
+        <p class="hero-subtitle">Gestion & suivi des approvisionnements</p>
+      </div>
+      
+      <!-- certification badges-->
+      <div class="certification-badges">
+  <div class="badge-circle" pTooltip="FSC Certified" tooltipPosition="bottom">
+    <img src="assets/layout/images/badge-logo-fsc.png" alt="FSC">
+  </div>
+  <div class="badge-circle" pTooltip="Recyclable" tooltipPosition="bottom">
+    <img src="assets/layout/images/badge-logo-recyclage.png" alt="Recyclage">
+  </div>
+  <div class="badge-circle" pTooltip="Eco-Friendly" tooltipPosition="bottom">
+    <img src="assets/layout/images/badge-logo-poubelle.png" alt="Eco">
+  </div>
+  <div class="badge-circle" pTooltip="Quality Certified" tooltipPosition="bottom">
+    <img src="assets/layout/images/badge-logo-men.png" alt="Quality">
+  </div>
+</div>
+      
+    </div>
+
+     <div class="kpi-row flex gap-3">
+            <div class="kpi-card">
+              <span class="kpi-value">{{ imports?.length || 0 }}</span>
+              <span class="kpi-label">Total</span>
+            </div>
+            <div class="kpi-card alt" *ngIf="selectedImports?.length">
+              <span class="kpi-value">{{ selectedImports.length }}</span>
+              <span class="kpi-label">Sélection</span>
+            </div>
+          </div>
+
+  </div>  
+</div>
+
+      <!-- ===== FILTRES ===== -->
+ <div class="filters-glass">
+          <div class="filters-row-glass">
+                     <!-- Bouton Nouveau import -->
+            <button pButton pRipple label="Nouveau" icon="pi pi-plus"
+                    class="p-button-orange-glass"
+                    (click)="openNew()"></button>
+
+
+          <div class="filters-right-glass">
+              <!-- Recherche -->
+              <span class="p-input-icon-left search-glass">
+                <i class="pi pi-search"></i>
+                <input pInputText type="text"
+                       (input)="onGlobalFilter(dt,$event)"
+                       placeholder="Rechercher par N°, produit ou fournisseur…"
+                       class="input-glass" />
+              </span>
+<button pButton pRipple icon="pi pi-times" class="p-button-text p-button-sm"
+                    (click)="onGlobalFilter(dt, { target: { value: '' } })"
+                    aria-label="Effacer la recherche"></button>
+
+          </div>
+        </div>
+      </div>
+
+    <!-- </div> -->
+<br>
+      <!-- ===== TABLE ===== -->
+    <div class="table-glass-wrap">
+        <p-table #dt
+                 [value]="imports"
+                 [rows]="10"
+                 [paginator]="true"
+                 [rowsPerPageOptions]="rowsPerPageOptions"
+                 [globalFilterFields]="['numeroImport','nomProduit','fournisseur']"
+                 [(selection)]="selectedImports"
+                 selectionMode="multiple"
+                 dataKey="id"
+                 responsiveLayout="scroll"
+                 [rowHover]="true"
+                     styleClass="glass-table">
+
+          <!-- Caption -->
+          <!-- <ng-template pTemplate="caption">
+            <div class="table-caption">
+              <div class="flex align-items-center gap-2">
+                <i class="pi pi-list text-700"></i>
+                <span class="font-semibold">Liste des Importations</span>
+              </div>
+              <div class="text-600 text-sm" *ngIf="selectedImports?.length" aria-live="polite">
+                {{ selectedImports.length }} sélectionnée(s)
+              </div>
+            </div>
+          </ng-template> -->
+
+          <!-- Header -->
+          <ng-template pTemplate="header">
+            <tr>
+              <th class="th-select">
+                <p-tableHeaderCheckbox></p-tableHeaderCheckbox>
+              </th>
+
+              <th pSortableColumn="numeroImport" class="th-glass">
+                <div class="th-line">
+                  <span class="th-title"><i class="pi pi-hashtag"></i> N° Import</span>
+                  <p-sortIcon field="numeroImport"></p-sortIcon>
+                </div>
+              </th>
+
+              <th pSortableColumn="nomProduit" class="th-glass text-center">
+                <div class="th-line">
+                  <span class="th-title"><i class="pi pi-tag"></i> Produit</span>
+                  <p-sortIcon field="nomProduit"></p-sortIcon>
+                </div>
+              </th>
+
+              <th pSortableColumn="fournisseur" class="th-glass text-center">
+                <div class="th-line">
+                  <span class="th-title"><i class="pi pi-briefcase"></i> Fournisseur</span>
+                  <p-sortIcon field="fournisseur"></p-sortIcon>
+                </div>
+              </th>
+
+              <th pSortableColumn="dateImport" class="th-glass text-center">
+                <div class="th-line is-right">
+                  <span class="th-title"><i class="pi pi-calendar"></i> Date Import</span>
+                  <p-sortIcon field="dateImport"></p-sortIcon>
+                </div>
+              </th>
+
+              <th class="th-glass text-center">
+                <div class="th-line th-actions-center">
+                  <span class="th-title">Actions</span>
+                </div>
+              </th>
+            </tr>
+          </ng-template>
+
+          <!-- Body -->
+          <ng-template pTemplate="body" let-import>
+            <tr class="tr-glass">
+              <td class="td-glass">
+                <p-tableCheckbox [value]="import"></p-tableCheckbox>
+              </td>
+
+
+              <!-- N° Commande  -->
+              <td class="td-glass">
+                    <span class="font-medium mono">{{ import.numeroImport }}</span>
+              </td>
+
+
+              <td class="td-glass text-center">{{ import.nomProduit }}</td>
+              <td class="td-glass text-center">{{ import.fournisseur }}</td>
+              <td class="td-glass text-center">{{ import.dateImport | date:'dd/MM/yyyy' }}</td>
+
+              <td class="td-glass text-center">
+                <div class="actions-glass">
+                  <button pButton pRipple icon="pi pi-eye"
+                          class="p-button-rounded p-button-sm btn-glass btn-success"
+                          pTooltip="Détails"
+                          [routerLink]="['/pages/import-details', import.id]">
+                  </button>
+
+                  <button pButton pRipple icon="pi pi-pencil"
+                              class="p-button-rounded p-button-sm btn-glass btn-success"
+                          (click)="editImport(import)"
+                          pTooltip="Modifier">
+                  </button>
+
+                  <button pButton pRipple icon="pi pi-trash"
+                          class="p-button-rounded p-button-sm btn-glass btn-danger"
+                          (click)="deleteImport(import)"
+                          pTooltip="Supprimer">
+                  </button>
+                </div>
+              </td>
+            </tr>
+          </ng-template>
+
+          <!-- Empty -->
+          <ng-template pTemplate="emptymessage">
+            <tr>
+              <td colspan="6" class="text-center py-6">
+                <i class="pi pi-inbox text-400 mr-2"></i> Aucune importation
+              </td>
+            </tr>
+          </ng-template>
+        </p-table>
+      </div>
+    </div>
+
+    <!-- ===== DIALOGS ===== -->
+    <p-dialog [(visible)]="importDialog" header="Détails Import" [modal]="true" [style]="{ width: '450px' }" styleClass="p-fluid bica-dialog">
+      <ng-template pTemplate="content">
+        <div class="field">
+          <label for="numeroImport">N° Import</label>
+          <input pInputText id="numeroImport" [(ngModel)]="importData.numeroImport" required />
+        </div>
+        <div class="field">
+          <label for="produit">Produit</label>
+          <input pInputText id="produit" [(ngModel)]="importData.nomProduit" required />
+        </div>
+        <div class="field">
+          <label for="fournisseur">Fournisseur</label>
+          <input pInputText id="fournisseur" [(ngModel)]="importData.fournisseur" required />
+        </div>
+        <div class="field">
+          <label for="dateImport">Date Import</label>
+          <p-calendar
+            inputId="dateImport"
+            [(ngModel)]="importData.dateImport"
+            dateFormat="dd/mm/yy"
+            [showIcon]="true"
+            [showButtonBar]="true"
+            appendTo="body">
+          </p-calendar>
+        </div>
+      </ng-template>
+      <ng-template pTemplate="footer">
+        <button pButton label="Annuler" icon="pi pi-times" class="p-button-text" (click)="importDialog=false"></button>
+        <button pButton label="Enregistrer" icon="pi pi-check" class="p-button-text" (click)="saveImport()"></button>
+      </ng-template>
+    </p-dialog>
+
+    <p-dialog [(visible)]="deleteImportDialog" header="Confirmation" [modal]="true" [style]="{ width: '400px' }" styleClass="bica-dialog">
+      <div class="confirmation-content">
+        <i class="pi pi-exclamation-triangle mr-3" style="font-size: 2rem"></i>
+        <span>Confirmez-vous la suppression de <b>{{ importData?.numeroImport }}</b> ?</span>
+      </div>
+      <ng-template pTemplate="footer">
+        <button pButton label="Non" icon="pi pi-times" class="p-button-text" (click)="deleteImportDialog=false"></button>
+        <button pButton label="Oui" icon="pi pi-check" class="p-button-text" (click)="confirmDelete()"></button>
+      </ng-template>
+    </p-dialog>
+
+    <p-dialog [(visible)]="deleteImportsDialog" header="Confirmation" [modal]="true" [style]="{ width: '400px' }" styleClass="bica-dialog">
+      <div class="confirmation-content">
+        <i class="pi pi-exclamation-triangle mr-3" style="font-size: 2rem"></i>
+        <span>Confirmez-vous la suppression des importations sélectionnées ?</span>
+      </div>
+      <ng-template pTemplate="footer">
+        <button pButton label="Non" icon="pi pi-times" class="p-button-text" (click)="deleteImportsDialog=false"></button>
+        <button pButton label="Oui" icon="pi pi-check" class="p-button-text" (click)="confirmDeleteSelected()"></button>
+      </ng-template>
+    </p-dialog>
+  </div>
+</div>

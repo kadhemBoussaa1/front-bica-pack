@@ -1,0 +1,588 @@
+/* ============================= */
+/* PALETTE DE COULEURS */
+/* ============================= */
+$primary-orange: #FF8C42;
+$text-dark: #1a1a1a;
+$white: #FFFFFF;
+
+/* ============================= */
+/* TOPBAR PRINCIPAL */
+/* ============================= */
+.layout-topbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 70px;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  padding: 0 2rem 0 1rem;
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+/* ============================= */
+/* LOGO */
+/* ============================= */
+.layout-topbar-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-decoration: none;
+  margin-left: 0;
+  flex-shrink: 0;
+
+  img {
+    height: 32px;
+    width: auto;
+  }
+
+  span {
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: $text-dark;
+  }
+}
+
+/* ============================= */
+/* BOUTON MENU */
+/* ============================= */
+.layout-menu-button {
+  position: relative !important;
+  margin-left: 0.75rem !important;
+  margin-right: auto !important;
+  
+  width: 44px !important;
+  height: 44px !important;
+  border-radius: 12px !important;
+  
+  background: rgba(255, 255, 255, 0.9) !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+  
+  border: 1px solid rgba(255, 140, 66, 0.2) !important;
+  box-shadow: 0 4px 12px rgba(255, 140, 66, 0.15) !important;
+  
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+  i {
+    font-size: 1.35rem;
+    color: $primary-orange;
+    transition: all 0.3s ease;
+  }
+
+  &:hover {
+    background: rgba(255, 140, 66, 0.15) !important;
+    transform: scale(1.05);
+    box-shadow: 0 6px 20px rgba(255, 140, 66, 0.25) !important;
+
+    i {
+      color: darken($primary-orange, 10%);
+      transform: rotate(90deg);
+    }
+  }
+
+  &:active {
+    transform: scale(0.98);
+  }
+}
+
+/* ============================= */
+/* MENU UTILISATEUR */
+/* ============================= */
+.layout-topbar-menu {
+  display: flex;
+  align-items: center;
+  margin-left: auto;
+}
+
+/* ============================= */
+/* 🌟 DESIGN ELEGANT PILL */
+/* ============================= */
+.profile-elegant {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: white;
+  border-radius: 50px;
+  padding: 0.375rem 0.375rem 0.375rem 1rem;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+
+  /* Effet gradient au hover */
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(255, 140, 66, 0.1), rgba(255, 107, 53, 0.05));
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  &:hover::before {
+    opacity: 1;
+  }
+
+  &:hover {
+    box-shadow: 0 6px 24px rgba(255, 140, 66, 0.2);
+    transform: translateY(-2px);
+  }
+
+  /* Section utilisateur */
+  .user-section {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Avatar avec indicateur de statut */
+  .avatar-wrapper {
+    position: relative;
+  }
+
+  .avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #FF8C42, #FF6B35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 700;
+    font-size: 0.875rem;
+    box-shadow: 0 2px 8px rgba(255, 140, 66, 0.3);
+    letter-spacing: 0.5px;
+  }
+
+  /* Indicateur "En ligne" animé */
+  .status-indicator {
+    position: absolute !important;
+    bottom: 0 !important;
+    right: 0 !important;
+    width: 12px !important;
+    height: 12px !important;
+    background: #10b981 !important; /* ⭐ Vert connecté - IMPORTANT */
+    border: 2.5px solid white !important; /* ⭐ Bordure blanche */
+    border-radius: 50% !important;
+    animation: statusPulse 2s ease-in-out infinite !important;
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7) !important;
+    z-index: 10 !important;
+  }
+
+  /* Nom utilisateur */
+  .user-name {
+    font-weight: 700; /* ⭐ Plus bold (était 600) */
+    font-size: 0.9rem; /* ⭐ Légèrement plus grand */
+    color: $text-dark;
+    letter-spacing: 0.3px;
+    white-space: nowrap;
+  }
+
+  /* Séparateur vertical */
+  .separator {
+    width: 1px;
+    height: 24px;
+    background: rgba(0, 0, 0, 0.1);
+    margin: 0 0.25rem;
+  }
+
+  /* Bouton logout circulaire */
+  .logout-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #ff6b6b, #ff5252) !important; /* ⭐ Rouge plus clair */
+    border: none !important;
+    color: white !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    z-index: 1;
+    box-shadow: 0 2px 8px rgba(255, 107, 107, 0.4) !important;
+
+    i {
+      font-size: 1rem;
+      color: white !important;
+    }
+
+    &:hover {
+      background: linear-gradient(135deg, #ff5252, #ff4444) !important;
+      transform: rotate(90deg) scale(1.1);
+      box-shadow: 0 4px 16px rgba(255, 107, 107, 0.6) !important;
+    }
+
+    &:active {
+      transform: rotate(90deg) scale(0.95);
+    }
+  }
+}
+
+/* ============================= */
+/* ANIMATION DU BOUTON MENU */
+/* ============================= */
+@keyframes menuPulse {
+  0%, 100% {
+    box-shadow: 0 4px 12px rgba(255, 140, 66, 0.15);
+  }
+  50% {
+    box-shadow: 0 6px 20px rgba(255, 140, 66, 0.3);
+  }
+}
+
+.layout-menu-button {
+  animation: menuPulse 3s infinite;
+}
+
+/* ============================= */
+/* ANIMATION STATUS INDICATOR */
+/* ============================= */
+@keyframes statusPulse {
+  0%, 100% {
+    opacity: 1;
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+  }
+  50% {
+    opacity: 0.8;
+    box-shadow: 0 0 0 4px rgba(16, 185, 129, 0);
+  }
+}
+
+/* ============================= */
+/* RESPONSIVE - MOBILE */
+/* ============================= */
+@media (max-width: 991px) {
+  .layout-topbar {
+    padding: 0 1rem;
+  }
+
+  .layout-menu-button {
+    margin-left: 0.75rem !important;
+  }
+
+  .layout-topbar-menu {
+    position: fixed;
+    top: 70px;
+    right: 0;
+    background: white;
+    box-shadow: -2px 0 8px rgba(0, 0, 0, 0.1);
+    padding: 1rem;
+    transform: translateX(100%);
+    transition: transform 0.3s ease;
+    z-index: 999;
+
+    &.layout-topbar-menu-mobile-active {
+      transform: translateX(0);
+    }
+  }
+
+  .profile-elegant {
+    width: 100%;
+    border-radius: 16px;
+    padding: 0.75rem;
+    
+    .user-name {
+      flex: 1;
+    }
+  }
+}
+
+/* ============================= */
+/* RESPONSIVE - TABLETTE */
+/* ============================= */
+@media (max-width: 768px) {
+  .profile-elegant {
+    .user-name {
+      max-width: 120px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+/* ============================= */
+/* LANGUAGE SELECTOR - STYLE ÉLÉGANT */
+/* ============================= */
+.language-selector {
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+  padding: 0.3rem;
+  background: rgba(255, 255, 255, 0.5);
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  border: 1px solid rgba(255, 140, 66, 0.15);
+}
+
+.lang-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 0.9rem;
+  border: none;
+  background: transparent;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  font-weight: 500;
+  font-size: 0.875rem;
+  // color: $text-default;
+  position: relative;
+  overflow: hidden;
+
+  .flag {
+    font-size: 1.1rem;
+    transition: transform 0.3s ease;
+  }
+
+  .lang-text {
+    font-weight: 600;
+    letter-spacing: 0.5px;
+  }
+
+  /* Effet hover */
+  &:hover:not(.active) {
+    background: rgba(255, 140, 66, 0.08);
+    transform: translateY(-1px);
+
+    .flag {
+      transform: scale(1.15);
+    }
+  }
+
+  /* État actif */
+  &.active {
+    // background: linear-gradient(135deg, $primary-orange 0%, $primary-dark 100%);
+    color: $white;
+    box-shadow: 0 4px 12px rgba(255, 140, 66, 0.3);
+    font-weight: 700;
+
+    .flag {
+      transform: scale(1.1);
+      filter: brightness(1.2);
+    }
+
+    /* Animation pulse subtile */
+    &::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.3) 0%, transparent 70%);
+      transform: translate(-50%, -50%) scale(0);
+      animation: pulse 2s infinite;
+    }
+  }
+
+  &:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 6px rgba(255, 140, 66, 0.2);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 1;
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0;
+  }
+}
+
+/* ============================= */
+/* PROFILE ELEGANT - AJUSTÉ */
+/* ============================= */
+.profile-elegant {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.6rem 1rem;
+  background: rgba(255, 255, 255, 0.6);
+  border-radius: 50px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  border: 1px solid rgba(255, 140, 66, 0.15);
+  transition: all 0.3s ease;
+
+  &:hover {
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+    transform: translateY(-1px);
+  }
+}
+
+/* Séparateur */
+.separator {
+  width: 1px;
+  height: 28px;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(255, 140, 66, 0.3) 50%,
+    transparent 100%
+  );
+}
+
+/* USER SECTION */
+.user-section {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.avatar-wrapper {
+  position: relative;
+}
+
+.avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  // background: linear-gradient(135deg, $primary-orange 0%, $primary-dark 100%);
+  color: $white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.875rem;
+  letter-spacing: 0.5px;
+  box-shadow: 0 2px 8px rgba(255, 140, 66, 0.3);
+  transition: all 0.3s ease;
+
+  &:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 12px rgba(255, 140, 66, 0.4);
+  }
+}
+
+.status-indicator {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 12px;
+  height: 12px;
+  // background: $success-green;
+  border: 2px solid $white;
+  border-radius: 50%;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  animation: pulse-status 2s infinite;
+}
+
+@keyframes pulse-status {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 0.8;
+  }
+}
+
+.user-name {
+  font-weight: 600;
+  font-size: 0.9rem;
+  // color: $text-default;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+}
+
+/* LOGOUT BUTTON */
+.logout-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(220, 38, 38, 0.1);
+  // color: $danger-red;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 1rem;
+
+  &:hover {
+    // background: $danger-red;
+    color: $white;
+    transform: rotate(90deg) scale(1.05);
+    box-shadow: 0 4px 12px rgba(220, 38, 38, 0.3);
+  }
+
+  &:active {
+    transform: rotate(90deg) scale(0.95);
+  }
+}
+
+/* ============================= */
+/* RESPONSIVE DESIGN */
+/* ============================= */
+@media (max-width: 991px) {
+  .language-selector {
+    .lang-text {
+      display: none;
+    }
+    
+    .lang-btn {
+      padding: 0.5rem;
+      min-width: 38px;
+    }
+  }
+
+  .user-name {
+    display: none;
+  }
+
+  .profile-elegant {
+    gap: 0.6rem;
+    padding: 0.5rem 0.8rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .language-selector {
+    gap: 0.2rem;
+    padding: 0.2rem;
+  }
+
+  .separator {
+    display: none;
+  }
+
+  .profile-elegant {
+    gap: 0.4rem;
+    padding: 0.4rem;
+  }
+}
+

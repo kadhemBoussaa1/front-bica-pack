@@ -1,0 +1,58 @@
+<div class="layout-topbar">
+    <a class="layout-topbar-logo" routerLink="/home">
+        <img src="assets/layout/images/bicapack.webp" alt="logo">
+        <span>BicaPack</span>
+    </a>
+
+    <button #menubutton class="p-link layout-menu-button layout-topbar-button" (click)="layoutService.onMenuToggle()">
+        <i class="pi pi-bars"></i>
+    </button>
+
+    <div class="layout-topbar-menu">
+        <div class="profile-elegant">
+            <!-- ⭐ LANGUAGE SELECTOR -->
+            <!-- <div class="language-selector">
+                <button 
+                    class="lang-btn" 
+                    [class.active]="currentLang === 'fr'"
+                    (click)="changeLanguage('fr')"
+                    title="Français">
+                    <span class="flag">🇫🇷</span>
+                    <span class="lang-text">FR</span>
+                </button>
+                <button 
+                    class="lang-btn" 
+                    [class.active]="currentLang === 'en'"
+                    (click)="changeLanguage('en')"
+                    title="English">
+                    <span class="flag">🇬🇧</span>
+                    <span class="lang-text">EN</span>
+                </button>
+            </div> -->
+
+            <!-- ⭐ LANGUAGE SELECTOR -->
+<app-language-switcher></app-language-switcher>
+
+            <span class="separator"></span>
+
+            <!-- USER SECTION -->
+            <div class="user-section">
+                <div class="avatar-wrapper">
+                    <div class="avatar">
+                        {{ (user?.firstname?.charAt(0) || '') + (user?.lastname?.charAt(0) || '') }}
+                    </div>
+                    <div class="status-indicator"></div>
+                </div>
+                <span class="user-name">{{ user?.firstname?.toUpperCase() + ' ' + user?.lastname?.toUpperCase() }}</span>
+            </div>
+
+            <span class="separator"></span>
+
+            <!-- LOGOUT BUTTON -->
+            <button class="logout-btn" (click)="logout()" [title]="'TOPBAR.LOGOUT_TOOLTIP' | translate">
+                <i class="pi pi-sign-out"></i>
+            </button>
+        </div>
+    </div>
+    
+</div>

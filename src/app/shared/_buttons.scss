@@ -1,0 +1,110 @@
+/* =========================
+   BUTTONS STYLES
+   Styles de boutons glassmorphism
+   ========================= */
+
+@import './variables';
+
+/* Bouton orange glassmorphism */
+:host ::ng-deep .p-button-orange-glass {
+  background: var(--orange-primary) !important;
+  border: none !important;
+  color: #fff !important;
+  padding: 0.75rem 1.5rem !important;
+  border-radius: 12px !important;
+  font-weight: 600 !important;
+  box-shadow: 0 4px 16px rgba(255, 140, 66, 0.3) !important;
+  transition: all 0.3s ease !important;
+
+  &:hover {
+    background: var(--orange-hover) !important;
+    transform: translateY(-2px) !important;
+    box-shadow: 0 6px 20px rgba(255, 140, 66, 0.4) !important;
+  }
+}
+
+/* Boutons d'action du tableau */
+.actions-glass {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+:host ::ng-deep .btn-glass {
+  width: 40px !important;
+  height: 40px !important;
+  padding: 0 !important;
+  border: 1px solid rgba(255, 255, 255, 0.5) !important;
+  border-radius: 50% !important;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  position: relative;
+  background: rgba(255, 255, 255, 0.4) !important;
+  box-shadow: 
+    0 2px 8px rgba(0, 0, 0, 0.08),
+    0 8px 16px rgba(0, 0, 0, 0.04),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6) !important;
+  
+  .pi {
+    font-size: 16px !important;
+    position: relative;
+    z-index: 1;
+  }
+  
+  &:hover {
+    transform: translateY(-3px) scale(1.08) !important;
+    background: rgba(255, 255, 255, 0.5) !important;
+    box-shadow: 
+      0 6px 16px rgba(0, 0, 0, 0.12),
+      0 12px 24px rgba(0, 0, 0, 0.08),
+      inset 0 1px 0 rgba(255, 255, 255, 0.7) !important;
+    border-color: rgba(255, 255, 255, 0.6) !important;
+  }
+  
+  &:active {
+    transform: translateY(-1px) scale(1.02) !important;
+    background: rgba(255, 255, 255, 0.6) !important;
+  }
+}
+
+/* Couleurs des icônes par bouton */
+:host ::ng-deep .actions-glass {
+  > button:nth-child(1) .pi {
+    color: #0284C7 !important;
+  }
+  
+  > button:nth-child(2) .pi {
+    color: #059669 !important;
+  }
+  
+  > button:nth-child(3) .pi {
+    color: #D97706 !important;
+  }
+  
+  > button:nth-child(4) .pi {
+    color: #7C3AED !important;
+  }
+  
+  > button:nth-child(5) .pi {
+    color: #DC2626 !important;
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  :host ::ng-deep .btn-glass {
+    width: 36px !important;
+    height: 36px !important;
+    
+    .pi {
+      font-size: 14px !important;
+    }
+  }
+  
+  .actions-glass {
+    gap: 0.4rem;
+  }
+}

@@ -1,0 +1,966 @@
+
+/* =========================
+   Background spécifique - Commandes
+   ========================= */
+
+// ::ng-deep body {
+//   background: url('/assets/layout/images/importation.webp') no-repeat center center fixed !important;
+//   background-size: cover !important;
+//   background-color: #f8f5f0 !important;
+//   // background: red !important; // Test : vous devriez voir du rouge
+// }
+
+:host {
+  display: block;
+  position: relative;
+  min-height: 100vh;
+  
+  // Background layer that covers entire viewport
+  &::before {
+    content: '';
+    position: fixed; // Fixed to viewport
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100vw;
+    height: 100vh;
+    background: url('/assets/layout/images/importation.webp') no-repeat center center;
+    background-size: cover;
+    background-color: #f8f5f0;
+    background-attachment: scroll; // Changed from 'fixed'
+    z-index: -1;
+    pointer-events: none;
+    
+    // Performance optimizations
+    will-change: transform;
+    transform: translateZ(0); // GPU acceleration
+    contain: strict; // Maximum containment
+  }
+}
+
+.import-page {
+  position: relative;
+  min-height: 100vh;
+  
+  &::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    // background: linear-gradient(135deg, 
+    //   rgba(255, 255, 255, 0.75) 0%, 
+    //   rgba(248, 250, 252, 0.85) 100%);
+    z-index: -1;
+    pointer-events: none;
+  }
+}
+
+/* =========================
+   GLASSMORPHISM - Palette Neutre avec Orange
+   ========================= */
+
+:host {
+  --glass-bg: rgba(255, 255, 255, 0.25);
+  --glass-border: rgba(255, 255, 255, 0.18);
+  --glass-shadow: rgba(0, 0, 0, 0.1);
+  --orange-primary: #FF8C42;
+  --orange-hover: #FF7425;
+  --text-dark: #2D2D2D;
+  --text-light: #6B6B6B;
+  --success-glass: rgba(34, 197, 94, 0.85);
+  --warning-glass: rgba(251, 146, 60, 0.85);
+  --danger-glass: rgba(239, 68, 68, 0.85);
+  --info-glass: rgba(59, 130, 246, 0.85);
+}
+
+/* =========================
+   FILTRES GLASSMORPHISM
+   ========================= */
+.filters-glass {
+  padding: 0 1rem 1rem;
+}
+
+.filters-row-glass {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+/* Bouton "Nouvelle commande" */
+:host ::ng-deep .p-button-orange-glass {
+  background: var(--orange-primary) !important;
+  border: none !important;
+  color: #fff !important;
+  padding: 0.75rem 1.5rem !important;
+  border-radius: 12px !important;
+  font-weight: 600 !important;
+  box-shadow: 0 4px 16px rgba(255, 140, 66, 0.3) !important;
+  transition: all 0.3s ease !important;
+
+  &:hover {
+    background: var(--orange-hover) !important;
+    transform: translateY(-2px) !important;
+    box-shadow: 0 6px 20px rgba(255, 140, 66, 0.4) !important;
+  }
+}
+
+/* Chips de filtres (Toutes, En Attente, Urgentes) */
+.filter-chips {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.chip-btn {
+  background: rgba(255, 255, 255, 0.3);
+  // backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 20px;
+  padding: 0.5rem 1rem;
+  color: var(--text-dark);
+  font-weight: 500;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.5);
+    transform: translateY(-1px);
+  }
+
+  &.active {
+    background: rgba(255, 255, 255, 0.7);
+    border-color: rgba(255, 140, 66, 0.5);
+    color: var(--orange-primary);
+    font-weight: 600;
+  }
+}
+
+/* Filtres droite */
+.filters-right-glass {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-left: auto;
+}
+
+/* Recherche glassmorphism */
+.search-glass {
+  position: relative;
+
+  i {
+    color: var(--text-light) !important;
+  }
+}
+
+:host ::ng-deep .input-glass {
+  background: rgba(255, 255, 255, 0.4) !important;
+  // backdrop-filter: blur(10px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
+  border-radius: 12px !important;
+  padding: 0.65rem 1rem 0.65rem 2.5rem !important;
+  color: var(--text-dark) !important;
+  font-weight: 500 !important;
+  min-width: 220px; /* Réduit de 250px */
+  transition: all 0.3s ease !important;
+
+  &::placeholder {
+    color: rgba(107, 107, 107, 0.6) !important;
+  }
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.5) !important;
+    border-color: rgba(255, 255, 255, 0.5) !important;
+  }
+
+  &:focus {
+    background: rgba(255, 255, 255, 0.6) !important;
+    border-color: var(--orange-primary) !important;
+    box-shadow: 0 0 0 3px rgba(255, 140, 66, 0.15) !important;
+    outline: none !important;
+  }
+}
+
+/* Switch Table/Card glassmorphism */
+/* =========================
+   SWITCH TABLE/CARD - STYLE MODERNE ASSORTI
+   ========================= */
+
+/* Container du switch */
+.view-switch {
+  display: inline-flex;
+  background: rgba(255, 255, 255, 0.95);
+  // backdrop-filter: blur(12px);
+  border: 2px solid rgba(255, 255, 255, 0.6);
+  border-radius: 12px;
+  padding: 0.3rem;
+  gap: 0.3rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+  
+  &:hover {
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+    border-color: rgba(255, 255, 255, 0.8);
+  }
+}
+
+/* Boutons du switch */
+:host ::ng-deep .view-switch {
+  button {
+    position: relative;
+    background: transparent !important;
+    border: none !important;
+    color: #6B7280 !important;
+    padding: 0.6rem 1.2rem !important;
+    border-radius: 10px !important;
+    font-weight: 600 !important;
+    font-size: 0.9rem !important;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 0.5rem !important;
+    min-width: auto !important;
+    
+    /* Icônes */
+    .pi {
+      font-size: 1rem !important;
+    }
+    
+    /* État normal - hover */
+    &:hover:not(.is-active) {
+      background: rgba(249, 115, 22, 0.08) !important;
+      color: #F97316 !important;
+      transform: translateY(-1px);
+    }
+    
+    /* État actif */
+    &.is-active {
+      background: linear-gradient(135deg, #efd1a3 0%, #dbd0bc 100%) !important;
+      color: #fff !important;
+      box-shadow: 
+        0 4px 12px rgb(163, 124, 24),
+        inset 0 2px 0 rgba(212, 176, 130, 0.992) !important;
+      transform: translateY(-2px);
+      
+      &:hover {
+        box-shadow: 
+          0 6px 16px rgb(247, 212, 158),
+          inset 0 2px 0 rgb(197, 174, 125) !important;
+        transform: translateY(-2px) scale(1.02);
+      }
+    }
+    
+    /* Animation au clic */
+    &:active {
+      transform: translateY(0) !important;
+    }
+  }
+}
+
+/* Alternative avec palette orange si vous préférez */
+:host ::ng-deep .view-switch.orange-variant {
+  button {
+    &.is-active {
+      background: linear-gradient(135deg, #F97316 0%, #FB923C 100%) !important;
+      box-shadow: 
+        0 4px 12px rgba(249, 115, 22, 0.3),
+        inset 0 2px 0 rgba(255, 255, 255, 0.2) !important;
+      
+      &:hover {
+        box-shadow: 
+          0 6px 16px rgba(249, 115, 22, 0.4),
+          inset 0 2px 0 rgba(255, 255, 255, 0.2) !important;
+      }
+    }
+  }
+}
+
+/* Style moderne avec effet glassmorphism fort */
+:host ::ng-deep .view-switch.glass-strong {
+  background: rgba(255, 255, 255, 0.3);
+  // backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow: 
+    0 8px 32px rgba(0, 0, 0, 0.08),
+    inset 0 2px 4px rgba(255, 255, 255, 0.5);
+}
+
+/* ===================================
+   RESPONSIVE
+   =================================== */
+@media (max-width: 768px) {
+  .view-switch {
+    padding: 0.25rem;
+    gap: 0.25rem;
+  }
+  
+  :host ::ng-deep .view-switch {
+    button {
+      padding: 0.5rem 1rem !important;
+      font-size: 0.85rem !important;
+      
+      .pi {
+        font-size: 0.9rem !important;
+      }
+    }
+  }
+}
+
+@media (max-width: 576px) {
+  .view-switch {
+    width: 100%;
+  }
+  
+  :host ::ng-deep .view-switch {
+    button {
+      flex: 1;
+      justify-content: center !important;
+    }
+  }
+}
+
+
+
+
+// ============================================
+// VARIABLES - PALETTE IMAGE 2
+// ============================================
+// ============================================
+// VARIABLES - PALETTE EXACTE IMAGE 2
+// ============================================
+$primary-orange: #F9A825;        // Orange des boutons
+$primary-orange-dark: #F57C00;   // Orange hover
+$primary-orange-light: #FFB74D;  // Orange clair
+
+$danger-red: #E53935;            // Rouge pour suppression
+
+// TEXTES - Tons gris/noir chauds
+$text-primary: #37474F;          // Texte principal (titres)
+$text-secondary: #546E7A;        // Texte secondaire
+$text-label: #455A64;            // Labels des champs
+$text-muted: #78909C;            // Placeholders
+
+// BACKGROUNDS - Blanc cassé très subtil
+$background-cream: #FAFAFA;      // Fond général
+$background-card: #FFFFFF;       // Fond des cards/dialog
+$background-section: #F5F5F5;    // Sections (header sections)
+$background-white: #FFFFFF;      // Blanc pur
+
+// BORDURES - Gris très clair
+$border-light: #E0E0E0;          // Bordures principales
+$border-medium: #BDBDBD;         // Bordures hover
+
+// OMBRES - Très subtiles
+$shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08);
+$shadow-md: 0 2px 8px rgba(0, 0, 0, 0.1);
+$shadow-lg: 0 4px 16px rgba(0, 0, 0, 0.12);
+
+$border-radius: 12px;
+$border-radius-sm: 8px;
+$border-radius-xs: 6px;
+$transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+// ============================================
+// OVERLAY DU DIALOG
+// ============================================
+::ng-deep .p-dialog-mask {
+  background-color: rgba(107, 68, 35, 0.4) !important;
+  // backdrop-filter: blur(8px) !important;
+  // -webkit-backdrop-filter: blur(8px) !important;
+}
+
+// ============================================
+// CONTAINER PRINCIPAL DU DIALOG
+// ============================================
+::ng-deep .bica-dialog.p-dialog {
+  border-radius: $border-radius !important;
+  box-shadow: $shadow-lg !important;
+  border: 2px solid $border-light !important;
+  overflow: hidden !important;
+  animation: dialogSlideIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+}
+
+// ============================================
+// HEADER DU DIALOG
+// ============================================
+::ng-deep .bica-dialog {
+  .p-dialog-header {
+    background: linear-gradient(135deg, $background-card 0%, $background-section 100%) !important;
+    border-bottom: 2px solid $border-light !important;
+    padding: 2rem 2.25rem !important;
+    border-radius: $border-radius $border-radius 0 0 !important;
+
+    .p-dialog-title {
+      color: $text-primary !important;
+      font-size: 1.5rem !important;
+      font-weight: 800 !important;
+      letter-spacing: -0.02em !important;
+      display: flex !important;
+      align-items: center !important;
+      gap: 0.85rem !important;
+
+      // Ajouter une icône automatique avant le titre
+      &::before {
+        content: '📋';
+        font-size: 1.75rem;
+        display: inline-block;
+        width: 48px;
+        height: 48px;
+        background: linear-gradient(135deg, $primary-orange 0%, $primary-orange-dark 100%);
+        border-radius: $border-radius-xs;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 4px 12px rgba(243, 156, 18, 0.35);
+        flex-shrink: 0;
+      }
+    }
+
+    .p-dialog-header-icon {
+      color: $text-secondary !important;
+      width: 2.5rem !important;
+      height: 2.5rem !important;
+      border-radius: $border-radius-xs !important;
+      transition: $transition !important;
+      margin-right: 0.5rem;
+
+      &:enabled:hover {
+        background-color: rgba(243, 156, 18, 0.12) !important;
+        color: $primary-orange !important;
+        transform: scale(1.1) !important;
+      }
+
+      &:focus {
+        box-shadow: 0 0 0 0.2rem rgba(243, 156, 18, 0.2) !important;
+      }
+    }
+  }
+
+  // ============================================
+  // CONTENT DU DIALOG
+  // ============================================
+  .p-dialog-content {
+    background: $background-cream !important;
+    padding: 2.25rem !important;
+    color: $text-primary !important;
+
+    // ============================================
+    // CHAMPS DE FORMULAIRE
+    // ============================================
+    .field {
+      margin-bottom: 1.75rem !important;
+      position: relative;
+
+      &:last-child {
+        margin-bottom: 0 !important;
+      }
+
+      // Labels
+      label {
+        display: block !important;
+        margin-bottom: 0.7rem !important;
+        color: $text-label !important;
+        font-weight: 700 !important;
+        font-size: 0.95rem !important;
+        letter-spacing: 0.3px !important;
+        position: relative;
+        padding-left: 1.75rem;
+
+        // Icône décorative avant le label
+        &::before {
+          content: '◆';
+          position: absolute;
+          left: 0;
+          color: $primary-orange;
+          font-size: 0.7rem;
+          top: 50%;
+          transform: translateY(-50%);
+        }
+
+        // Icône spécifique pour chaque champ
+        &[for="numeroImport"]::before {
+          content: '#';
+          font-weight: 900;
+          font-size: 1rem;
+        }
+
+        &[for="produit"]::before {
+          content: '📦';
+          font-size: 1rem;
+        }
+
+        &[for="fournisseur"]::before {
+          content: '🏢';
+          font-size: 1rem;
+        }
+
+        &[for="dateImport"]::before {
+          content: '📅';
+          font-size: 1rem;
+        }
+      }
+
+      // Inputs texte
+      input.p-inputtext,
+      .p-inputtext {
+        width: 100% !important;
+        padding: 1rem 1.35rem !important;
+        border: 2px solid $border-light !important;
+        border-radius: $border-radius-sm !important;
+        background: $background-white !important;
+        color: $text-primary !important;
+        font-size: 0.95rem !important;
+        font-weight: 600 !important;
+        transition: $transition !important;
+        font-family: inherit !important;
+
+        &::placeholder {
+          color: $text-muted !important;
+          opacity: 0.7 !important;
+          font-weight: 500 !important;
+        }
+
+        &:enabled:hover {
+          border-color: $border-medium !important;
+          box-shadow: 0 2px 12px rgba(243, 156, 18, 0.1) !important;
+          transform: translateY(-1px);
+        }
+
+        &:enabled:focus {
+          outline: none !important;
+          border-color: $primary-orange !important;
+          box-shadow: 0 0 0 4px rgba(243, 156, 18, 0.15) !important;
+          background: $background-white !important;
+          transform: translateY(-1px);
+        }
+
+        &:disabled {
+          background-color: #F5F0E8 !important;
+          color: $text-secondary !important;
+          opacity: 0.6 !important;
+          cursor: not-allowed !important;
+        }
+      }
+
+      // Calendar PrimeNG
+      .p-calendar {
+        width: 100% !important;
+
+        .p-inputtext {
+          padding-right: 3.5rem !important;
+        }
+
+        // Bouton calendrier
+        .p-datepicker-trigger {
+          color: $primary-orange !important;
+          background: transparent !important;
+          border: none !important;
+          width: 2.75rem !important;
+          height: 2.75rem !important;
+          border-radius: $border-radius-xs !important;
+          transition: $transition !important;
+
+          &:enabled:hover {
+            background: rgba(243, 156, 18, 0.12) !important;
+            color: $primary-orange-dark !important;
+            transform: scale(1.1) !important;
+          }
+
+          &:focus {
+            box-shadow: 0 0 0 0.2rem rgba(243, 156, 18, 0.2) !important;
+          }
+        }
+      }
+    }
+
+    // ============================================
+    // CONTENU DE CONFIRMATION
+    // ============================================
+    .confirmation-content {
+      display: flex !important;
+      align-items: flex-start !important;
+      gap: 1.5rem !important;
+      padding: 2rem !important;
+      background: linear-gradient(135deg, $background-section 0%, $background-card 100%) !important;
+      border-radius: $border-radius-sm !important;
+      border-left: 5px solid $danger-red !important;
+      box-shadow: $shadow-sm !important;
+
+      .pi-exclamation-triangle {
+        color: $danger-red !important;
+        font-size: 3rem !important;
+        flex-shrink: 0;
+        filter: drop-shadow(0 2px 4px rgba(231, 76, 60, 0.3));
+        margin-right: 0 !important;
+      }
+
+      span {
+        color: $text-primary !important;
+        font-size: 1.05rem !important;
+        line-height: 1.7 !important;
+        font-weight: 500 !important;
+        flex: 1;
+
+        b {
+          color: $primary-orange-dark !important;
+          font-weight: 800 !important;
+          background: rgba(243, 156, 18, 0.1);
+          padding: 0.15rem 0.5rem;
+          border-radius: 4px;
+        }
+      }
+    }
+  }
+
+  // ============================================
+  // FOOTER DU DIALOG
+  // ============================================
+  .p-dialog-footer {
+    background: linear-gradient(135deg, $background-section 0%, $background-card 100%) !important;
+    border-top: 2px solid $border-light !important;
+    padding: 1.75rem 2.25rem !important;
+    display: flex !important;
+    justify-content: flex-end !important;
+    gap: 1rem !important;
+    border-radius: 0 0 $border-radius $border-radius !important;
+
+    button.p-button {
+      min-width: 140px !important;
+      padding: 1rem 2rem !important;
+      border-radius: $border-radius-sm !important;
+      font-weight: 700 !important;
+      font-size: 0.95rem !important;
+      transition: $transition !important;
+      border: 2px solid transparent !important;
+      cursor: pointer !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      gap: 0.65rem !important;
+
+      .pi {
+        font-size: 1rem !important;
+      }
+
+      // Bouton Annuler / Non (avec p-button-text ou premier bouton)
+      &.p-button-text:first-of-type,
+      &:first-of-type {
+        background: $background-white !important;
+        color: $text-secondary !important;
+        border-color: $border-medium !important;
+        box-shadow: $shadow-sm !important;
+
+        &:enabled:hover {
+          background: $background-section !important;
+          border-color: $text-secondary !important;
+          color: $text-primary !important;
+          transform: translateY(-3px) !important;
+          box-shadow: 0 6px 20px rgba(139, 111, 71, 0.15) !important;
+        }
+
+        &:enabled:active {
+          transform: translateY(-1px) !important;
+        }
+
+        &:focus {
+          box-shadow: 0 0 0 0.2rem rgba(139, 111, 71, 0.2) !important;
+        }
+      }
+
+      // Bouton Enregistrer / Oui (avec p-button-text ou dernier bouton)
+      &.p-button-text:last-of-type,
+      &:last-of-type {
+        background: linear-gradient(135deg, $primary-orange 0%, $primary-orange-dark 100%) !important;
+        color: $background-white !important;
+        border-color: $primary-orange !important;
+        box-shadow: 0 4px 16px rgba(243, 156, 18, 0.35) !important;
+
+        &:enabled:hover {
+          background: linear-gradient(135deg, $primary-orange-dark 0%, #D35400 100%) !important;
+          border-color: $primary-orange-dark !important;
+          transform: translateY(-3px) !important;
+          box-shadow: 0 6px 24px rgba(243, 156, 18, 0.5) !important;
+        }
+
+        &:enabled:active {
+          transform: translateY(-1px) !important;
+        }
+
+        &:focus {
+          box-shadow: 0 0 0 0.2rem rgba(243, 156, 18, 0.3) !important;
+        }
+      }
+    }
+  }
+}
+
+// ============================================
+// DATEPICKER MODERNISÉ
+// ============================================
+::ng-deep .p-datepicker {
+  background: $background-cream !important;
+  border: 2px solid $border-light !important;
+  border-radius: $border-radius-sm !important;
+  box-shadow: $shadow-lg !important;
+
+  .p-datepicker-header {
+    background: $background-section !important;
+    border-bottom: 2px solid $border-light !important;
+    color: $text-primary !important;
+    padding: 1rem !important;
+
+    .p-datepicker-prev,
+    .p-datepicker-next {
+      color: $primary-orange !important;
+      width: 2.5rem !important;
+      height: 2.5rem !important;
+      border-radius: $border-radius-xs !important;
+      transition: $transition !important;
+
+      &:enabled:hover {
+        background: rgba(243, 156, 18, 0.12) !important;
+        color: $primary-orange-dark !important;
+        transform: scale(1.1) !important;
+      }
+    }
+
+    .p-datepicker-title {
+      .p-datepicker-month,
+      .p-datepicker-year {
+        color: $text-primary !important;
+        font-weight: 700 !important;
+      }
+    }
+  }
+
+  .p-datepicker-calendar {
+    thead {
+      th {
+        color: $text-secondary !important;
+        font-weight: 700 !important;
+        padding: 0.5rem !important;
+      }
+    }
+
+    td {
+      padding: 0.35rem !important;
+
+      &.p-datepicker-today > span {
+        background: rgba(243, 156, 18, 0.15) !important;
+        color: $primary-orange !important;
+        font-weight: 700 !important;
+        border-radius: $border-radius-xs !important;
+        border: 2px solid $primary-orange !important;
+      }
+
+      span {
+        width: 2.5rem !important;
+        height: 2.5rem !important;
+        border-radius: $border-radius-xs !important;
+        transition: $transition !important;
+        font-weight: 600 !important;
+
+        &:hover {
+          background: $background-section !important;
+          transform: scale(1.1) !important;
+        }
+
+        &.p-highlight {
+          background: linear-gradient(135deg, $primary-orange 0%, $primary-orange-dark 100%) !important;
+          color: white !important;
+          box-shadow: 0 2px 8px rgba(243, 156, 18, 0.4) !important;
+          transform: scale(1.05) !important;
+        }
+      }
+    }
+  }
+
+  .p-datepicker-buttonbar {
+    border-top: 2px solid $border-light !important;
+    padding: 1rem !important;
+    background: $background-section !important;
+
+    button {
+      color: $primary-orange !important;
+      font-weight: 700 !important;
+      padding: 0.75rem 1.5rem !important;
+      border-radius: $border-radius-xs !important;
+      transition: $transition !important;
+
+      &:hover {
+        background: rgba(243, 156, 18, 0.12) !important;
+        transform: translateY(-2px) !important;
+      }
+    }
+  }
+}
+
+// ============================================
+// DIALOG DE CONFIRMATION - STYLE DANGER
+// ============================================
+::ng-deep .bica-dialog.p-dialog {
+  // Si le header contient "Confirmation", styliser différemment
+  &:has(.p-dialog-title:contains("Confirmation")) {
+    .p-dialog-title::before {
+      content: '⚠️';
+      background: linear-gradient(135deg, $danger-red 0%, #C0392B 100%);
+    }
+  }
+}
+
+// ============================================
+// ANIMATIONS
+// ============================================
+@keyframes dialogSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-40px) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes labelShine {
+  from {
+    opacity: 0.7;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+// ============================================
+// ÉTATS DE VALIDATION
+// ============================================
+::ng-deep .bica-dialog {
+  .p-inputtext {
+    &.ng-invalid.ng-touched {
+      border-color: $danger-red !important;
+
+      &:focus {
+        box-shadow: 0 0 0 4px rgba(231, 76, 60, 0.15) !important;
+      }
+    }
+
+    &.ng-valid.ng-touched {
+      border-color: #27AE60 !important;
+
+      &:focus {
+        box-shadow: 0 0 0 4px rgba(39, 174, 96, 0.15) !important;
+      }
+    }
+  }
+}
+
+// ============================================
+// RESPONSIVE
+// ============================================
+@media (max-width: 768px) {
+  ::ng-deep .bica-dialog {
+    .p-dialog-header {
+      padding: 1.5rem 1.75rem !important;
+
+      .p-dialog-title {
+        font-size: 1.25rem !important;
+
+        &::before {
+          width: 42px;
+          height: 42px;
+          font-size: 1.5rem;
+        }
+      }
+    }
+
+    .p-dialog-content {
+      padding: 1.75rem !important;
+
+      .field {
+        margin-bottom: 1.5rem !important;
+
+        input.p-inputtext,
+        .p-inputtext {
+          padding: 0.85rem 1.15rem !important;
+          font-size: 0.9rem !important;
+        }
+      }
+
+      .confirmation-content {
+        flex-direction: column;
+        padding: 1.5rem !important;
+
+        .pi-exclamation-triangle {
+          font-size: 2.5rem !important;
+        }
+
+        span {
+          font-size: 1rem !important;
+        }
+      }
+    }
+
+    .p-dialog-footer {
+      padding: 1.5rem 1.75rem !important;
+      flex-direction: column !important;
+
+      button.p-button {
+        width: 100% !important;
+        min-width: auto !important;
+      }
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  ::ng-deep .bica-dialog.p-dialog {
+    width: 95% !important;
+    margin: 1rem !important;
+  }
+
+  ::ng-deep .bica-dialog {
+    .p-dialog-header {
+      padding: 1.25rem 1.5rem !important;
+
+      .p-dialog-title {
+        font-size: 1.1rem !important;
+        gap: 0.65rem !important;
+
+        &::before {
+          width: 38px;
+          height: 38px;
+          font-size: 1.3rem;
+        }
+      }
+    }
+
+    .p-dialog-content {
+      padding: 1.5rem !important;
+
+      .field {
+        margin-bottom: 1.25rem !important;
+
+        label {
+          font-size: 0.85rem !important;
+          padding-left: 1.5rem;
+        }
+      }
+    }
+
+    .p-dialog-footer {
+      padding: 1.25rem 1.5rem !important;
+
+      button.p-button {
+        padding: 0.85rem 1.5rem !important;
+        font-size: 0.9rem !important;
+      }
+    }
+  }
+}
+

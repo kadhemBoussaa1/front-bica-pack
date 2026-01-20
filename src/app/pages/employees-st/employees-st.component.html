@@ -1,0 +1,1223 @@
+<ng-container *ngIf="loading">
+    <div class="spinner-overlay">
+        <p-progressSpinner styleClass="w-6rem h-6rem" strokeWidth="2" fill="var(--surface-ground)"
+            animationDuration=".5s"></p-progressSpinner>
+    </div>
+</ng-container>
+
+<div class="content-wrapper bounce-animation glass-container">
+<!-- AJOUT : Background Image -->
+<div class="background-image-wrapper">
+<div class="content-wrapper glass-container">
+<div class="grid employe-page ">
+    <div class="col-12">
+    <div class="card-glass px-6 py-6">
+
+
+
+              <!-- ===== HERO ===== -->
+         <div class="page-hero-glass">
+  <div class="hero-content">
+    <div class="hero-header">
+      
+      <!-- Titre centré -->
+      <div class="hero-title-wrapper-center">
+        <h1 class="hero-title">LISTE DES Employés</h1>
+        <div class="title-underline"></div>
+        <p class="hero-subtitle">Gestion & suivi des employés Bicapack</p>
+      </div>
+      
+      <!-- Nom entreprise à droite -->
+      <div class="company-name-wrapper">
+        <span class="company-letter orange">B</span><span class="company-text black">ica</span>
+        <span class="company-letter orange">P</span><span class="company-text black">ack</span>
+      </div>
+      
+    </div>
+  </div>  
+</div>
+ 
+      <!-- ===== FILTRES ===== -->
+     
+<!-- ===== FILTRES & RECHERCHE - VERSION CORRIGÉE ===== -->
+<div class="filters-glass">
+  <div class="filters-row-glass">
+    
+    <!-- GROUPE BOUTONS D'ACTION -->
+    <div class="action-buttons-group">
+      <!-- Bouton Nouveau employé -->
+      <button pButton pRipple 
+              label="Nouveau employé" 
+              icon="pi pi-plus"
+              class="p-button-orange-glass"
+              (click)="openNew()">
+      </button>
+
+      <!-- Bouton Suspendus / Retour -->
+        <!-- OPTION 1 : Jaune/Ambre clair (RECOMMANDÉ) -->
+  <button pButton pRipple 
+          *ngIf="!suspended" 
+          label="Suspendus" 
+          icon="pi pi-ban"   
+          class="p-button-suspended"
+          (click)="getAllSuspendedEmployees()">
+  </button>
+      
+      <button pButton pRipple 
+              *ngIf="suspended" 
+              label="Retour" 
+              icon="pi pi-arrow-left"  
+              class="p-button-orange-glass"
+              (click)="getSt()">
+      </button>
+    </div>
+
+    <!-- BARRE DE RECHERCHE -->
+    <div class="search-input">
+      <i class="pi pi-search"></i>
+      <input pInputText 
+             type="text" 
+             (input)="onGlobalFilter(dt, $event)"
+             placeholder="Rechercher un employé..." 
+             class="search-field" />
+    </div>
+
+    <!-- SÉLECTEUR DE VUE (Table/Grid) -->
+    <div class="view-selector">
+      <p-selectButton [options]="stateOptions" 
+                      [(ngModel)]="isTable" 
+                      optionLabel="label" 
+                      optionValue="value"
+                      [unselectable]="false">
+        <ng-template let-item pTemplate="item">
+          <i [class]="item.icon + ' mr-2'"></i>{{ item.label }}
+        </ng-template>
+      </p-selectButton>
+    </div>
+
+  </div>
+</div>
+      <!-- </div> -->
+
+<br>            <p-toast></p-toast>
+          
+  <!-- ===== TABLE AVEC GLASSMORPHISM ===== -->
+            <ng-container *ngIf="isTable === 'true'; else cardView">
+                                 <div class="table-glass-wrap">
+                <p-table #dt 
+                [value]="employees" 
+                [columns]="cols" 
+                responsiveLayout="scroll" 
+                [rows]="10"
+                [globalFilterFields]="['firstname', 'lastname', 'email', 'id']" [paginator]="true"
+                [rowsPerPageOptions]="[10, 20, 30]" 
+                [showCurrentPageReport]="true"
+                currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries"
+                [(selection)]="selectedEmployees" selectionMode="multiple" 
+                [rowHover]="true" 
+                dataKey="id"
+                styleClass="glass-table">
+
+  <!-- Header -->
+                    <ng-template pTemplate="header">
+                        <tr>
+                            <th class="th-select">
+                                <p-tableHeaderCheckbox></p-tableHeaderCheckbox>
+                            </th>
+                            <!-- <th pSortableColumn="id">
+                                ID <p-sortIcon field="id"></p-sortIcon>
+                            </th> -->
+                            <th class="th-glass"></th>
+                            <th class="th-glass">Prénom</th>
+                            <th class="th-glass text-center">Nom</th>
+                            <th class="th-glass text-center">CIN</th>
+                            <th class="th-glass text-center">Matricule</th>
+                            <th class="th-glass text-center">N° sécurité sociale</th>
+                            <th class="th-glass text-center">Action</th>
+                        </tr>
+                    </ng-template>
+                    <ng-template pTemplate="body" let-employee>
+                <tr class="tr-glass">
+                  <td class="td-select">
+                <p-tableCheckbox [value]="c"></p-tableCheckbox>
+              </td>
+
+                            <td class="td-glass text-center">
+                                
+                    <div class="actions-glass">
+                                  <!-- Avatar avec initiales -->
+                                  <div class="avatar-rect" [ngClass]="getAvatarColor(employee)">
+                                    {{ employee.firstname[0] |uppercase }}{{ employee.lastname[0] |uppercase }}
+                                  </div>
+                          
+                                </div>
+                              </td>
+                            <!-- <td style="width: 10%; min-width: 7rem">
+                                <span class="p-column-title">ID</span>
+                                {{ employee?.id }}
+                            </td> -->
+                            <td class="td-glass text-center" style="width: 14%; min-width: 10rem">
+                                <span class="p-column-title">Prénom</span>
+                                {{ employee?.firstname | uppercase }}
+                            </td>
+                            <td class="td-glass text-center" style="width: 14%; min-width: 10rem">
+                                <span class="p-column-title">Nom</span>
+                                {{ employee?.lastname | uppercase }}
+                            </td>
+                            <td class="td-glass text-center">
+                                <span class="p-column-title">CIN</span>
+                                {{ employee?.cin }}
+                            </td>
+
+                            <td>
+                                <span class="p-column-title">Matricule</span>
+
+                            <td class="td-glass text-center">
+                                <span class="p-column-title">Mat</span>
+                                {{ employee?.matricule }}
+                            </td>
+                            <td class="td-glass text-center">
+                                <span class="p-column-title">Numéro de sécurité sociale</span>
+                                {{ employee?.socialSecurityNumber }}
+                            </td>
+                            <td class="td-glass text-center">
+
+                                <div class="actions-glass">
+                                    <p-button icon="pi pi-user-edit" (onClick)="detailsEmployee(employee.id)"
+                                        severity="info"                               
+                                        class="p-button-rounded p-button-sm btn-glass btn-success" />
+                                    <p-button icon="pi pi-pencil" (onClick)="editEmployee(employee)" severity="success"
+                                                                     
+                                    class="p-button-rounded p-button-sm btn-glass btn-success" />
+                                    <p-button pRipple icon="pi pi-trash" severity="danger" [outlined]="false"                               class="p-button-rounded p-button-sm btn-glass btn-danger"
+
+                                        (onClick)="deleteEmployee(employee)" />
+                                </div>
+                            </td>
+                        </tr>
+                    </ng-template>
+
+                    <ng-template pTemplate="emptymessage">
+                        <tr>
+                            <td colspan="7">
+                                <div
+                                    class="flex flex-column align-items-center justify-content-center py-6 text-center">
+                                    <i class="pi pi-users text-4xl text-gray-400 mb-3"></i>
+                                    <p class="text-lg font-medium text-gray-600">Aucun employé trouvé</p>
+                                    <p class="text-sm text-gray-500">Ajoutez de nouveaux employés pour commencer à
+                                        remplir
+                                        le tableau.</p>
+                                </div>
+                            </td>
+                        </tr>
+                    </ng-template>
+                </p-table>
+                                 </div>
+            </ng-container>
+    </div>
+    </div>
+      
+   
+<ng-template #cardView>
+  <div class="px-5 pb-4 cards-section">
+    <div class="cards-row-modern">
+<!-- ✅ NOUVELLE LIGNE : -->
+<div *ngFor="let emp of filteredEmployees | slice: cardFirst : (cardFirst + cardRows); trackBy: trackByEmployeeId" class="card-wrapper">
+          <div class="card-cin card-proposition-1">
+          
+          <!-- 🎯 HEADER AVEC CATÉGORIE À GAUCHE -->
+          <div class="card-cin-header">
+            
+            <!-- 🆕 ZONE GAUCHE : Icon CIN + Catégorie -->
+            <div class="cin-left-zone">
+              <!-- Icon CIN amélioré -->
+              <div class="cin-icon-left">
+                <i class="pi pi-id-card"></i>
+              </div>
+              
+              <!-- 🆕 CATÉGORIE BADGE (n'apparaît que si existe) -->
+              <div class="cin-category-badge-left" *ngIf="emp?.categorie && emp.categorie.trim()">
+                <i class="pi pi-briefcase"></i>
+                <span>{{ emp.categorie }}</span>
+              </div>
+            </div>
+            
+            <!-- Nom de l'employé au centre -->
+            <div class="cin-employee-name">
+              <div class="name-label">EMPLOYÉ(E)</div>
+              <div class="name-value">
+                {{ (emp.firstname + ' ' + emp.lastname) | uppercase }}
+              </div>
+              <div class="name-subtitle">BICAPACK INDUSTRIES</div>
+            </div>
+            
+            <!-- Gender badge à droite -->
+            <div class="cin-gender-badge">
+              <div class="gender-icon">
+                <i [class]="emp?.gender === 'Homme' ? 'pi pi-mars' : 'pi pi-venus'"></i>
+              </div>
+              <div class="gender-text">{{ emp?.gender === 'Homme' ? 'M' : 'F' }}</div>
+            </div>
+          </div>
+          
+          <!-- BODY CIN -->
+          <div class="card-cin-body">
+            
+            <!-- Photo avec hologramme -->
+            <div class="cin-photo-zone">
+              <div class="photo-container">
+                <img *ngIf="emp?.photo"
+                     [src]="emp.photo"
+                     [alt]="emp.firstname"
+                     class="cin-photo" />
+                <div *ngIf="!emp?.photo" class="photo-empty">
+                  <i class="pi pi-user"></i>
+                </div>
+                
+                <!-- Effet hologramme -->
+                <div class="hologram-effect"></div>
+              </div>
+            </div>
+            
+            <!-- Informations -->
+            <div class="cin-info-zone">
+              
+              <!-- Grille d'infos -->
+              <div class="cin-data-grid">
+                
+                <div class="cin-field">
+                  <label>N° CIN</label>
+                  <span class="value-cin">{{ emp?.cin || 'N/A' }}</span>
+                </div>
+                
+                <div class="cin-field">
+                  <label>MATRICULE</label>
+                  <span class="value-matricule">{{ emp?.matricule || 'N/A' }}</span>
+                </div>
+                
+                <div class="cin-field">
+                  <label>TÉLÉPHONE</label>
+                  <span class="value-phone">{{ emp?.phoneNumber || 'N/A' }}</span>
+                </div>
+                
+                <div class="cin-field">
+                  <label>DÉPARTEMENT</label>
+                  <span class="value-dept">{{ emp?.department || 'N/A' }}</span>
+                </div>
+                
+                <div class="cin-field full-width">
+                  <label>N° SÉCURITÉ SOCIALE</label>
+                  <span class="value-secu">{{ emp?.socialSecurityNumber || 'N/A' }}</span>
+                </div>
+                
+              </div>
+              
+              <!-- Actions -->
+              <div class="cin-actions-bottom">
+                <button pButton class="btn-cin-primary" (click)="detailsEmployee(emp.id)">
+                  <i class="pi pi-file-pdf"></i>
+                  <span>Fiche RH</span>
+                </button>
+                
+                <button pButton icon="pi pi-pencil" 
+                        class="btn-cin-icon btn-edit" 
+                        (click)="editEmployee(emp)"
+                        pTooltip="Modifier"
+                        tooltipPosition="top"></button>
+                
+                <button pButton icon="pi pi-trash" 
+                        class="btn-cin-icon btn-delete" 
+                        (click)="deleteEmployee(emp)"
+                        pTooltip="Supprimer"
+                        tooltipPosition="top"></button>
+              </div>
+            </div>
+          </div>
+          
+        </div>
+      </div>
+    </div>
+
+    <!-- PAGINATION -->
+    <p-paginator
+      [rows]="cardRows"
+      [first]="cardFirst"
+      [totalRecords]="cardTotal"
+      [rowsPerPageOptions]="cardRowsOptions"
+      (onPageChange)="onCardPageChange($event)"
+      styleClass="mt-3">
+    </p-paginator>
+  
+  </div>
+</ng-template>
+
+
+        <!-- <div class="card" *ngIf="!isDesktop">
+            <h5 class="m-0">Gestion des employés</h5>
+
+            <p-toolbar>
+                <div class="p-toolbar-group-start">
+                    <button pButton pRipple [rounded]="true" icon="pi pi-plus" class="p-button-success"
+                        (click)="openNew()"></button>
+                </div>
+            </p-toolbar>
+
+            <p-dataView [value]="employees" layout="list">
+                <ng-template pTemplate="list" let-employee let-first="first">
+                    <div class="grid grid-nogutter">
+                        <div class="col-12" *ngFor="
+                                let employee of employees;
+                                let first = first
+                            ">
+                            <div class="flex flex-column sm:flex-row sm:align-items-center p-4 gap-3" [ngClass]="{
+                                    'border-top-1 surface-border': !first
+                                }">
+                                <div
+                                    class="flex flex-column md:flex-row justify-content-between md:align-items-center flex-1 gap-4">
+                                    <div
+                                        class="flex flex-column md:flex-row justify-content-between align-items-start gap-2">
+                                        <div>
+                                            <span class="font-medium text-secondary text-sm">ID EMPLOYEE:
+                                                {{ employee.id }}</span>
+                                            <div class="text-lg font-medium text-900 mt-2">
+                                                Prénom:
+                                                {{
+                                                employee.firstname
+                                                | uppercase
+                                                }}
+                                            </div>
+                                            <div class="text-md font-medium text-900 mt-2">
+                                                Nom:
+                                                {{
+                                                employee.lastname
+                                                | uppercase
+                                                }}
+                                            </div>
+                                            <div class="text-md font-medium text-900 mt-2">
+                                                Email: {{ employee.email }}
+                                            </div>
+                                            <div class="text-md font-medium text-900 mt-2">
+                                                Numéro de sécurité sociale:
+                                                {{
+                                                employee.socialSecurityNumber
+                                                }}
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="flex flex-column md:align-items-end gap-5">
+                                        <div class="flex flex-row-reverse md:flex-row gap-2">
+                                            <p-button icon="pi pi-pencil" label="Edit" (click)="editEmployee(employee)"
+                                                [rounded]="true" severity="success" />
+                                            <p-button pRipple icon="pi pi-trash" severity="danger" [rounded]="true"
+                                                [outlined]="false" (click)="
+                                                    deleteEmployee(employee)
+                                                " />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </ng-template>
+            </p-dataView>
+        </div> -->
+
+
+
+        
+
+<p-dialog [(visible)]="employeeDialog" 
+          [maximizable]="true" 
+          [style]="{ width: '850px'}"
+          baseZIndex="20000"  appendTo="body"
+          header="Ajouter un Employé" 
+          [modal]="true" 
+          class="p-fluid employee-dialog">
+  
+  <ng-template pTemplate="content">
+    
+    <!-- ===========================
+         STEPPER NAVIGATION
+         =========================== -->
+<div class="stepper-container">
+  <div class="stepper-wrapper">
+    <div *ngFor="let step of steps; trackBy: trackByIndex; let i = index" 
+         class="step-item"
+         [class.active]="currentStep === step.number"
+         [class.completed]="step.completed"
+         [class.entering]="currentStep === step.number">
+      
+      <div class="step-circle">
+        <!-- Icône pour étape non complétée et non active -->
+        <i [class]="'pi ' + step.icon" 
+           *ngIf="!step.completed && currentStep !== step.number"></i>
+        
+        <!-- Icône check pour étape complétée -->
+        <i class="pi pi-check check-icon" 
+           *ngIf="step.completed"></i>
+        
+        <!-- Icône active avec animation -->
+        <i [class]="'pi ' + step.icon + ' active-icon'" 
+           *ngIf="!step.completed && currentStep === step.number"></i>
+      </div>
+      
+      <div class="step-label">
+        <span class="step-title">ÉTAPE {{step.number}}</span>
+        <span class="step-name">{{step.label}}</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+    <!-- ===========================
+         CONTENU DES ÉTAPES
+         =========================== -->
+    <div class="steps-content">
+      
+  <!-- ÉTAPE 1 : INFORMATIONS PERSONNELLES -->
+<div class="step-content" *ngIf="currentStep === 1" [@fadeIn]>
+  <div class="step-content-inner">
+    
+    <!-- Section Photo (inchangée) -->
+   <!-- Section Photo MODERNISÉE -->
+<div class="form-section photo-section-modern" *ngIf="employee.id">
+  <div class="section-header">
+    <i class="pi pi-image"></i>
+    <span>Photo de l'employé</span>
+    <span class="photo-badge" *ngIf="employee.photo">
+      <i class="pi pi-check-circle"></i>
+      Photo ajoutée
+    </span>
+  </div>
+  
+  <div class="section-content">
+    <div class="photo-upload-container-modern">
+      
+      <!-- Zone de prévisualisation -->
+      <div class="photo-preview-zone">
+        <div class="preview-card" [class.has-photo]="employee.photo">
+          
+          <!-- Aperçu de la photo -->
+          <div class="preview-image-wrapper" *ngIf="employee.photo; else placeholderPreview">
+            <img [src]="employee.photo" 
+                 alt="Photo employé" 
+                 class="preview-image" />
+            <div class="preview-overlay">
+              <div class="overlay-actions">
+                <button pButton 
+                        icon="pi pi-search-plus" 
+                        class="p-button-rounded p-button-text preview-zoom-btn"
+                        pTooltip="Agrandir"
+                        tooltipPosition="top">
+                </button>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Placeholder si pas de photo -->
+          <ng-template #placeholderPreview>
+            <div class="preview-placeholder">
+              <div class="placeholder-icon-wrapper">
+                <i class="pi pi-user placeholder-icon"></i>
+              </div>
+              <span class="placeholder-text">Aucune photo</span>
+            </div>
+          </ng-template>
+          
+          <!-- Informations de la photo -->
+          <div class="photo-info" *ngIf="employee.photo">
+            <div class="info-item">
+              <i class="pi pi-check-circle"></i>
+              <span>Photo validée</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Zone d'upload -->
+      <div class="photo-upload-zone-modern"
+           (dragover)="onDragOver($event)" 
+           (drop)="onFileDrop($event)"
+           (dragleave)="onDragLeave($event)"
+           [class.drag-over]="isDragging"
+           [class.has-photo]="employee.photo">
+        
+        <div class="upload-content">
+          
+          <!-- État sans photo -->
+          <ng-container *ngIf="!employee.photo">
+            <div class="upload-icon-wrapper">
+              <i class="pi pi-cloud-upload upload-icon"></i>
+              <div class="upload-pulse"></div>
+            </div>
+            
+            <div class="upload-text-content">
+              <h4 class="upload-title">Ajouter une photo</h4>
+              <p class="upload-description">
+                Glissez-déposez votre image ici<br/>
+                <span class="upload-separator">ou</span>
+              </p>
+            </div>
+            
+            <button pButton 
+                    icon="pi pi-upload" 
+                    label="Parcourir les fichiers"
+                    class="upload-btn-modern" 
+                    (click)="fileInput.click()">
+            </button>
+            
+            <div class="upload-hints">
+              <div class="hint-item">
+                <i class="pi pi-info-circle"></i>
+                <span>Formats acceptés: JPG, PNG, WEBP</span>
+              </div>
+              <div class="hint-item">
+                <i class="pi pi-image"></i>
+                <span>Taille maximale: 5 MB</span>
+              </div>
+            </div>
+          </ng-container>
+          
+          <!-- État avec photo -->
+          <ng-container *ngIf="employee.photo">
+            <div class="photo-actions-modern">
+              <button pButton 
+                      icon="pi pi-pencil" 
+                      label="Changer la photo"
+                      class="btn-change-photo"
+                      (click)="fileInput.click()">
+              </button>
+              
+              <button pButton 
+                      icon="pi pi-trash"
+                      label="Supprimer"
+                      class="btn-remove-photo"
+                      (click)="removePhoto()">
+              </button>
+            </div>
+            
+            <div class="photo-success-message">
+              <i class="pi pi-check-circle"></i>
+              <span>Photo téléchargée avec succès</span>
+            </div>
+          </ng-container>
+        </div>
+        
+        <!-- Input file caché -->
+        <input #fileInput 
+               type="file" 
+               accept="image/*" 
+               hidden
+               (change)="onFileSelected($event)" />
+      </div>
+      
+    </div>
+  </div>
+</div>
+
+    <!-- Informations Personnelles -->
+    <div class="form-section">
+      <div class="section-header">
+        <i class="pi pi-user"></i>
+        <span>Informations Personnelles</span>
+      </div>
+      <div class="section-content">
+        <div class="grid">
+          <!-- PRÉNOM -->
+          <div class="col-6">
+            <div class="field">
+              <label for="firstname">Prénom <span class="required">*</span></label>
+              <input type="text" 
+                     pInputText 
+                     id="firstname" 
+                     [(ngModel)]="employee.firstname" 
+                     required
+                     autofocus 
+                     [ngClass]="{'input-error': stepErrors.step1.firstname}" />
+              
+              <!-- 🆕 MESSAGE D'ERREUR SOUS LE CHAMP -->
+              <div class="error-message" *ngIf="stepErrors.step1.firstname">
+                <i class="pi pi-times-circle"></i>
+                <span>{{ stepErrors.step1.firstname }}</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- NOM -->
+          <div class="col-6">
+            <div class="field">
+              <label for="lastname">Nom <span class="required">*</span></label>
+              <input type="text" 
+                     pInputText 
+                     id="lastname" 
+                     [(ngModel)]="employee.lastname" 
+                     required
+                     [ngClass]="{'input-error': stepErrors.step1.lastname}" />
+              
+              <!-- 🆕 MESSAGE D'ERREUR -->
+              <div class="error-message" *ngIf="stepErrors.step1.lastname">
+                <i class="pi pi-times-circle"></i>
+                <span>{{ stepErrors.step1.lastname }}</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- DATE DE NAISSANCE -->
+          <div class="col-6">
+            <div class="field">
+              <label for="birthDate">Date de naissance <span class="required">*</span></label>
+              <p-calendar [iconDisplay]="'input'" 
+                          [showIcon]="true" 
+                          [autoZIndex]="true"
+                          dateFormat="dd/mm/yy" 
+                          appendTo="body"
+                          [(ngModel)]="employee.birthDate" 
+                          inputId="birthDate"
+                          [ngClass]="{'input-error': stepErrors.step1.birthDate}" />
+              
+              <!-- 🆕 MESSAGE D'ERREUR -->
+              <div class="error-message" *ngIf="stepErrors.step1.birthDate">
+                <i class="pi pi-times-circle"></i>
+                <span>{{ stepErrors.step1.birthDate }}</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- GENRE -->
+          <div class="col-6">
+            <div class="field">
+              <label for="gender">Genre <span class="required">*</span></label>
+              <p-dropdown [options]="genders" 
+                          [(ngModel)]="employee.gender" 
+                          optionLabel="label"
+                          optionValue="value" 
+                          placeholder="Sélectionner un genre" 
+                          appendTo="body"
+                          inputId="gender"
+                          [ngClass]="{'input-error': stepErrors.step1.gender}">
+              </p-dropdown>
+              
+              <!-- 🆕 MESSAGE D'ERREUR -->
+              <div class="error-message" *ngIf="stepErrors.step1.gender">
+                <i class="pi pi-times-circle"></i>
+                <span>{{ stepErrors.step1.gender }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      <!-- ÉTAPE 2 : COORDONNÉES -->
+<div class="step-content" *ngIf="currentStep === 2" [@fadeIn]>
+  <div class="step-content-inner">
+    <div class="form-section">
+      <div class="section-header">
+        <i class="pi pi-phone"></i>
+        <span>Coordonnées</span>
+      </div>
+      <div class="section-content">
+        <div class="grid">
+          <!-- EMAIL -->
+          <div class="col-6">
+            <div class="field">
+              <label for="email">Email</label>
+              <input type="text" 
+                     pInputText 
+                     id="email" 
+                     [(ngModel)]="employee.email" 
+                     placeholder="exemple@email.com"
+                     [ngClass]="{'input-error': stepErrors.step2.email}" />
+              
+              <!-- 🆕 MESSAGE D'ERREUR -->
+              <div class="error-message" *ngIf="stepErrors.step2.email">
+                <i class="pi pi-times-circle"></i>
+                <span>{{ stepErrors.step2.email }}</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- TÉLÉPHONE -->
+          <div class="col-6">
+            <div class="field">
+              <label for="phoneNumber">Numéro téléphone <span class="required">*</span></label>
+              <input type="tel" 
+       pInputText 
+       id="phoneNumber" 
+       [(ngModel)]="employee.phoneNumber" 
+       placeholder="+216 12 345 678"
+       required
+       [ngClass]="{'input-error': stepErrors.step2.phoneNumber}" />
+              
+              <!-- 🆕 MESSAGE D'ERREUR -->
+              <div class="error-message" *ngIf="stepErrors.step2.phoneNumber">
+                <i class="pi pi-times-circle"></i>
+                <span>{{ stepErrors.step2.phoneNumber }}</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- ADRESSE -->
+          <div class="col-12">
+            <div class="field">
+              <label for="address">Adresse <span class="required">*</span></label>
+              <textarea rows="4" 
+                        cols="30" 
+                        [(ngModel)]="employee.address" 
+                        pInputTextarea
+                        [autoResize]="true"
+                        placeholder="Adresse complète..."
+                        required
+                        [ngClass]="{'input-error': stepErrors.step2.address}">
+              </textarea>
+              
+              <!-- 🆕 MESSAGE D'ERREUR -->
+              <div class="error-message" *ngIf="stepErrors.step2.address">
+                <i class="pi pi-times-circle"></i>
+                <span>{{ stepErrors.step2.address }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+
+      <!-- ÉTAPE 3 : DOCUMENTS -->
+<div class="step-content" *ngIf="currentStep === 3" [@fadeIn]>
+  <div class="step-content-inner">
+    <div class="form-section">
+      <div class="section-header">
+        <i class="pi pi-id-card"></i>
+        <span>Documents</span>
+      </div>
+      <div class="section-content">
+        <div class="grid">
+          <div class="col-6">
+            <div class="field">
+              <label for="cin">N° carte d'identité</label>
+              <input type="text" 
+                     pInputText 
+                     id="cin" 
+                     [(ngModel)]="employee.cin" 
+                     placeholder="XXXXXXXX" />
+            </div>
+          </div>
+
+          <div class="col-6">
+            <div class="field">
+              <!-- ✅ FIX: Retirer l'astérisque rouge et le required -->
+              <label for="socialSecurityNumber">N° Sécurité sociale</label>
+              <input type="text" 
+                     pInputText 
+                     id="socialSecurityNumber"
+                     [(ngModel)]="employee.socialSecurityNumber" 
+                     placeholder="XXXXXXXX" />
+              <!-- ✅ FIX: Retirer le message d'erreur -->
+            </div>
+          </div>
+
+          <div class="col-6">
+            <div class="field">
+              <label for="matricule">Matricule</label>
+              <input type="text" 
+                     pInputText 
+                     id="matricule" 
+                     [(ngModel)]="employee.matricule" 
+                     placeholder="EMP-XXXX" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+     <!-- ÉTAPE 4 : INFORMATIONS PROFESSIONNELLES -->
+<div class="step-content" *ngIf="currentStep === 4" [@fadeIn]>
+  <div class="step-content-inner">
+    
+    <!-- Informations Professionnelles -->
+    <div class="form-section">
+      <div class="section-header">
+        <i class="pi pi-briefcase"></i>
+        <span>Informations Professionnelles</span>
+      </div>
+      <div class="section-content">
+        <div class="grid">
+          <div class="col-6">
+            <div class="field">
+              <label for="categorie">Catégorie</label>
+              <input type="text" 
+                     pInputText 
+                     id="categorie" 
+                     [(ngModel)]="employee.categorie" 
+                     placeholder="Ex: Cadre" />
+            </div>
+          </div>
+
+          <div class="col-6">
+            <div class="field">
+              <label for="employmentType">Type d'emploi</label>
+              <p-dropdown [options]="types" 
+                          [(ngModel)]="employee.employmentType" 
+                          optionLabel="label"
+                          optionValue="value" 
+                          placeholder="Sélectionner un type"
+                          inputId="employmentType">
+              </p-dropdown>
+            </div>
+          </div>
+
+          <div class="col-6">
+            <div class="field">
+              <label for="jobTitle">Titre du poste</label>
+              <input type="text" 
+                     pInputText 
+                     id="jobTitle" 
+                     [(ngModel)]="employee.jobTitle" 
+                     placeholder="Ex: Développeur" />
+            </div>
+          </div>
+
+          <!-- DÉPARTEMENT -->
+          <div class="col-6">
+            <div class="field">
+              <label for="department">Département <span class="required">*</span></label>
+              <input type="text" 
+                     pInputText 
+                     id="department" 
+                     [(ngModel)]="employee.department" 
+                     placeholder="Ex: IT"
+                     required
+                     [ngClass]="{'input-error': stepErrors.step4.department}" />
+              
+              <!-- 🆕 MESSAGE D'ERREUR -->
+              <div class="error-message" *ngIf="stepErrors.step4.department">
+                <i class="pi pi-times-circle"></i>
+                <span>{{ stepErrors.step4.department }}</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- DATE D'EMBAUCHE -->
+          <div class="col-6">
+            <div class="field">
+              <label for="hireDate">Date d'embauche <span class="required">*</span></label>
+              <p-calendar [iconDisplay]="'input'" 
+                          [showIcon]="true" 
+                          [autoZIndex]="true"
+                          dateFormat="dd/mm/yy" 
+                          appendTo="body"
+                          [(ngModel)]="employee.hireDate" 
+                          inputId="hireDate"
+                          [ngClass]="{'input-error': stepErrors.step4.hireDate}" />
+              
+              <!-- 🆕 MESSAGE D'ERREUR -->
+              <div class="error-message" *ngIf="stepErrors.step4.hireDate">
+                <i class="pi pi-times-circle"></i>
+                <span>{{ stepErrors.step4.hireDate }}</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-6">
+            <div class="field">
+              <label for="salary">Salaire</label>
+              <p-inputNumber [(ngModel)]="employee.salary" 
+                             suffix=" DT" 
+                             inputId="salary"
+                             [minFractionDigits]="3"
+                             [maxFractionDigits]="3"
+                             placeholder="0.000"
+                             locale="en-US">
+              </p-inputNumber>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Augmentation de salaire -->
+    <div class="form-section" *ngIf="employee.id">
+      <div class="section-header">
+        <i class="pi pi-arrow-up"></i>
+        <span>Augmentation de salaire</span>
+      </div>
+      <div class="section-content">
+        <div class="grid">
+          <div class="col-6">
+            <div class="field">
+              <label for="salaryIncreaseDate">Date d'augmentation</label>
+              <p-calendar [iconDisplay]="'input'" 
+                          [showIcon]="true" 
+                          [autoZIndex]="true"
+                          dateFormat="dd/mm/yy" 
+                          appendTo="body"
+                          [(ngModel)]="salaryIncreaseDate" 
+                          inputId="salaryIncreaseDate">
+              </p-calendar>
+            </div>
+          </div>
+
+          <div class="col-6">
+            <div class="field">
+              <label for="salaryIncreaseAmount">Montant d'augmentation</label>
+              <p-inputNumber [(ngModel)]="salaryIncreaseAmount" 
+                             suffix=" DT" 
+                             inputId="salaryIncreaseAmount"
+                             [minFractionDigits]="3"
+                             [maxFractionDigits]="3"
+                             placeholder="0.000"
+                             locale="en-US">
+              </p-inputNumber>
+            </div>
+          </div>
+
+          <div class="col-12">
+            <div class="field">
+              <label for="salaryIncreaseRequestedBy">Demandé par</label>
+              <input type="text" 
+                     pInputText 
+                     id="salaryIncreaseRequestedBy" 
+                     [(ngModel)]="salaryIncreaseRequestedBy" 
+                     placeholder="Ex: Directeur RH" />
+            </div>
+          </div>
+
+          <div class="col-12">
+            <div class="field">
+              <p-button 
+                label="Ajouter à la liste" 
+                icon="pi pi-plus" 
+                (onClick)="addSalaryIncreaseToList()"
+                styleClass="p-button-sm">
+              </p-button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tableau des augmentations ajoutées (nouvelles) -->
+      <div class="section-content" *ngIf="salaryIncreasesList.length > 0" style="margin-top: 1rem;">
+        <div class="field">
+          <label>Liste des augmentations à enregistrer</label>
+          <p-table [value]="salaryIncreasesList" 
+                   [paginator]="false" 
+                   styleClass="p-datatable-sm"
+                   [tableStyle]="{'min-width': '50rem'}">
+            <ng-template pTemplate="header">
+              <tr>
+                <th>Date d'augmentation</th>
+                <th>Montant d'augmentation</th>
+                <th>Demandé par</th>
+                <th style="width: 5rem">Action</th>
+              </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-increase let-index="rowIndex">
+              <tr>
+                <td>{{ formatDateForDisplay(increase.date) }}</td>
+                <td>{{ increase.amount ? (increase.amount | number:'1.3-3') + ' DT' : '-' }}</td>
+                <td>{{ increase.requestedBy || '-' }}</td>
+                <td>
+                  <p-button 
+                    icon="pi pi-trash" 
+                    styleClass="p-button-danger p-button-text p-button-sm"
+                    (onClick)="removeSalaryIncreaseFromList(index)"
+                    pTooltip="Supprimer"
+                    tooltipPosition="top">
+                  </p-button>
+                </td>
+              </tr>
+            </ng-template>
+            <ng-template pTemplate="emptymessage">
+              <tr>
+                <td colspan="4" style="text-align: center;">Aucune augmentation ajoutée</td>
+              </tr>
+            </ng-template>
+          </p-table>
+        </div>
+      </div>
+
+      <!-- Tableau des augmentations existantes -->
+      <div class="section-content" style="margin-top: 1rem;">
+        <div class="field">
+          <label>Historique des augmentations de salaire</label>
+          <p-table [value]="existingSalaryIncreases" 
+                   [paginator]="false" 
+                   [loading]="loadingSalaryIncreases"
+                   styleClass="p-datatable-sm"
+                   [tableStyle]="{'min-width': '50rem'}">
+            <ng-template pTemplate="header">
+              <tr>
+                <th>Date d'augmentation</th>
+                <th>Montant d'augmentation</th>
+                <th>Demandé par</th>
+                <th style="width: 5rem">Action</th>
+              </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-increase>
+              <tr>
+                <td>{{ formatDateStringForDisplay(increase.increaseDate) }}</td>
+                <td>{{ increase.increaseAmount ? (increase.increaseAmount | number:'1.3-3') + ' DT' : '-' }}</td>
+                <td>{{ increase.requestedBy || '-' }}</td>
+                <td>
+                  <p-button 
+                    icon="pi pi-trash" 
+                    styleClass="p-button-danger p-button-text p-button-sm"
+                    (onClick)="deleteExistingSalaryIncrease(increase.id!)"
+                    pTooltip="Supprimer"
+                    tooltipPosition="top">
+                  </p-button>
+                </td>
+              </tr>
+            </ng-template>
+            <ng-template pTemplate="emptymessage">
+              <tr>
+                <td colspan="4" style="text-align: center;">
+                  <span *ngIf="!loadingSalaryIncreases">Aucune augmentation enregistrée</span>
+                  <span *ngIf="loadingSalaryIncreases">Chargement...</span>
+                </td>
+              </tr>
+            </ng-template>
+          </p-table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Statut du Contrat (inchangé) -->
+    <div class="form-section">
+      <div class="section-header">
+        <i class="pi pi-exclamation-triangle"></i>
+        <span>Statut du Contrat</span>
+      </div>
+      <div class="section-content">
+        <div class="field-checkbox">
+          <p-checkbox inputId="suspended" 
+                      [(ngModel)]="employee.suspended" 
+                      [binary]="true">
+          </p-checkbox>
+          <label for="suspended">Contrat suspendu ?</label>
+        </div>
+
+        <div *ngIf="employee.suspended" class="grid">
+          <div class="col-6">
+            <div class="field">
+              <label for="dateSuspension">Date de suspension</label>
+              <p-calendar inputId="dateSuspension"
+                          [(ngModel)]="employee.dateSuspension" 
+                          dateFormat="dd/mm/yy"
+                          appendTo="body"
+                          [showIcon]="true"
+                          [autoZIndex]="true">
+              </p-calendar>
+            </div>
+          </div>
+
+          <div class="col-12">
+            <div class="field">
+              <label for="raisonSuspension">Raison de la suspension</label>
+              <textarea pInputTextarea 
+                        [(ngModel)]="employee.raisonSuspension" 
+                        id="raisonSuspension"
+                        rows="4" 
+                        [autoResize]="true"
+                        placeholder="Décrivez brièvement la raison de la suspension...">
+              </textarea>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    </div>
+  </ng-template>
+
+  <!-- ===========================
+       FOOTER AVEC NAVIGATION
+       =========================== -->
+  <!-- ===========================
+     FOOTER AVEC NAVIGATION MODERNISÉ
+     =========================== -->
+<ng-template pTemplate="footer">
+  <div class="dialog-footer-modern">
+    
+    <!-- Bouton Annuler (à gauche) -->
+    <button pButton 
+            pRipple 
+            label="Annuler" 
+            icon="pi pi-times" 
+            class="btn-cancel-modern"
+            (click)="hideDialog()">
+    </button>
+
+    <!-- Navigation principale (à droite) -->
+    <div class="navigation-buttons-modern">
+      
+      <!-- Bouton Précédent -->
+      <button pButton 
+              pRipple 
+              label="Précédent" 
+              icon="pi pi-chevron-left" 
+              class="btn-previous-modern"
+              (click)="previousStep()"
+              *ngIf="currentStep > 1">
+      </button>
+
+      <!-- Bouton Suivant / Enregistrer -->
+      <button pButton 
+              pRipple 
+              [label]="currentStep < totalSteps ? 'Suivant' : 'Enregistrer'" 
+              [icon]="currentStep < totalSteps ? 'pi pi-chevron-right' : 'pi pi-check'"
+              iconPos="right"
+              class="btn-next-modern"
+              [ngClass]="{'btn-save-modern': currentStep === totalSteps}"
+              (click)="nextStep()">
+      </button>
+    </div>
+  </div>
+</ng-template>
+</p-dialog>
+
+
+
+
+
+
+        <p-dialog [(visible)]="deleteEmployeeDialog" header="Confirm" [modal]="true" [style]="{ width: '450px' }">
+            <div class="flex align-items-center justify-content-center">
+                <i class="pi pi-exclamation-triangle mr-3" style="font-size: 2rem"></i>
+                <span *ngIf="employee">Are you sure you want to delete <b>{{ employee.firstname + ' '+ employee.lastname
+                        }}</b>?</span>
+            </div>
+            <ng-template pTemplate="footer">
+                <button pButton pRipple icon="pi pi-times" class="p-button-text" label="No"
+                    (click)="deleteEmployeeDialog = false"></button>
+                <button pButton pRipple icon="pi pi-check" class="p-button-text" label="Yes"
+                    (click)="confirmDelete()"></button>
+            </ng-template>
+        </p-dialog>
+
+        <p-dialog [(visible)]="deleteEmployeesDialog" header="Confirm" [modal]="true" [style]="{ width: '450px' }">
+            <div class="flex align-items-center justify-content-center">
+                <i class="pi pi-exclamation-triangle mr-3" style="font-size: 2rem"></i>
+                <span>Are you sure you want to delete selected employees?</span>
+            </div>
+            <ng-template pTemplate="footer">
+                <button pButton pRipple icon="pi pi-times" class="p-button-text" label="No"
+                    (click)="deleteEmployeesDialog = false"></button>
+                <button pButton pRipple icon="pi pi-check" class="p-button-text" label="Yes"
+                    (click)="confirmDeleteSelected()"></button>
+            </ng-template>
+        </p-dialog>
+    </div>
+</div>

@@ -1,0 +1,500 @@
+// /* ============================= */
+// /* PALETTE DE COULEURS - BICAPACK */
+// /* ============================= */
+// $primary-orange: #FF8C42;
+// $primary-dark: #E67A2E;
+// $neutral-dark: #1a1a1a;
+// $neutral-medium: #8B7355;
+// $text-default: #5A4A3A;
+// $text-active: #B85C2E;
+// $success-green: #059669;
+// $danger-red: #DC2626;
+// $info-blue: #2563EB;
+// $bg-beige: #F5E6D3;
+// $white: #FFFFFF;
+// $light-orange: #FFE5D9;
+
+// /* ============================= */
+// /* TOPBAR - GLASSMORPHISM ORIGINAL */
+// /* ============================= */
+// :host ::ng-deep .layout-topbar {
+//   position: fixed !important;
+//   top: 0 !important;
+//   left: 0 !important;
+//   right: 0 !important;
+//   height: 70px !important;
+//   z-index: 1000 !important;
+  
+//   /* Même effet de transparence que votre image */
+//   background: rgba(255, 255, 255, 0.7) !important;
+//   // backdrop-filter: blur(6px) !important;
+//   // -webkit-backdrop-filter: blur(8px) !important;
+//   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1) !important;
+//   border-bottom: 1px solid rgba(0, 0, 0, 0.05) !important;
+// }
+
+// /* Enlever les backgrounds des enfants */
+// :host ::ng-deep .layout-topbar * {
+//   background-color: transparent !important;
+// }
+
+// /* ============================= */
+// /* LAYOUT WRAPPER */
+// /* ============================= */
+// :host ::ng-deep .layout-wrapper {
+//   padding-top: 70px !important;
+//   min-height: 100vh;
+//   display: flex;
+// }
+
+// /* ============================= */
+// /* SIDEBAR - ALIGNÉ EXACTEMENT AVEC LE CONTENU BLANC */
+// /* ============================= */
+// :host ::ng-deep .layout-sidebar {
+//   position: fixed !important;
+//   top: 90px !important; /* ⭐ 70px (topbar) + 20px (pour s'aligner avec le contenu) */
+//   left: 20px !important;
+//   width: 260px !important;
+//   height: calc(100vh - 110px) !important; /* ⭐ Ajusté pour correspondre */
+//   z-index: 999 !important;
+  
+//   /* ⭐ MÊME TRANSPARENCE QUE VOTRE TOPBAR ACTUEL */
+//   background: rgba(255, 255, 255, 0.7) !important;
+//   // backdrop-filter: blur(6px) !important;
+//   // -webkit-backdrop-filter: blur(8px) !important;
+  
+//   /* ⭐ COINS ARRONDIS */
+//   border-radius: 20px !important;
+  
+//   /* Bordures et ombres élégantes */
+//   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08) !important;
+//   border: 1px solid rgba(255, 140, 66, 0.1) !important;
+  
+//   /* Animation d'apparition */
+//   animation: slideInLeft 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  
+//   /* Padding interne */
+//   padding: 1.5rem 0 !important;
+//   overflow: hidden !important;
+// }
+
+// /* Enlever backgrounds des enfants du sidebar */
+// :host ::ng-deep .layout-sidebar * {
+//   background-color: transparent !important;
+// }
+
+// /* Remettre le background uniquement pour le sidebar */
+// :host ::ng-deep .layout-sidebar {
+//   background: rgba(255, 255, 255, 0.7) !important;
+// }
+
+// /* Animation d'apparition */
+// @keyframes slideInLeft {
+//   from {
+//     opacity: 0;
+//     transform: translateX(-30px);
+//   }
+//   to {
+//     opacity: 1;
+//     transform: translateX(0);
+//   }
+// }
+
+// /* ============================= */
+// /* MAIN CONTAINER - ALIGNÉ AVEC SIDEBAR */
+// /* ============================= */
+// :host ::ng-deep .layout-main-container {
+//   margin-left: 300px !important; /* 260px (sidebar) + 40px (espace) */
+//   margin-top: 20px !important; /* ⭐ 20px pour créer l'espace après le topbar */
+//   padding: 0 20px 20px 0 !important;
+//   width: calc(100% - 300px) !important;
+//   min-height: calc(100vh - 90px) !important;
+// }
+
+// :host ::ng-deep .layout-main {
+//   border-radius: 16px;
+//   padding: 2rem;
+//   box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+//   min-height: calc(100vh - 150px);
+// }
+
+// /* ============================= */
+// /* SCROLLBAR PERSONNALISÉE SIDEBAR */
+// /* ============================= */
+// :host ::ng-deep .layout-sidebar {
+//   overflow-y: auto !important;
+//   overflow-x: hidden !important;
+  
+//   /* Scrollbar moderne orange */
+//   scrollbar-width: thin;
+//   scrollbar-color: rgba(255, 140, 66, 0.4) transparent;
+  
+//   &::-webkit-scrollbar {
+//     width: 6px;
+//   }
+  
+//   &::-webkit-scrollbar-track {
+//     background: transparent;
+//     margin: 10px 0;
+//   }
+  
+//   &::-webkit-scrollbar-thumb {
+//     background: linear-gradient(180deg, 
+//       rgba(255, 140, 66, 0.5), 
+//       rgba(255, 140, 66, 0.3)
+//     );
+//     border-radius: 10px;
+//     transition: all 0.3s ease;
+    
+//     &:hover {
+//       background: linear-gradient(180deg, 
+//         rgba(255, 140, 66, 0.7), 
+//         rgba(255, 140, 66, 0.5)
+//       );
+//     }
+//   }
+// }
+
+// /* Masquer scrollbars PrimeNG */
+// :host ::ng-deep .p-scrollpanel-content,
+// :host ::ng-deep .p-scrollpanel-wrapper {
+//   scrollbar-width: none !important;
+//   -ms-overflow-style: none !important;
+//   overflow: hidden !important;
+// }
+
+// :host ::ng-deep .p-scrollpanel-content::-webkit-scrollbar,
+// :host ::ng-deep .p-scrollpanel-wrapper::-webkit-scrollbar {
+//   display: none !important;
+// }
+
+// /* ============================= */
+// /* AMÉLIORATION DES ITEMS DU MENU */
+// /* ============================= */
+// :host ::ng-deep .layout-menuitem-link {
+//   transition: all 0.25s ease;
+// }
+
+// /* Hover élégant */
+// :host ::ng-deep .layout-menuitem:not(.active-menuitem):hover .layout-menuitem-link {
+//   background: rgba(255, 140, 66, 0.12) !important;
+//   transform: translateX(3px);
+// }
+
+// :host ::ng-deep .layout-menuitem:not(.active-menuitem):hover .layout-menuitem-icon {
+//   color: #FF8C42 !important;
+//   transform: scale(1.05);
+// }
+
+// :host ::ng-deep .layout-menuitem:not(.active-menuitem):hover .layout-menuitem-text {
+//   color: #E67A2E !important;
+//   font-weight: 600;
+// }
+
+// /* Style actif */
+// :host ::ng-deep .layout-menuitem.active-menuitem .layout-menuitem-link,
+// :host ::ng-deep .router-link-active {
+//   background: linear-gradient(135deg, #FFE5D9 0%, #FFF4ED 100%) !important;
+//   border-left: 3px solid #FF8C42 !important;
+//   box-shadow: 0 2px 8px rgba(255, 140, 66, 0.15);
+// }
+
+// :host ::ng-deep .layout-menuitem.active-menuitem .layout-menuitem-icon,
+// :host ::ng-deep .router-link-active .layout-menuitem-icon {
+//   color: #E67A2E !important;
+// }
+
+// :host ::ng-deep .layout-menuitem.active-menuitem .layout-menuitem-text,
+// :host ::ng-deep .router-link-active .layout-menuitem-text {
+//   color: #E67A2E !important;
+//   font-weight: 700 !important;
+// }
+
+// /* Séparateurs élégants */
+// :host ::ng-deep .layout-menu-separator {
+//   background: linear-gradient(
+//     90deg,
+//     transparent 0%,
+//     rgba(255, 140, 66, 0.3) 50%,
+//     transparent 100%
+//   ) !important;
+//   height: 1px;
+//   margin: 1rem 1.5rem;
+// }
+
+// /* ============================= */
+// /* RESPONSIVE DESIGN */
+// /* ============================= */
+// @media (max-width: 991px) {
+//   :host ::ng-deep .layout-sidebar {
+//     left: -280px !important;
+//     transition: left 0.3s ease;
+    
+//     &.layout-sidebar-active {
+//       left: 0 !important;
+//       border-radius: 0 20px 20px 0 !important;
+//     }
+//   }
+  
+//   :host ::ng-deep .layout-main-container {
+//     margin-left: 0 !important;
+//     width: 100% !important;
+//     padding: 20px !important;
+//   }
+// }
+
+// /* ============================= */
+// /* EFFET HOVER SIDEBAR */
+// /* ============================= */
+// :host ::ng-deep .layout-sidebar {
+//   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  
+//   &:hover {
+//     box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12) !important;
+//   }
+// }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ============================= */
+/* PALETTE DE COULEURS - BICAPACK */
+/* ============================= */
+$primary-orange: #FF8C42;
+$primary-dark: #E67A2E;
+$neutral-dark: #1a1a1a;
+$neutral-medium: #8B7355;
+$text-default: #5A4A3A;
+$text-active: #B85C2E;
+$success-green: #059669;
+$danger-red: #DC2626;
+$info-blue: #2563EB;
+$bg-beige: #F5E6D3;
+$white: #FFFFFF;
+$light-orange: #FFE5D9;
+
+/* ============================= */
+/* TOPBAR - GLASSMORPHISM */
+/* ============================= */
+:host ::ng-deep .layout-topbar {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  height: 70px !important;
+  z-index: 1000 !important;
+  
+  background: rgba(255, 255, 255, 0.7) !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1) !important;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05) !important;
+}
+
+:host ::ng-deep .layout-topbar * {
+  background-color: transparent !important;
+}
+
+/* ============================= */
+/* LAYOUT WRAPPER */
+/* ============================= */
+:host ::ng-deep .layout-wrapper {
+  padding-top: 70px !important;
+  min-height: 100vh;
+  display: flex;
+}
+
+/* ============================= */
+/* SIDEBAR - AVEC ANIMATIONS */
+/* ============================= */
+:host ::ng-deep .layout-sidebar {
+  position: fixed !important;
+  top: 90px !important;
+  left: 20px !important;
+  width: 260px !important;
+  height: calc(100vh - 110px) !important;
+  z-index: 999 !important;
+  
+  background: rgba(255, 255, 255, 0.7) !important;
+  border-radius: 20px !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08) !important;
+  border: 1px solid rgba(255, 140, 66, 0.1) !important;
+  padding: 1.5rem 0 !important;
+  overflow: hidden !important;
+  
+  /* ⭐ TRANSITIONS FLUIDES */
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+              opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* ⭐ SIDEBAR CACHÉ - GLISSE À GAUCHE */
+:host ::ng-deep .layout-sidebar-hidden {
+  transform: translateX(-300px) !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+:host ::ng-deep .layout-sidebar * {
+  background-color: transparent !important;
+}
+
+:host ::ng-deep .layout-sidebar {
+  background: rgba(255, 255, 255, 0.7) !important;
+}
+
+/* ============================= */
+/* MAIN CONTAINER - RESPONSIVE */
+/* ============================= */
+:host ::ng-deep .layout-main-container {
+  margin-left: 300px !important; /* 260px sidebar + 40px espace */
+  margin-top: 20px !important;
+  padding: 0 20px 20px 0 !important;
+  width: calc(100% - 300px) !important;
+  min-height: calc(100vh - 90px) !important;
+  
+  /* ⭐ TRANSITION FLUIDE */
+  transition: margin-left 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+              width 0.4s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+/* ⭐ MAIN CONTAINER ÉTENDU (sidebar caché) */
+:host ::ng-deep .layout-main-container-expanded {
+  margin-left: 20px !important;
+  width: calc(100% - 40px) !important;
+}
+
+:host ::ng-deep .layout-main {
+  border-radius: 16px;
+  padding: 2rem;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+  min-height: calc(100vh - 150px);
+  transition: all 0.3s ease;
+}
+
+/* ============================= */
+/* SCROLLBAR SIDEBAR */
+/* ============================= */
+:host ::ng-deep .layout-sidebar {
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 140, 66, 0.4) transparent;
+  
+  &::-webkit-scrollbar {
+    width: 6px;
+  }
+  
+  &::-webkit-scrollbar-track {
+    background: transparent;
+    margin: 10px 0;
+  }
+  
+  &::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, 
+      rgba(255, 140, 66, 0.5), 
+      rgba(255, 140, 66, 0.3)
+    );
+    border-radius: 10px;
+    transition: all 0.3s ease;
+    
+    &:hover {
+      background: linear-gradient(180deg, 
+        rgba(255, 140, 66, 0.7), 
+        rgba(255, 140, 66, 0.5)
+      );
+    }
+  }
+}
+
+/* ============================= */
+/* MENU ITEMS */
+/* ============================= */
+:host ::ng-deep .layout-menuitem-link {
+  transition: all 0.25s ease;
+}
+
+:host ::ng-deep .layout-menuitem:not(.active-menuitem):hover .layout-menuitem-link {
+  background: rgba(255, 140, 66, 0.12) !important;
+  transform: translateX(3px);
+}
+
+:host ::ng-deep .layout-menuitem:not(.active-menuitem):hover .layout-menuitem-icon {
+  color: #FF8C42 !important;
+  transform: scale(1.05);
+}
+
+:host ::ng-deep .layout-menuitem:not(.active-menuitem):hover .layout-menuitem-text {
+  color: #E67A2E !important;
+  font-weight: 600;
+}
+
+:host ::ng-deep .layout-menuitem.active-menuitem .layout-menuitem-link,
+:host ::ng-deep .router-link-active {
+  background: linear-gradient(135deg, #FFE5D9 0%, #FFF4ED 100%) !important;
+  border-left: 3px solid #FF8C42 !important;
+  box-shadow: 0 2px 8px rgba(255, 140, 66, 0.15);
+}
+
+:host ::ng-deep .layout-menuitem.active-menuitem .layout-menuitem-icon,
+:host ::ng-deep .router-link-active .layout-menuitem-icon {
+  color: #E67A2E !important;
+}
+
+:host ::ng-deep .layout-menuitem.active-menuitem .layout-menuitem-text,
+:host ::ng-deep .router-link-active .layout-menuitem-text {
+  color: #E67A2E !important;
+  font-weight: 700 !important;
+}
+
+:host ::ng-deep .layout-menu-separator {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 140, 66, 0.3) 50%,
+    transparent 100%
+  ) !important;
+  height: 1px;
+  margin: 1rem 1.5rem;
+}
+
+/* ============================= */
+/* RESPONSIVE - MOBILE */
+/* ============================= */
+@media (max-width: 991px) {
+  :host ::ng-deep .layout-sidebar {
+    left: 0 !important;
+    border-radius: 0 20px 20px 0 !important;
+    
+    &.layout-sidebar-hidden {
+      transform: translateX(-300px) !important;
+    }
+  }
+  
+  :host ::ng-deep .layout-main-container {
+    margin-left: 0 !important;
+    width: 100% !important;
+    padding: 20px !important;
+  }
+  
+  :host ::ng-deep .layout-main-container-expanded {
+    margin-left: 0 !important;
+    width: 100% !important;
+  }
+}
+
+/* ============================= */
+/* HOVER EFFECT */
+/* ============================= */
+:host ::ng-deep .layout-sidebar:not(.layout-sidebar-hidden):hover {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12) !important;
+}

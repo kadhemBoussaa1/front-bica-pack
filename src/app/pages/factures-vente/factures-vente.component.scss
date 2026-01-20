@@ -1,0 +1,1441 @@
+
+
+/* =========================
+   Background spécifique - Offres de Prix
+   ========================= */
+
+// Forcer le background sur le body directement
+// ::ng-deep body {
+//   //  background: red !important; // Test : vous devriez voir du rouge
+//   // background: url('/assets/images/camion-fournisseur.png') no-repeat center center fixed !important;
+//   // background-size: cover !important;
+//      background: url('/assets/layout/images/cards-screen.webp') no-repeat center center fixed !important;
+//   background-size: cover !important;
+// }
+
+
+:host {
+  display: block;
+  position: relative;
+  min-height: 100vh;
+  
+  // Background layer that covers entire viewport
+  &::before {
+    content: '';
+    position: fixed; // Fixed to viewport
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100vw;
+    height: 100vh;
+    background: url('/assets/layout/images/cards-screen.webp') no-repeat center center;
+    background-size: cover;
+    background-color: #f8f5f0;
+    background-attachment: scroll; // Changed from 'fixed'
+    z-index: -1;
+    pointer-events: none;
+    
+    // Performance optimizations
+    will-change: transform;
+    transform: translateZ(0); // GPU acceleration
+    contain: strict; // Maximum containment
+  }
+}
+
+
+// Overlay pour lisibilité
+.factures-vente-page {
+  position: relative;
+  min-height: 100vh;
+  
+  &::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    // background: linear-gradient(135deg, 
+    //   rgba(254, 243, 226, 0.82) 0%, 
+    //   rgba(250, 232, 200, 0.88) 100%);
+    z-index: -1;
+    pointer-events: none;
+  }
+}
+
+/* =========================
+   GLASSMORPHISM - Palette Neutre avec Orange
+   ========================= */
+
+:host {
+  --glass-bg: rgba(255, 255, 255, 0.25);
+  --glass-border: rgba(255, 255, 255, 0.18);
+  --glass-shadow: rgba(0, 0, 0, 0.1);
+  --orange-primary: #FF8C42;
+  --orange-hover: #FF7425;
+  --text-dark: #2D2D2D;
+  --text-light: #6B6B6B;
+  --success-glass: rgba(34, 197, 94, 0.85);
+  --warning-glass: rgba(251, 146, 60, 0.85);
+  --danger-glass: rgba(239, 68, 68, 0.85);
+  --info-glass: rgba(59, 130, 246, 0.85);
+}
+
+/* =========================
+   FILTRES GLASSMORPHISM
+   ========================= */
+.filters-glass {
+  padding: 0 1rem 1rem;
+}
+
+.filters-row-glass {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+/* Bouton "Nouvelle commande" */
+:host ::ng-deep .p-button-orange-glass {
+  background: var(--orange-primary) !important;
+  border: none !important;
+  color: #fff !important;
+  padding: 0.75rem 1.5rem !important;
+  border-radius: 12px !important;
+  font-weight: 600 !important;
+  box-shadow: 0 4px 16px rgba(255, 140, 66, 0.3) !important;
+  transition: all 0.3s ease !important;
+
+  &:hover {
+    background: var(--orange-hover) !important;
+    transform: translateY(-2px) !important;
+    box-shadow: 0 6px 20px rgba(255, 140, 66, 0.4) !important;
+  }
+}
+
+
+/* Filtres droite */
+.filters-right-glass {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-left: auto;
+}
+
+/* Recherche glassmorphism */
+.search-glass {
+  position: relative;
+
+  i {
+    color: var(--text-light) !important;
+  }
+}
+
+:host ::ng-deep .input-glass {
+  background: rgba(255, 255, 255, 0.4) !important;
+  // backdrop-filter: blur(10px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
+  border-radius: 12px !important;
+  padding: 0.65rem 1rem 0.65rem 2.5rem !important;
+  color: var(--text-dark) !important;
+  font-weight: 500 !important;
+  min-width: 220px; /* Réduit de 250px */
+  transition: all 0.3s ease !important;
+
+  &::placeholder {
+    color: rgba(107, 107, 107, 0.6) !important;
+  }
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.5) !important;
+    border-color: rgba(255, 255, 255, 0.5) !important;
+  }
+
+  &:focus {
+    background: rgba(255, 255, 255, 0.6) !important;
+    border-color: var(--orange-primary) !important;
+    box-shadow: 0 0 0 3px rgba(255, 140, 66, 0.15) !important;
+    outline: none !important;
+  }
+}
+
+
+
+/* ============================================
+   IMPORTANT: Assurez-vous que encapsulation 
+   est ViewEncapsulation.None dans le component
+   ============================================ */
+
+/* DIALOG */
+::ng-deep .facture-dialog-clean {
+  .p-dialog {
+    border-radius: 24px !important;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15) !important;
+  }
+
+  .p-dialog-header {
+    display: none !important;
+  }
+
+  .p-dialog-content {
+    padding: 0 !important;
+    background: white !important;
+    border-radius: 24px !important;
+  }
+}
+
+/* HEADER */
+.header-simple {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 2rem 2rem 1.5rem 2rem;
+  background: white;
+
+  .icon-circle-orange {
+    width: 56px;
+    height: 56px;
+    background: #FF8C42;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    i {
+      font-size: 1.75rem;
+      color: white;
+    }
+  }
+
+  .header-title h2 {
+    margin: 0 0 0.25rem 0;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #111827;
+  }
+
+  .header-title p {
+    margin: 0;
+    font-size: 0.875rem;
+    color: #6B7280;
+  }
+}
+
+/* CHAMPS PRINCIPAUX */
+.main-fields {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+  padding: 1.5rem 2rem 2rem 2rem;
+  background: white;
+}
+
+.field-group label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #111827;
+  margin-bottom: 0.5rem;
+}
+
+.field-group label i {
+  font-size: 0.875rem;
+  color: #FF8C42;
+}
+
+/* INPUTS */
+::ng-deep .input-clean .p-autocomplete-input,
+::ng-deep .calendar-clean .p-inputtext,
+::ng-deep .dropdown-clean .p-dropdown {
+  width: 100% !important;
+  padding: 0.625rem 0.875rem !important;
+  border: 1px solid #E5E7EB !important;
+  border-radius: 8px !important;
+  font-size: 0.875rem !important;
+  color: #111827 !important;
+  background: white !important;
+}
+
+::ng-deep .input-clean .p-autocomplete-input:focus,
+::ng-deep .calendar-clean .p-inputtext:focus,
+::ng-deep .dropdown-clean.p-focus .p-dropdown {
+  border-color: #FF8C42 !important;
+  box-shadow: 0 0 0 3px rgba(255, 140, 66, 0.1) !important;
+  outline: none !important;
+}
+
+::ng-deep .input-clean .p-autocomplete-dropdown,
+::ng-deep .calendar-clean .p-datepicker-trigger,
+::ng-deep .dropdown-clean .p-dropdown-trigger {
+  color: #6B7280 !important;
+  background: transparent !important;
+  border: none !important;
+}
+
+/* TABLEAU - FOND GRIS */
+.table-wrapper {
+  background: #F9FAFB;
+  padding: 2rem;
+}
+
+::ng-deep .table-clean .p-datatable {
+  background: white !important;
+  border: 1px solid #E5E7EB !important;
+  border-radius: 12px !important;
+}
+
+::ng-deep .table-clean .p-datatable-thead > tr > th {
+  background: #F9FAFB !important;
+  color: #111827 !important;
+  font-weight: 600 !important;
+  font-size: 0.8125rem !important;
+  padding: 0.875rem 0.75rem !important;
+  border: none !important;
+  border-bottom: 1px solid #E5E7EB !important;
+}
+
+::ng-deep .table-clean .p-datatable-tbody > tr {
+  background: white !important;
+}
+
+::ng-deep .table-clean .p-datatable-tbody > tr:hover {
+  background: #F9FAFB !important;
+}
+
+::ng-deep .table-clean .p-datatable-tbody > tr > td {
+  padding: 0.75rem !important;
+  border: none !important;
+  border-bottom: 1px solid #F3F4F6 !important;
+  font-size: 0.875rem !important;
+  color: #111827 !important;
+}
+
+::ng-deep .table-clean .p-datatable-tbody > tr > td input {
+  width: 100% !important;
+  padding: 0.5rem 0.625rem !important;
+  border: 1px solid #E5E7EB !important;
+  border-radius: 6px !important;
+  font-size: 0.875rem !important;
+}
+
+::ng-deep .table-clean .p-datatable-tbody > tr > td input:focus {
+  border-color: #FF8C42 !important;
+  box-shadow: 0 0 0 2px rgba(255, 140, 66, 0.1) !important;
+  outline: none !important;
+}
+
+::ng-deep .table-clean .p-datatable-tbody > tr > td.total-col {
+  font-weight: 600;
+}
+
+/* BOUTON AJOUTER LIGNE */
+.add-line-section {
+  margin-top: 1.25rem;
+}
+
+::ng-deep .btn-add-line {
+  background: white !important;
+  border: 2px dashed #FF8C42 !important;
+  color: #FF8C42 !important;
+  padding: 0.625rem 1.25rem !important;
+  border-radius: 8px !important;
+  font-weight: 500 !important;
+  font-size: 0.875rem !important;
+}
+
+::ng-deep .btn-add-line:hover {
+  background: rgba(255, 140, 66, 0.05) !important;
+  border-style: solid !important;
+}
+
+/* TOTAUX */
+.totals-box {
+  margin-top: 1.5rem;
+  margin-left: auto;
+  max-width: 350px;
+  background: white;
+  border: 1px solid #E5E7EB;
+  border-radius: 10px;
+  padding: 1rem 1.25rem;
+}
+
+.total-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.625rem 0;
+  font-size: 0.875rem;
+}
+
+.total-line:not(:last-child) {
+  border-bottom: 1px solid #F3F4F6;
+}
+
+.total-line span:first-child {
+  color: #6B7280;
+  font-weight: 400;
+}
+
+.total-line span:last-child {
+  color: #111827;
+  font-weight: 600;
+}
+
+.total-line.final {
+  padding-top: 0.75rem;
+  margin-top: 0.5rem;
+  border-top: 1px solid #E5E7EB !important;
+}
+
+.total-line.final span:first-child {
+  color: #111827;
+  font-weight: 700;
+}
+
+.total-line.final .amount-orange {
+  color: #FF8C42 !important;
+  font-size: 1.25rem !important;
+  font-weight: 700 !important;
+}
+
+/* 3 CARTES */
+.three-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  padding: 2rem;
+  background: white;
+}
+
+.card-item {
+  background: white;
+  border: 1px solid #E5E7EB;
+  border-radius: 12px;
+  padding: 1.5rem;
+}
+
+.card-item:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.card-head {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  margin-bottom: 1.25rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #F3F4F6;
+}
+
+.card-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.card-icon i {
+  font-size: 1.125rem;
+  color: white;
+}
+
+.card-icon.green {
+  background: #10B981;
+}
+
+.card-icon.orange {
+  background: #FF8C42;
+}
+
+.card-icon.yellow {
+  background: #F59E0B;
+}
+
+.card-head h4 {
+  margin: 0;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  color: #111827;
+}
+
+.card-body label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #111827;
+  margin-bottom: 0.5rem;
+}
+
+/* FOOTER */
+.footer-actions {
+  display: flex;
+  justify-content: flex-end;
+  padding: 1.5rem 2rem 2rem;
+  background: white;
+  border-top: 1px solid #F3F4F6;
+  border-radius: 0 0 24px 24px;
+}
+
+::ng-deep .btn-save {
+  background: #10B981 !important;
+  border: none !important;
+  color: white !important;
+  padding: 0.75rem 2rem !important;
+  border-radius: 8px !important;
+  font-weight: 600 !important;
+  font-size: 0.9375rem !important;
+}
+
+::ng-deep .btn-save:hover {
+  background: #059669 !important;
+  transform: translateY(-1px) !important;
+}
+
+/* RESPONSIVE */
+@media (max-width: 1200px) {
+  .main-fields {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 1024px) {
+  .three-cards {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .main-fields {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+
+/* BOUTON DE FERMETURE  de dialog */
+::ng-deep .facture-dialog-clean .close-button {
+  position: absolute !important;
+  top: 1.25rem !important;
+  right: 1.25rem !important;
+  width: 2.5rem !important;
+  height: 2.5rem !important;
+  background: transparent !important;
+  border: none !important;
+  color: #6B7280 !important;
+  z-index: 1000 !important;
+  transition: all 0.2s ease !important;
+
+  &:hover {
+    background: #F3F4F6 !important;
+    color: #111827 !important;
+    transform: rotate(90deg) !important;
+  }
+
+  .pi-times {
+    font-size: 1.125rem !important;
+  }
+}
+
+/* Ajuster le dialog-content pour le positionnement relatif */
+::ng-deep .facture-dialog-clean .p-dialog-content {
+  position: relative !important;
+}
+
+/* FOOTER MODERNE */
+.footer-actions-modern {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.5rem 2rem 2rem;
+  background: linear-gradient(to bottom, #FAFAFA 0%, white 100%);
+  border-top: 1px solid #E5E7EB;
+  border-radius: 0 0 24px 24px;
+}
+
+/* Bouton Sauvegarder - Orange Principal */
+::ng-deep .btn-save-orange {
+  background: linear-gradient(135deg, #FF8C42 0%, #FF7425 100%) !important;
+  border: none !important;
+  color: white !important;
+  padding: 0.875rem 2.5rem !important;
+  border-radius: 12px !important;
+  font-weight: 600 !important;
+  font-size: 0.9375rem !important;
+  box-shadow: 0 4px 16px rgba(255, 140, 66, 0.35) !important;
+  transition: all 0.3s ease !important;
+  position: relative !important;
+  overflow: hidden !important;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: left 0.5s ease;
+  }
+
+  &:hover {
+    background: linear-gradient(135deg, #FF7425 0%, #FF5E0E 100%) !important;
+    transform: translateY(-2px) !important;
+    box-shadow: 0 6px 24px rgba(255, 140, 66, 0.45) !important;
+
+    &::before {
+      left: 100%;
+    }
+  }
+
+  &:active {
+    transform: translateY(0) !important;
+  }
+
+  .pi-check-circle {
+    font-size: 1.125rem !important;
+  }
+}
+
+/* Bouton Téléverser - Glassmorphism Bleu */
+::ng-deep .btn-upload-glass {
+  background: rgba(59, 130, 246, 0.12) !important;
+  // backdrop-filter: blur(10px) !important;
+  border: 1.5px solid rgba(59, 130, 246, 0.3) !important;
+  color: #3B82F6 !important;
+  padding: 0.875rem 2rem !important;
+  border-radius: 12px !important;
+  font-weight: 600 !important;
+  font-size: 0.9375rem !important;
+  transition: all 0.3s ease !important;
+
+  &:hover {
+    background: rgba(59, 130, 246, 0.2) !important;
+    border-color: rgba(59, 130, 246, 0.5) !important;
+    transform: translateY(-2px) !important;
+    box-shadow: 0 4px 16px rgba(59, 130, 246, 0.25) !important;
+  }
+
+  &:active {
+    transform: translateY(0) !important;
+  }
+
+  .pi-cloud-upload {
+    font-size: 1.125rem !important;
+  }
+}
+
+/* Bouton Aperçu - Outline Moderne */
+::ng-deep .btn-preview-outline {
+  background: white !important;
+  border: 2px solid #E5E7EB !important;
+  color: #6B7280 !important;
+  padding: 0.875rem 2rem !important;
+  border-radius: 12px !important;
+  font-weight: 600 !important;
+  font-size: 0.9375rem !important;
+  transition: all 0.3s ease !important;
+
+  &:hover {
+    background: #F9FAFB !important;
+    border-color: #9CA3AF !important;
+    color: #111827 !important;
+    transform: translateY(-2px) !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08) !important;
+  }
+
+  &:active {
+    transform: translateY(0) !important;
+  }
+
+  .pi-eye {
+    font-size: 1.125rem !important;
+  }
+}
+
+/* Animation au chargement */
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.footer-actions-modern {
+  animation: slideInUp 0.4s ease-out;
+
+  button {
+    animation: slideInUp 0.4s ease-out;
+    animation-fill-mode: both;
+
+    &:nth-child(1) { animation-delay: 0.1s; }
+    &:nth-child(2) { animation-delay: 0.2s; }
+    &:nth-child(3) { animation-delay: 0.3s; }
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .footer-actions-modern {
+    flex-direction: column;
+    gap: 0.75rem;
+
+    button {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+}
+
+
+/* =========================
+   AJOUTEZ CE CODE À LA FIN DE VOTRE FICHIER SCSS
+   ========================= */
+
+/* =========================
+   DIALOG APERÇU FACTURE - Design Moderne Identique
+   ========================= */
+
+::ng-deep .apercu-dialog-modern {
+  .p-dialog {
+    border-radius: 20px !important;
+    box-shadow: 0 25px 80px rgba(0, 0, 0, 0.2) !important;
+    overflow: hidden !important;
+  }
+
+  .p-dialog-header {
+    display: none !important;
+  }
+
+  .p-dialog-content {
+    padding: 0 !important;
+    background: #FAFAFA !important;
+    border-radius: 20px !important;
+    max-height: 85vh !important;
+    overflow-y: auto !important;
+
+    /* Scroll personnalisé */
+    &::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    &::-webkit-scrollbar-track {
+      background: #F5F5F5;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background: #CCCCCC;
+      border-radius: 4px;
+
+      &:hover {
+        background: #AAAAAA;
+      }
+    }
+  }
+
+  .p-dialog-footer {
+    padding: 0 !important;
+    border: none !important;
+    background: transparent !important;
+  }
+}
+
+/* Container principal */
+.apercu-container {
+  background: #FAFAFA;
+  padding: 2rem 2.5rem;
+}
+
+/* =========================
+   HEADER avec Logo et Statut
+   ========================= */
+.apercu-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+  padding: 1.5rem 2rem;
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.logo-section {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.logo-circle {
+  width: 48px;
+  height: 48px;
+  background: linear-gradient(135deg, #FF8C42 0%, #FF7425 100%);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(255, 140, 66, 0.3);
+}
+
+.logo-text {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: white;
+}
+
+.company-info h3 {
+  margin: 0 0 0.25rem 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #1F2937;
+}
+
+.invoice-number {
+  margin: 0;
+  font-size: 0.875rem;
+  color: #6B7280;
+  font-weight: 500;
+}
+
+.status-badge-validated {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.625rem 1.25rem;
+  background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+  color: white;
+  border-radius: 24px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+
+  i {
+    font-size: 1rem;
+  }
+}
+
+/* =========================
+   SECTION FACTURE PRINCIPALE
+   ========================= */
+.facture-main-section {
+  background: white;
+  border-radius: 16px;
+  padding: 2rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.facture-title-box {
+  margin-bottom: 2rem;
+
+  h2 {
+    margin: 0 0 0.25rem 0;
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: #1F2937;
+    letter-spacing: 0.5px;
+  }
+
+  p {
+    margin: 0;
+    font-size: 0.875rem;
+    color: #6B7280;
+  }
+}
+
+.info-grid-main {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.info-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  background: #F9FAFB;
+  border-radius: 12px;
+  border: 1px solid #F3F4F6;
+
+  i {
+    font-size: 1.25rem;
+    color: #9CA3AF;
+    flex-shrink: 0;
+  }
+
+  > div {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    min-width: 0;
+  }
+
+  .info-label {
+    font-size: 0.75rem;
+    color: #6B7280;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .info-value {
+    font-size: 0.9375rem;
+    color: #1F2937;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .info-value-orange {
+    font-size: 0.9375rem;
+    color: #FF8C42;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+/* =========================
+   SECTION PRODUITS
+   ========================= */
+.produits-section {
+  background: white;
+  border-radius: 16px;
+  padding: 2rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.section-header {
+  margin-bottom: 1.5rem;
+
+  h3 {
+    margin: 0 0 0.25rem 0;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #1F2937;
+  }
+
+  p {
+    margin: 0;
+    font-size: 0.875rem;
+    color: #6B7280;
+  }
+}
+
+.produits-table-wrapper {
+  overflow-x: auto;
+  border-radius: 12px;
+  border: 1px solid #E5E7EB;
+}
+
+.produits-table {
+  width: 100%;
+  border-collapse: collapse;
+
+  thead tr {
+    background: #F9FAFB;
+  }
+
+  th {
+    padding: 1rem;
+    text-align: left;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #6B7280;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom: 1px solid #E5E7EB;
+
+    &.text-right {
+      text-align: right;
+    }
+  }
+
+  tbody tr {
+    border-bottom: 1px solid #F3F4F6;
+
+    &:last-child {
+      border-bottom: none;
+    }
+
+    &:hover {
+      background: #FAFAFA;
+    }
+  }
+
+  td {
+    padding: 1rem;
+    font-size: 0.875rem;
+    color: #1F2937;
+
+    &.text-right {
+      text-align: right;
+    }
+  }
+
+  .product-name {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-weight: 600;
+  }
+
+  .dot-orange {
+    width: 8px;
+    height: 8px;
+    background: #FF8C42;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .qty-orange {
+    color: #FF8C42;
+    font-weight: 700;
+    background: rgba(255, 140, 66, 0.1);
+    padding: 0.375rem 0.75rem;
+    border-radius: 8px;
+    display: inline-block;
+  }
+
+  .total-value {
+    font-weight: 700;
+    color: #1F2937;
+  }
+}
+
+/* =========================
+   SECTION RÉCAPITULATIF
+   ========================= */
+.recap-section {
+  background: white;
+  border-radius: 16px;
+  padding: 2rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+
+  h3 {
+    margin: 0 0 1.5rem 0;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #1F2937;
+  }
+}
+
+.recap-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.recap-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1.25rem;
+  background: #F9FAFB;
+  border-radius: 12px;
+  border: 1px solid #E5E7EB;
+
+  span:first-child {
+    font-size: 0.875rem;
+    color: #6B7280;
+    font-weight: 500;
+  }
+
+  .recap-value {
+    font-size: 1.125rem;
+    color: #1F2937;
+    font-weight: 700;
+  }
+
+  &.total-ttc {
+    background: linear-gradient(135deg, rgba(255, 140, 66, 0.1) 0%, rgba(255, 116, 37, 0.05) 100%);
+    border: 2px solid rgba(255, 140, 66, 0.3);
+  }
+
+  .recap-value-orange {
+    font-size: 1.5rem;
+    color: #FF8C42;
+    font-weight: 800;
+  }
+}
+
+/* =========================
+   SECTION COMPTES
+   ========================= */
+.comptes-section {
+  background: white;
+  border-radius: 16px;
+  padding: 2rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+
+  h3 {
+    margin: 0 0 1.5rem 0;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #1F2937;
+  }
+}
+
+.comptes-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.compte-card {
+  display: flex;
+  gap: 1rem;
+  padding: 1.5rem;
+  background: #F9FAFB;
+  border-radius: 12px;
+  border: 1px solid #E5E7EB;
+}
+
+.compte-icon {
+  width: 48px;
+  height: 48px;
+  background: linear-gradient(135deg, #6B7280 0%, #4B5563 100%);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  i {
+    font-size: 1.25rem;
+    color: white;
+  }
+}
+
+.compte-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  min-width: 0;
+
+  .compte-label {
+    font-size: 0.75rem;
+    color: #6B7280;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .compte-value {
+    font-size: 1rem;
+    color: #1F2937;
+    font-weight: 700;
+    word-break: break-all;
+  }
+
+  .compte-subtitle {
+    font-size: 0.75rem;
+    color: #9CA3AF;
+    font-style: italic;
+  }
+}
+
+/* =========================
+   FOOTER AVEC BOUTONS
+   ========================= */
+.apercu-footer {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.5rem 2.5rem 2rem;
+  background: white;
+  border-radius: 0 0 20px 20px;
+  border-top: 1px solid #E5E7EB;
+}
+
+::ng-deep .btn-download-apercu {
+  background: linear-gradient(135deg, #10B981 0%, #059669 100%) !important;
+  border: none !important;
+  color: white !important;
+  padding: 0.75rem 1.75rem !important;
+  border-radius: 12px !important;
+  font-weight: 600 !important;
+  font-size: 0.875rem !important;
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3) !important;
+  transition: all 0.3s ease !important;
+
+  &:hover {
+    background: linear-gradient(135deg, #059669 0%, #047857 100%) !important;
+    transform: translateY(-2px) !important;
+    box-shadow: 0 6px 16px rgba(16, 185, 129, 0.4) !important;
+  }
+}
+
+::ng-deep .btn-print-apercu {
+  background: linear-gradient(135deg, #3B82F6 0%, #2563EB 100%) !important;
+  border: none !important;
+  color: white !important;
+  padding: 0.75rem 1.75rem !important;
+  border-radius: 12px !important;
+  font-weight: 600 !important;
+  font-size: 0.875rem !important;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3) !important;
+  transition: all 0.3s ease !important;
+
+  &:hover {
+    background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%) !important;
+    transform: translateY(-2px) !important;
+    box-shadow: 0 6px 16px rgba(59, 130, 246, 0.4) !important;
+  }
+}
+
+::ng-deep .btn-share-apercu {
+  background: linear-gradient(135deg, #FF8C42 0%, #FF7425 100%) !important;
+  border: none !important;
+  color: white !important;
+  padding: 0.75rem 1.75rem !important;
+  border-radius: 12px !important;
+  font-weight: 600 !important;
+  font-size: 0.875rem !important;
+  box-shadow: 0 4px 12px rgba(255, 140, 66, 0.3) !important;
+  transition: all 0.3s ease !important;
+
+  &:hover {
+    background: linear-gradient(135deg, #FF7425 0%, #FF5E0E 100%) !important;
+    transform: translateY(-2px) !important;
+    box-shadow: 0 6px 16px rgba(255, 140, 66, 0.4) !important;
+  }
+}
+
+::ng-deep .btn-close-apercu {
+  background: white !important;
+  border: 2px solid #E5E7EB !important;
+  color: #6B7280 !important;
+  padding: 0.75rem 1.75rem !important;
+  border-radius: 12px !important;
+  font-weight: 600 !important;
+  font-size: 0.875rem !important;
+  transition: all 0.3s ease !important;
+
+  &:hover {
+    background: #F9FAFB !important;
+    border-color: #9CA3AF !important;
+    color: #1F2937 !important;
+    transform: translateY(-2px) !important;
+  }
+}
+
+/* =========================
+   RESPONSIVE
+   ========================= */
+@media (max-width: 1024px) {
+  .info-grid-main,
+  .recap-grid,
+  .comptes-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .apercu-container {
+    padding: 1.5rem;
+  }
+
+  .apercu-header {
+    flex-direction: column;
+    gap: 1rem;
+    text-align: center;
+  }
+
+  .logo-section {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .info-grid-main,
+  .recap-grid,
+  .comptes-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .produits-table-wrapper {
+    overflow-x: auto;
+  }
+
+  .apercu-footer {
+    flex-wrap: wrap;
+    gap: 0.75rem;
+
+    button {
+      flex: 1 1 calc(50% - 0.375rem);
+      min-width: 140px;
+    }
+  }
+}
+
+/* =========================
+   ANIMATIONS
+   ========================= */
+@keyframes slideInFromTop {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.apercu-container {
+  animation: slideInFromTop 0.4s ease-out;
+
+  > div {
+    animation: slideInFromTop 0.5s ease-out;
+    animation-fill-mode: both;
+
+    &:nth-child(1) { animation-delay: 0.1s; }
+    &:nth-child(2) { animation-delay: 0.2s; }
+    &:nth-child(3) { animation-delay: 0.3s; }
+    &:nth-child(4) { animation-delay: 0.4s; }
+    &:nth-child(5) { animation-delay: 0.5s; }
+  }
+}
+/* =========================
+   PDF VIEWER MODERNE - Palette Orange & Neutre
+   ========================= */
+
+.pdf-viewer-modern {
+  position: sticky;
+  top: 12px;
+  height: calc(92vh - 84px);
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #E5E7EB;
+}
+
+/* Header PDF avec actions */
+.pdf-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.5rem;
+  background: linear-gradient(135deg, #F9FAFB 0%, #FFFFFF 100%);
+  border-bottom: 1px solid #E5E7EB;
+  flex-shrink: 0;
+}
+
+.pdf-info {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+
+  i {
+    font-size: 1.25rem;
+    color: #FF8C42;
+  }
+
+  span {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: #1F2937;
+  }
+}
+
+.pdf-actions {
+  display: flex;
+  gap: 0.5rem;
+
+  ::ng-deep .p-button {
+    width: 36px !important;
+    height: 36px !important;
+    color: #6B7280 !important;
+    transition: all 0.2s ease !important;
+
+    &:hover {
+      background: rgba(255, 140, 66, 0.1) !important;
+      color: #FF8C42 !important;
+    }
+  }
+}
+
+/* Contenu PDF */
+.pdf-content {
+  flex: 1;
+  padding: 1rem;
+  background: #F9FAFB;
+  overflow: hidden;
+  display: flex;
+
+  iframe {
+    border-radius: 12px !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  }
+}
+
+/* Message si pas de PDF */
+.no-pdf-message {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  gap: 1rem;
+
+  i {
+    font-size: 3rem;
+    color: #FF8C42;
+    opacity: 0.6;
+  }
+
+  span {
+    color: #6B7280;
+    font-size: 0.9375rem;
+  }
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .pdf-viewer-modern {
+    position: relative;
+    top: 0;
+    height: 600px;
+  }
+}
+
+@media (max-width: 768px) {
+  .pdf-header {
+    padding: 0.875rem 1rem;
+  }
+
+  .pdf-info span {
+    font-size: 0.875rem;
+  }
+
+  .pdf-actions ::ng-deep .p-button {
+    width: 32px !important;
+    height: 32px !important;
+  }
+
+  .pdf-content {
+    padding: 0.75rem;
+  }
+}

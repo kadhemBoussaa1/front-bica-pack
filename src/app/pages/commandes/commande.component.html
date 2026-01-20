@@ -1,0 +1,1052 @@
+<ng-container *ngIf="loading">
+  <div class="spinner-overlay">
+    <p-progressSpinner styleClass="w-6rem h-6rem" strokeWidth="2" fill="var(--surface-ground)" animationDuration=".5s"></p-progressSpinner>
+  </div>
+</ng-container>
+
+<div class="content-wrapper bounce-animation glass-container">
+<div class="background-image-wrapper">
+<div class="content-wrapper glass-container">
+<div class="grid commande-page">
+  <div class="col-12">
+     <div class="card-glass px-6 py-6">
+      
+      <p-toast></p-toast>
+      <p-confirmDialog></p-confirmDialog>
+
+     <div class="page-hero-glass">
+  <div class="hero-content">
+    <div class="hero-header">
+      
+      <div class="hero-title-wrapper-center">
+        <h1 class="hero-title">{{ 'COMMANDES.TITLE' | translate }}</h1>
+        <div class="title-underline"></div>
+        <p class="hero-subtitle">{{ 'COMMANDES.SUBTITLE' | translate }}</p>
+      </div>
+      
+      <!-- <div class="company-name-wrapper">
+        <span class="company-letter orange">B</span><span class="company-text black">ica</span>
+        <span class="company-letter orange">P</span><span class="company-text black">ack</span>
+      </div> -->
+
+      <div class="certification-badges">
+  <div class="badge-circle" pTooltip="FSC Certified" tooltipPosition="bottom">
+    <img src="assets/layout/images/badge-logo-fsc.png" alt="FSC">
+  </div>
+  <div class="badge-circle" pTooltip="Recyclable" tooltipPosition="bottom">
+    <img src="assets/layout/images/badge-logo-recyclage.png" alt="Recyclage">
+  </div>
+  <div class="badge-circle" pTooltip="Eco-Friendly" tooltipPosition="bottom">
+    <img src="assets/layout/images/badge-logo-poubelle.png" alt="Eco">
+  </div>
+  <div class="badge-circle" pTooltip="Quality Certified" tooltipPosition="bottom">
+    <img src="assets/layout/images/badge-logo-men.png" alt="Quality">
+  </div>
+</div>
+
+      
+    </div>
+  </div>  
+</div>
+
+     <!-- ===== FILTRES ===== -->
+      <div class="filters px-5 py-3">
+        <div class="filters-glass">
+          <div class="filters-row-glass">
+            <button pButton pRipple 
+                    [label]="'COMMANDES.NEW_COMMAND' | translate" 
+                    icon="pi pi-plus"
+                    class="p-button-orange-glass"
+                    (click)="openNew()"></button>
+ 
+            <div class="filters-right-glass">
+              <div class="commands-counter">
+                <i class="pi pi-box"></i>
+                <span class="counter-value">{{ totalCommands }}</span>
+                <span class="counter-label">{{ 'COMMANDES.COMMANDS_COUNTER' | translate }}</span>
+              </div>
+
+              <span class="p-input-icon-left search-glass">
+                <i class="pi pi-search"></i>
+                <input pInputText type="text"
+                       (input)="onGlobalFilter(dt,$event)"
+                       [placeholder]="'COMMANDES.SEARCH_PLACEHOLDER' | translate"
+                       class="input-glass" />
+              </span>
+              <button pButton pRipple icon="pi pi-times" class="p-button-text p-button-sm"
+                    (click)="onGlobalFilter(dt, { target: { value: '' } })"
+                    [attr.aria-label]="'COMMANDES.CLEAR_SEARCH' | translate"></button>
+
+              <div class="ml-2 flex gap-2 view-switch">
+                <button pButton 
+                        [label]="'COMMANDES.TABLE_VIEW' | translate" 
+                        icon="pi pi-table"
+                        [ngClass]="{'is-active': viewMode==='table'}"
+                        (click)="toggleView('table')"></button>
+
+                <button pButton 
+                        [label]="'COMMANDES.CARD_VIEW' | translate" 
+                        icon="pi pi-id-card"
+                        [ngClass]="{'is-active': viewMode==='card'}"
+                        (click)="toggleView('card')"></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    <!-- ===== TABLE VIEW ===== -->
+        <ng-container *ngIf="viewMode==='table' || !viewMode">
+          <div class="table-glass-wrap">
+            <p-table #dt
+                     [value]="rows"
+                     [rows]="10"
+                     [paginator]="true"
+                     [rowsPerPageOptions]="rowsPerPageOptions"
+                     [globalFilterFields]="['numeroCommande','quantite','client.name']"
+                     [(selection)]="selected"
+                     selectionMode="multiple"
+                     dataKey="id"
+                     responsiveLayout="scroll"
+                     [rowHover]="true"
+                     styleClass="glass-table">
+
+              <ng-template pTemplate="header">
+                <tr>
+                  <th class="th-glass"> 
+                    <i class="pi pi-hashtag"></i> {{ 'COMMANDES.TABLE.NUMERO' | translate }}
+                  </th>
+                  <th class="th-glass text-center">  
+                    <i class="pi pi-box"></i> {{ 'COMMANDES.TABLE.QUANTITY' | translate }}
+                  </th>
+                  <th class="th-glass text-center">
+                    <i class="pi pi-cog"></i> {{ 'COMMANDES.TABLE.PRODUCED' | translate }}
+                  </th>
+                  <th class="th-glass text-center"> 
+                    <i class="pi pi-weight"></i> {{ 'COMMANDES.TABLE.WEIGHT' | translate }}
+                  </th>
+                  <th class="th-glass text-center">{{ 'COMMANDES.TABLE.ACTIONS' | translate }}</th>
+                </tr>
+              </ng-template>
+
+              <ng-template pTemplate="body" let-c>
+                <tr class="tr-glass">
+                  <td class="td-glass">
+                    <div class="cell-with-image">
+                      <div class="mini-image image-preview-trigger" 
+                           (click)="c.imageSac && openImagePreview(c.imageSac)">
+                        <img *ngIf="c.imageSac" 
+                             [src]="c.imageSac" 
+                             alt="image" 
+                             width="52" 
+                             height="52" 
+                             styleClass="border-round-md" />
+                        <i *ngIf="!c.imageSac" class="pi pi-image"></i>
+                        
+                        <div class="image-overlay" *ngIf="c.imageSac">
+                          <i class="pi pi-eye"></i>
+                        </div>
+                      </div>
+                      <span class="cmd-number">{{ c.numeroCommande }}</span>
+                    </div>
+                  </td>
+
+                  <td class="td-glass text-center">
+                    <span class="quantity-badge">{{ c.quantite | number:'1.0-0':'fr-FR' }}</span>
+                  </td>
+
+                  <td class="td-glass text-center">
+                    <span class="quantity-badge success" *ngIf="(c.prodTotal || 0) >= c.quantite">
+                      {{ (c.prodTotal || 0) | number:'1.0-0':'fr-FR' }}
+                    </span>
+                    <span class="quantity-badge warning" *ngIf="(c.prodTotal || 0) < c.quantite">
+                      {{ (c.prodTotal || 0) | number:'1.0-0':'fr-FR' }}
+                    </span>
+                  </td>
+
+                  <td class="td-glass text-center">{{ formatGrams(calculPoidsUnitaireFromRow(c)) }}</td>
+
+                  <td class="td-glass text-center">
+                    <div class="actions-glass">
+                      <!-- <button pButton pRipple icon="pi pi-eye" 
+                              class="p-button-rounded p-button-sm btn-glass btn-success"
+                              [pTooltip]="'COMMANDES.ACTIONS.VIEW' | translate"   
+                              [routerLink]="['/pages/detail-commande', c.id]">
+                      </button> -->
+                      <button pButton pRipple icon="pi pi-eye" 
+        class="p-button-rounded p-button-sm btn-glass btn-success"
+        [pTooltip]="'COMMANDES.ACTIONS.VIEW' | translate"   
+        [routerLink]="['/pages/detail-commande', c.id]"
+        [queryParams]="{ from: 'commandes' }">
+</button>
+
+                      <!-- <button pButton pRipple icon="pi pi-chart-line"
+                              class="p-button-rounded p-button-sm btn-glass btn-warning"
+                              [pTooltip]="'COMMANDES.ACTIONS.PRODUCTION' | translate"
+                              [routerLink]="['/pages/detail-commande', c.id]"
+                              [queryParams]="{ view: 'production' }">
+                      </button> -->
+<button pButton pRipple icon="pi pi-chart-line"
+        class="p-button-rounded p-button-sm btn-glass btn-warning"
+        [pTooltip]="'COMMANDES.ACTIONS.PRODUCTION' | translate"
+        [routerLink]="['/pages/detail-commande', c.id]"
+        [queryParams]="{ from: 'commandes', view: 'production' }">
+</button>
+
+                      <button pButton pRipple icon="pi pi-pencil"
+                              class="p-button-rounded p-button-sm btn-glass btn-success"
+                              (click)="edit(c)"
+                              [pTooltip]="'COMMANDES.ACTIONS.EDIT' | translate"></button>
+
+                      <button pButton pRipple icon="pi pi-download"
+                              class="p-button-rounded p-button-sm btn-glass btn-info"
+                              (click)="confirmerFacturation(c.id)"
+                              [pTooltip]="'COMMANDES.ACTIONS.INVOICE' | translate"></button>
+
+                      <button pButton pRipple icon="pi pi-trash"
+                              class="p-button-rounded p-button-sm btn-glass btn-danger"
+                              (click)="askDelete($event, c)"
+                              [pTooltip]="'COMMANDES.ACTIONS.DELETE' | translate"></button>
+                    </div>
+                  </td>
+                </tr>
+              </ng-template>
+
+              <ng-template pTemplate="emptymessage">
+                <tr>
+                  <td colspan="5" class="text-center py-6">
+                    <i class="pi pi-inbox text-400 mr-2"></i> {{ 'COMMANDES.NO_COMMANDS' | translate }}
+                  </td>
+                </tr>
+              </ng-template>
+            </p-table>
+          </div>
+        </ng-container>
+
+    <!-- ===== IMAGE PREVIEW DIALOG ===== -->
+    <p-dialog [(visible)]="imagePreviewVisible" 
+              [modal]="true" 
+              [style]="{ width: '90vw', maxWidth: '1200px' }"
+              [baseZIndex]="10000"
+              [appendTo]="'body'"
+              [showHeader]="true"
+              [header]="'COMMANDES.DIALOGS.IMAGE_PREVIEW' | translate"
+              [closable]="true"
+              styleClass="image-preview-dialog">
+      <ng-template pTemplate="content">
+        <div class="preview-image-container">
+          <img [src]="selectedImageUrl" alt="Prévisualisation" class="preview-image" />
+        </div>
+      </ng-template>
+    </p-dialog>
+
+
+
+
+    <!-- ===== CARD VIEW ===== -->
+<!-- <div class="px-5 pb-4 cards-section" *ngIf="viewMode==='card'">
+  <div class="grid cards-row">
+    <div class="col-12 sm:col-6 lg:col-4 xl:col-3" *ngFor="let c of cardsSlice">
+      
+      <div class="professional-card">
+        
+        <div class="card-header-pro">
+          <div class="header-left">
+            <h3 class="card-number">#{{ c.numeroCommande }}</h3>
+            <span class="card-id">{{ 'COMMANDES.CARD.ID' | translate }}: {{ c.id }}</span>
+          </div>
+          <span class="type-badge" 
+                [ngClass]="c.typeSac === 'FOND_CARRE' ? 'badge-carre' : 'badge-v'">
+            {{ c.typeSac === 'FOND_CARRE' ? ('COMMANDES.BAG_TYPES.FOND_CARRE' | translate) : ('COMMANDES.BAG_TYPES.FOND_V' | translate) }}
+          </span>
+        </div> -->
+
+        <!-- <div class="card-image-pro">
+          <div class="image-container-pro">
+            <p-image *ngIf="c.imageSac"
+                    [src]="c.imageSac"
+                    [preview]="false"
+                    alt="Aperçu du sac"
+                    styleClass="product-image">
+            </p-image>
+            <div *ngIf="!c.imageSac" class="no-image-pro">
+              <i class="pi pi-image"></i>
+              <span>{{ 'COMMANDES.CARD.NO_IMAGE' | translate }}</span>
+            </div>
+          </div>
+          
+          <div class="grammage-badge">
+            {{ c.grammage | number:'1.0-0':'fr-FR' }} {{ 'COMMANDES.UNITS.GM2' | translate }}
+          </div>
+        </div> -->
+
+
+        <!-- <div class="card-image-pro">
+  <div class="image-container-pro image-preview-trigger" 
+       (click)="c.imageSac && openImagePreview(c.imageSac)">
+    <p-image *ngIf="c.imageSac"
+            [src]="c.imageSac"
+            [preview]="false"
+            alt="Aperçu du sac"
+            styleClass="product-image">
+    </p-image>
+    <div *ngIf="!c.imageSac" class="no-image-pro">
+      <i class="pi pi-image"></i>
+      <span>{{ 'COMMANDES.CARD.NO_IMAGE' | translate }}</span>
+    </div> -->
+    
+    <!-- ✅ AJOUT: Overlay avec icône eye -->
+    <!-- <div class="image-overlay" *ngIf="c.imageSac">
+      <i class="pi pi-eye"></i>
+    </div>
+  </div>
+  
+  <div class="grammage-badge">
+    {{ c.grammage | number:'1.0-0':'fr-FR' }} {{ 'COMMANDES.UNITS.GM2' | translate }}
+  </div>
+</div>
+
+        <div class="card-body-pro">
+          
+          <div class="info-row">
+            <span class="info-label">{{ 'COMMANDES.CARD.UNIT_WEIGHT' | translate }}</span>
+            <span class="info-value weight-value">
+              {{ formatGrams(calculPoidsUnitaireFromRow(c)) }}
+            </span>
+          </div>
+
+          <div class="info-row">
+            <div class="info-group">
+              <i class="pi pi-box"></i>
+              <span>{{ c.nombreDeColis }} {{ 'COMMANDES.CARD.PACKAGES' | translate }}</span>
+            </div>
+            <div class="info-group price-group">
+              <i class="pi pi-euro"></i>
+              <span class="price-value">{{ c.prixColis | number:'1.2-2':'fr-FR' }} €</span>
+            </div>
+          </div>
+
+          <div class="divider-pro"></div>
+
+          <div class="avancement-section" *ngIf="c.quantite">
+            <div class="avancement-header">
+              <span class="avancement-label">{{ 'COMMANDES.CARD.PROGRESS' | translate }}</span>
+              <span class="avancement-numbers">
+                {{ (c.prodTotal || 0) | number:'1.0-0':'fr-FR' }}/{{ c.quantite | number:'1.0-0':'fr-FR' }}
+              </span>
+            </div>
+            
+            <div class="progress-bar-avancement">
+              <div class="progress-fill-avancement"
+                   [style.width.%]="((c.prodTotal || 0) / c.quantite) * 100"
+                   [ngClass]="{
+                     'fill-orange': ((c.prodTotal || 0) / c.quantite) < 0.5,
+                     'fill-green': ((c.prodTotal || 0) / c.quantite) >= 0.5
+                   }">
+              </div>
+            </div>
+
+            <div class="production-today" *ngIf="(c.prodToday || 0) > 0">
+              <i class="pi pi-bolt"></i>
+              <span>{{ (c.prodToday || 0) | number:'1.0-0':'fr-FR' }} {{ 'COMMANDES.CARD.TODAY' | translate }}</span>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="card-actions-pro">
+          <button class="btn-action-round btn-view" 
+                  pButton pRipple icon="pi pi-eye" 
+                  [pTooltip]="'COMMANDES.ACTIONS.VIEW' | translate" 
+                  tooltipPosition="top"
+                  [routerLink]="['/pages/detail-commande', c.id]">
+          </button>
+          
+          <button class="btn-action-round btn-production" 
+                  pButton pRipple icon="pi pi-chart-line"
+                  [pTooltip]="'COMMANDES.ACTIONS.PRODUCTION' | translate" 
+                  tooltipPosition="top"
+                  [routerLink]="['/pages/detail-commande', c.id]"
+                  [queryParams]="{ view: 'production' }">
+          </button>
+          
+          <button class="btn-action-round btn-edit" 
+                  pButton pRipple icon="pi pi-pencil"
+                  [pTooltip]="'COMMANDES.ACTIONS.EDIT' | translate" 
+                  tooltipPosition="top"
+                  (click)="edit(c)">
+          </button>
+          
+          <button class="btn-action-round btn-delete" 
+                  pButton pRipple icon="pi pi-trash"
+                  [pTooltip]="'COMMANDES.ACTIONS.DELETE' | translate" 
+                  tooltipPosition="top"
+                  (click)="askDelete($event, c)">
+          </button>
+          
+          <button class="btn-action-round btn-invoice" 
+                  pButton pRipple icon="pi pi-receipt"
+                  [pTooltip]="'COMMANDES.ACTIONS.INVOICE' | translate" 
+                  tooltipPosition="top"
+                  (click)="confirmerFacturation(c.id)">
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+  
+  <p-paginator
+    [rows]="cardRows"
+    [first]="cardFirst"
+    [totalRecords]="cardTotal"
+    [rowsPerPageOptions]="cardRowsOptions"
+    (onPageChange)="onCardPageChange($event)"
+    styleClass="mt-3">
+  </p-paginator>
+</div> -->
+
+
+<!-- ================= CARD VIEW - DESIGN PROFESSIONNEL ================= -->
+<div class="px-5 pb-4 cards-section" *ngIf="viewMode==='card'">
+  <div class="cards-row-modern">
+    <div *ngFor="let c of cardsSlice; trackBy: trackByCommandeId" class="card-wrapper">
+      
+      <div class="card-new">
+        
+        <!-- HEADER -->
+        <div class="card-header-new">
+          <div class="header-left-new">
+            <span class="label-cmd">CMD</span>
+            <h3 class="number-cmd">#{{ c.numeroCommande }}</h3>
+            <span class="id-cmd">ID {{ c.id }}</span>
+            <span class="eco-badge">🌳 FSC®</span>
+          </div>
+          <div class="badge-type">
+            {{ c.typeSac === 'FOND_CARRE' ? 'FOND CARRÉ' : 'FOND V' }}
+          </div>
+        </div>
+        
+        <!-- BODY -->
+        <div class="card-body-new">
+          
+          <!-- LEFT: IMAGE -->
+          <div class="image-zone">
+            <div class="image-slider">
+              
+              <!-- Image -->
+              <div class="img-display" 
+                   (click)="getActiveImage(c) && openImagePreview(getActiveImage(c))">
+                
+                <img *ngIf="getActiveImage(c)" 
+                     [src]="getActiveImage(c)" 
+                     alt="Produit"
+                     class="img-product" />
+                
+                <div *ngIf="!getActiveImage(c)" class="img-empty">
+                  <i class="pi pi-image"></i>
+                  <span>Pas d'image</span>
+                </div>
+              </div>
+
+              <!-- Navigation -->
+              <div class="img-nav" *ngIf="hasMultipleImages(c)">
+                <button class="img-btn img-prev" 
+                        (click)="previousImage(c, $event)">
+                  <i class="pi pi-chevron-left"></i>
+                </button>
+                
+                <button class="img-btn img-next" 
+                        (click)="nextImage(c, $event)">
+                  <i class="pi pi-chevron-right"></i>
+                </button>
+              </div>
+
+              <!-- Counter -->
+              <div class="img-count" *ngIf="hasMultipleImages(c)">
+                {{ getActiveImageIndex(c) + 1 }} / {{ getAllImages(c).length }}
+              </div>
+
+              <!-- Grammage -->
+              <div class="img-grammage">
+                {{ c.grammage | number:'1.0-0':'fr-FR' }} g/m²
+              </div>
+
+            </div>
+          </div>
+          
+          <!-- RIGHT: INFOS -->
+          <div class="info-zone">
+            
+            <!-- Poids -->
+            <div class="info-row">
+              <i class="pi pi-circle-fill dot-blue"></i>
+              <span class="info-key">POIDS</span>
+              <span class="info-val">{{ formatGrams(calculPoidsUnitaireFromRow(c)) }}</span>
+            </div>
+            
+            <!-- Colis -->
+            <div class="info-row">
+              <i class="pi pi-box icon-orange"></i>
+              <span class="info-key">COLIS</span>
+              <span class="info-val">{{ c.nombreDeColis }}</span>
+            </div>
+            
+            <!-- Valeur Totale -->
+            <div class="value-box">
+              <span class="value-key">Prix Colis</span>
+              <span class="value-num">{{ c.prixColis | number:'1.2-2':'fr-FR' }} €</span>
+            </div>
+            
+          </div>
+          
+        </div>
+        
+        <!-- PROGRESS -->
+    <!-- PROGRESS -->
+<div class="card-progress" *ngIf="c.quantite">
+  
+  <!-- NOUVEAU: Header avec 3 éléments alignés -->
+  <div class="progress-header">
+    
+    <!-- GAUCHE: AVANCEMENT -->
+    <div class="progress-left">
+      <i class="pi pi-chart-bar"></i>
+      <span class="progress-title">AVANCEMENT</span>
+    </div>
+    
+    <!-- CENTRE: BADGE -->
+    <div class="prod-badge badge-active" *ngIf="(c.prodToday || 0) > 0">
+      <i class="pi pi-bolt"></i>
+      <span>{{ (c.prodToday || 0) | number:'1.0-0':'fr-FR' }} aujourd'hui</span>
+    </div>
+
+    <div class="prod-badge badge-inactive" *ngIf="(c.prodToday || 0) === 0">
+      <i class="pi pi-times-circle"></i>
+      <span>Pas de production aujourd'hui</span>
+    </div>
+    
+    <!-- DROITE: STATS -->
+    <div class="progress-stats">
+      <span class="progress-numbers">
+        {{ (c.prodTotal || 0) | number:'1.0-0':'fr-FR' }}<span class="separator">/</span>{{ c.quantite | number:'1.0-0':'fr-FR' }}
+      </span>
+      <span class="progress-percentage">
+        {{ ((c.prodTotal || 0) / c.quantite * 100) | number:'1.1-1':'fr-FR' }}%
+      </span>
+    </div>
+    
+  </div>
+  
+  <!-- Barre de progression -->
+  <div class="progress-bar-wrapper">
+    <div class="progress-bar-track">
+      <div class="progress-bar-fill"
+           [style.width.%]="((c.prodTotal || 0) / c.quantite) * 100"
+           [ngClass]="{
+             'fill-orange': ((c.prodTotal || 0) / c.quantite) < 0.5,
+             'fill-green': ((c.prodTotal || 0) / c.quantite) >= 0.5
+           }">
+      </div>
+    </div>
+  </div>
+  
+</div>
+        
+        <!-- ACTIONS -->
+        <div class="card-actions">
+          <!-- <button class="btn-action" 
+                  pButton 
+                  icon="pi pi-eye" 
+                  pRipple
+               pTooltip="Voir les détails"
+                  tooltipPosition="top"
+              [routerLink]="['/pages/detail-commande', c.id]">
+          </button> -->
+
+          <button class="btn-action" 
+        pButton 
+        icon="pi pi-eye" 
+        pRipple
+        pTooltip="Voir les détails"
+        tooltipPosition="top"
+        [routerLink]="['/pages/detail-commande', c.id]"
+        [queryParams]="{ from: 'commandes' }">
+</button>
+
+          
+          <!-- <button class="btn-action" 
+                  pButton 
+                  pRipple 
+                  icon="pi pi-chart-bar"
+                  pTooltip="Suivi production" 
+                   tooltipPosition="top"
+                  [routerLink]="['/pages/detail-commande', c.id]"
+                  [queryParams]="{ view: 'production' }" >
+          </button> -->
+
+          <button class="btn-action" 
+        pButton 
+        pRipple 
+        icon="pi pi-chart-bar"
+        pTooltip="Suivi production" 
+        tooltipPosition="top"
+        [routerLink]="['/pages/detail-commande', c.id]"
+        [queryParams]="{ from: 'commandes', view: 'production' }">
+</button>
+          
+          <button class="btn-action" 
+                  pButton 
+                     pRipple 
+                  icon="pi pi-pencil"
+                  pTooltip="Modifier"
+                 tooltipPosition="top"
+                  (click)="edit(c)">
+          </button>
+          
+          <button class="btn-action" 
+                  pButton 
+                  pRipple 
+                  icon="pi pi-trash"
+                  pTooltip="Supprimer"
+                    tooltipPosition="top"
+                  (click)="askDelete($event, c)">
+          </button>
+          
+          <button class="btn-action" 
+                  pButton 
+                  pRipple
+                  icon="pi pi-receipt"
+                  pTooltip="Facturer" 
+                  tooltipPosition="top"
+                 (click)="confirmerFacturation(c.id)">
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+  
+  <p-paginator
+    [rows]="cardRows"
+    [first]="cardFirst"
+    [totalRecords]="cardTotal"
+    [rowsPerPageOptions]="cardRowsOptions"
+    (onPageChange)="onCardPageChange($event)"
+    styleClass="mt-3">
+  </p-paginator>
+</div>
+
+<!-- ===== CRUD DIALOG ===== -->
+<p-dialog [(visible)]="dialogVisible"
+          [modal]="true"
+          [style]="{ width: '1200px', maxWidth: '98vw', maxHeight: '95vh' }"
+          [baseZIndex]="10000"
+          [appendTo]="'body'"
+          [showHeader]="false"
+          [contentStyle]="{ padding: '0', overflow: 'hidden' }"
+          styleClass="p-fluid commande-dialog-custom">
+  <ng-template pTemplate="content">
+    <div class="custom-form-wrapper">
+      
+      <div class="custom-form-header">
+        <div class="header-icon">
+          <i class="pi pi-briefcase"></i>
+        </div>
+        <div class="header-text">
+          <h2>{{ 'COMMANDES.FORM.TITLE_NEW' | translate }}</h2>
+          <small>{{ 'COMMANDES.FORM.SUBTITLE' | translate }}</small>
+        </div>
+        <button class="close-btn" (click)="dialogVisible=false">
+          <i class="pi pi-times"></i>
+        </button>
+      </div>
+
+      <div class="custom-form-body">
+        <div class="grid">
+          
+          <!-- COLONNE GAUCHE -->
+          <div class="col-12 lg:col-8">
+            <div class="form-grid">
+              
+              <!-- Section Client -->
+              <div class="form-section">
+                <div class="section-header">
+                  <div class="section-icon yellow">
+                    <i class="pi pi-user"></i>
+                  </div>
+                  <h3>{{ 'COMMANDES.FORM.CLIENT_SECTION' | translate }}</h3>
+                </div>
+                <div class="section-content">
+                  <div class="grid">
+                    <div class="col-12 md:col-6">
+                      <div class="custom-field">
+                        <label for="client">
+                          <i class="pi pi-user"></i>
+                          {{ 'COMMANDES.FORM.CLIENT' | translate }}
+                        </label>
+                        <p-autoComplete [(ngModel)]="form.client" 
+                                        [suggestions]="filteredClient"
+                                        (completeMethod)="filterClient($event)"
+                                        (onDropdownClick)="filterClient($event)"
+                                        optionLabel="name" 
+                                        [dropdown]="true"
+                                        [placeholder]="'COMMANDES.FORM.CLIENT_PLACEHOLDER' | translate"
+                                        styleClass="custom-autocomplete"
+                                        [appendTo]="'body'">
+                          <ng-template let-client pTemplate="item">
+                            <div>{{ client.name }}</div>
+                          </ng-template>
+                          <ng-template pTemplate="footer">
+                            <div class="flex align-items-center gap-2 p-2">
+                              <p-button [label]="'COMMANDES.FORM.ADD_CLIENT' | translate" 
+                                        size="small" 
+                                        (onClick)="openNewClient()" 
+                                        [text]="true" 
+                                        icon="pi pi-plus" />
+                            </div>
+                          </ng-template>
+                        </p-autoComplete>
+                      </div>
+                    </div>
+
+                    <div class="col-12 md:col-6">
+                      <div class="custom-field">
+                        <label>
+                          <i class="pi pi-box"></i>
+                          {{ 'COMMANDES.FORM.BAG_TYPE' | translate }}
+                        </label>
+                        <p-dropdown [options]="[
+                                      {label: ('COMMANDES.BAG_TYPES.FOND_V' | translate), value:'FOND_V'},
+                                      {label: ('COMMANDES.BAG_TYPES.FOND_CARRE' | translate), value:'FOND_CARRE'}
+                                    ]"
+                                    optionLabel="label" 
+                                    optionValue="value"
+                                    [(ngModel)]="form.typeSac" 
+                                    [placeholder]="'COMMANDES.BAG_TYPES.FOND_V' | translate"
+                                    styleClass="custom-dropdown"
+                                    [appendTo]="'body'">
+                        </p-dropdown>
+                      </div>
+                    </div>
+
+                    <div class="col-12 md:col-6">
+                      <div class="custom-field">
+                        <label for="quantite">
+                          <i class="pi pi-hashtag"></i>
+                          {{ 'COMMANDES.FORM.QUANTITY_ORDERED' | translate }}
+                        </label>
+                        <p-inputNumber inputId="quantite" 
+                                       [(ngModel)]="form.quantite" 
+                                       [min]="0"
+                                       placeholder="0"
+                                       styleClass="custom-input">
+                        </p-inputNumber>
+                      </div>
+                    </div>
+
+                    <div class="col-12 md:col-6">
+                      <div class="custom-field">
+                        <label>
+                          <i class="pi pi-palette"></i>
+                          {{ 'COMMANDES.FORM.COLORS' | translate }}
+                        </label>
+                        <div class="color-tabs">
+                          <button *ngFor="let c of ['BRUTE', '1', '2', '3', '4', '5']; trackBy: trackByIndex"
+                                  type="button"
+                                  class="color-tab"
+                                  [class.active]="form.nombreCouleurs === (c === 'BRUTE' ? 0 : +c)"
+                                  (click)="form.nombreCouleurs = (c === 'BRUTE' ? 0 : +c)">
+                            {{ c }}
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Sections Dimensions, Specs, Pli -->
+              <div class="three-sections-row">
+                
+                <div class="form-section compact">
+                  <div class="section-header">
+                    <div class="section-icon yellow">
+                      <i class="pi pi-arrows-alt"></i>
+                    </div>
+                    <h3>{{ 'COMMANDES.FORM.DIMENSIONS_SECTION' | translate }}</h3>
+                  </div>
+                  <div class="section-content">
+                    <div class="custom-field">
+                      <label>{{ 'COMMANDES.FORM.WIDTH' | translate }}</label>
+                      <div class="input-with-unit">
+                        <p-inputNumber [(ngModel)]="form.largeur" 
+                                       [min]="0" placeholder="0"
+                                       styleClass="custom-input">
+                        </p-inputNumber>
+                        <span class="unit">{{ 'COMMANDES.UNITS.CM' | translate }}</span>
+                      </div>
+                    </div>
+                    <div class="custom-field">
+                      <label>{{ 'COMMANDES.FORM.LENGTH' | translate }}</label>
+                      <div class="input-with-unit">
+                        <p-inputNumber [(ngModel)]="form.longueur" 
+                                       [min]="0" placeholder="0"
+                                       styleClass="custom-input">
+                        </p-inputNumber>
+                        <span class="unit">{{ 'COMMANDES.UNITS.CM' | translate }}</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="form-section compact">
+                  <div class="section-header">
+                    <div class="section-icon yellow">
+                      <i class="pi pi-cog"></i>
+                    </div>
+                    <h3>{{ 'COMMANDES.FORM.SPECIFICATIONS_SECTION' | translate }}</h3>
+                  </div>
+                  <div class="section-content">
+                    <div class="custom-field">
+                      <label>{{ 'COMMANDES.FORM.GRAMMAGE' | translate }}</label>
+                      <div class="input-with-unit">
+                        <p-inputNumber [(ngModel)]="form.grammage" 
+                                       [min]="0" placeholder="0"
+                                       styleClass="custom-input">
+                        </p-inputNumber>
+                        <span class="unit">{{ 'COMMANDES.UNITS.GM2' | translate }}</span>
+                      </div>
+                    </div>
+                    <div class="custom-field">
+                      <label>{{ 'COMMANDES.FORM.GUSSET' | translate }}</label>
+                      <div class="input-with-unit">
+                        <p-inputNumber [(ngModel)]="form.soufflet" 
+                                       [min]="0" placeholder="0"
+                                       styleClass="custom-input">
+                        </p-inputNumber>
+                        <span class="unit">{{ 'COMMANDES.UNITS.CM' | translate }}</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="form-section compact">
+                  <div class="section-header">
+                    <div class="section-icon yellow">
+                      <i class="pi pi-th-large"></i>
+                    </div>
+                    <h3>{{ 'COMMANDES.FORM.FOLD_SECTION' | translate }}</h3>
+                  </div>
+                  <div class="section-content">
+                    <div class="custom-field">
+                      <label>{{ 'COMMANDES.FORM.FOLD_LENGTH' | translate }}</label>
+                      <div class="input-with-unit">
+                        <p-inputNumber [(ngModel)]="form.pliL" 
+                                       [min]="0" placeholder="0"
+                                       styleClass="custom-input">
+                        </p-inputNumber>
+                        <span class="unit">{{ 'COMMANDES.UNITS.CM' | translate }}</span>
+                      </div>
+                    </div>
+                    <div class="custom-field">
+                      <label>{{ 'COMMANDES.FORM.FOLD_WIDTH' | translate }}</label>
+                      <div class="input-with-unit">
+                        <p-inputNumber [(ngModel)]="form.pliW" 
+                                       [min]="0" placeholder="0"
+                                       styleClass="custom-input">
+                        </p-inputNumber>
+                        <span class="unit">{{ 'COMMANDES.UNITS.CM' | translate }}</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+
+              <!-- Description -->
+              <div class="form-section">
+                <div class="section-header">
+                  <div class="section-icon yellow">
+                    <i class="pi pi-align-left"></i>
+                  </div>
+                  <h3>{{ 'COMMANDES.FORM.DESCRIPTION_SECTION' | translate }}</h3>
+                </div>
+                <div class="section-content">
+                  <div class="custom-field">
+                    <textarea pInputTextarea 
+                              id="description" 
+                              [(ngModel)]="form.description"
+                              rows="3"
+                              [placeholder]="'COMMANDES.FORM.DESCRIPTION_PLACEHOLDER' | translate"
+                              class="custom-textarea">
+                    </textarea>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- COLONNE DROITE - Viewer 3D -->
+          <div class="col-12 lg:col-4">
+            <div class="viewer-card">
+              <div class="viewer-header">
+                <div class="viewer-badge">
+                  <i class="pi pi-eye"></i>
+                  <span>{{ 'COMMANDES.FORM.PREVIEW_3D' | translate }}</span>
+                </div>
+                <small>{{ 'COMMANDES.FORM.PREVIEW_SUBTITLE' | translate }}</small>
+              </div>
+
+              <div class="viewer-canvas">
+                <app-bag-viewer-3d 
+                  [dimensions]="getSacDimensions()" 
+                  [showDimensions]="true"
+                  [autoUpdate]="true">
+                </app-bag-viewer-3d>
+              </div>
+
+              <div class="viewer-info">
+                <div class="info-row">
+                  <div class="info-item">
+                    <span class="info-label">{{ 'COMMANDES.FORM.TYPE' | translate }}</span>
+                    <span class="info-value type-badge">
+                      <i class="pi pi-box"></i>
+                      {{ form.typeSac === 'FOND_V' ? ('COMMANDES.BAG_TYPES.FOND_V' | translate) : ('COMMANDES.BAG_TYPES.FOND_CARRE' | translate) }}
+                    </span>
+                  </div>
+                </div>
+                
+                <div class="info-row" *ngIf="form.largeur && form.longueur">
+                  <div class="info-item">
+                    <span class="info-label">{{ 'COMMANDES.FORM.SURFACE' | translate }}</span>
+                    <span class="info-value">{{ calculateSurface() }} cm²</span>
+                  </div>
+                </div>
+                
+                <div class="info-row" *ngIf="form.quantite">
+                  <div class="info-item">
+                    <span class="info-label">{{ 'COMMANDES.FORM.QUANTITY' | translate }}</span>
+                    <span class="info-value highlight">
+                      <i class="pi pi-shopping-cart"></i>
+                      {{ form.quantite }} {{ 'COMMANDES.FORM.UNITS' | translate }}
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="custom-form-footer">
+        <button pButton 
+                [label]="'COMMANDES.FORM.CANCEL' | translate" 
+                icon="pi pi-times"
+                class="p-button-outlined custom-btn-cancel"
+                (click)="dialogVisible=false">
+        </button>
+        <button pButton 
+                [label]="'COMMANDES.FORM.SAVE' | translate" 
+                icon="pi pi-check"
+                class="custom-btn-save"
+                (click)="save()">
+        </button>
+      </div>
+
+    </div>
+  </ng-template>
+</p-dialog>
+
+<!-- ===== DELETE DIALOG ===== -->
+<p-dialog [(visible)]="deleteDialog" 
+          [modal]="true" 
+          [style]="{ width: '500px', maxWidth: '95vw' }"
+          [showHeader]="false"
+          [closable]="false"
+          styleClass="confirmation-dialog-pro">
+  <ng-template pTemplate="content">
+    <div class="confirmation-wrapper">
+      
+      <div class="confirmation-icon danger">
+        <div class="icon-circle">
+          <i class="pi pi-trash"></i>
+        </div>
+        <div class="icon-pulse"></div>
+      </div>
+
+      <h3 class="confirmation-title">{{ 'COMMANDES.DIALOGS.DELETE_TITLE' | translate }}</h3>
+
+      <p class="confirmation-message">
+        {{ 'COMMANDES.DIALOGS.DELETE_MESSAGE' | translate }}
+      </p>
+
+      <div class="confirmation-alert">
+        <i class="pi pi-info-circle"></i>
+        <span>{{ 'COMMANDES.DIALOGS.DELETE_WARNING' | translate }}</span>
+      </div>
+
+      <div class="confirmation-actions">
+        <button pButton pRipple 
+                [label]="'COMMANDES.DIALOGS.NO' | translate" 
+                icon="pi pi-times"
+                class="p-button-outlined btn-cancel-pro"
+                (click)="deleteDialog = false">
+        </button>
+        <button pButton pRipple 
+                [label]="'COMMANDES.DIALOGS.YES' | translate" 
+                icon="pi pi-check"
+                class="btn-confirm-pro danger"
+                (click)="confirmDelete()">
+        </button>
+      </div>
+
+    </div>
+  </ng-template>
+</p-dialog>
+
+<!-- ===== CLIENT DIALOG ===== -->
+<!-- ===== CLIENT DIALOG ===== -->
+<p-dialog [(visible)]="clientDialogCreate" 
+          [style]="{ width: '480px', maxWidth: '95vw' }" 
+          [header]="'COMMANDES.DIALOGS.CLIENT_TITLE' | translate" 
+          [modal]="true" 
+          class="p-fluid client-dialog-custom"
+          [closable]="true"
+          [appendTo]="'body'"
+          [baseZIndex]="11000">
+    <ng-template pTemplate="content">
+        <div class="field">
+            <label for="name">{{ 'COMMANDES.DIALOGS.CLIENT_NAME' | translate }}</label>
+            <input type="text" 
+                   pInputText 
+                   id="name" 
+                   [(ngModel)]="client.name" 
+                   required 
+                   autofocus 
+                   [placeholder]="'COMMANDES.DIALOGS.CLIENT_NAME_PLACEHOLDER' | translate" />
+        </div>
+    </ng-template>
+
+    <ng-template pTemplate="footer">
+        <button pButton pRipple 
+                [label]="'COMMANDES.DIALOGS.CANCEL' | translate" 
+                icon="pi pi-times" 
+                class="p-button-text"
+                (click)="hideDialogClient()"></button>
+        <button pButton pRipple 
+                [label]="'COMMANDES.DIALOGS.SAVE' | translate" 
+                icon="pi pi-check" 
+                class="p-button-text" 
+                (click)="saveClient()"></button>
+    </ng-template>
+</p-dialog>
+
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>

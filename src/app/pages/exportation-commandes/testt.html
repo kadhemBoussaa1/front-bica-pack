@@ -1,0 +1,161 @@
+      <!-- ================= CARD VIEW - DESIGN PROFESSIONNEL ================= -->
+<div class="px-5 pb-4 cards-section" *ngIf="viewMode==='card'">
+  <div class="grid cards-row">
+    <div class="col-12 sm:col-6 lg:col-4 xl:col-3" *ngFor="let c of cardsSlice">
+      
+      <div class="professional-card">
+        
+        <!-- En-tête de la carte -->
+        <div class="card-header-pro">
+          <div class="header-left">
+            <h3 class="card-number">#{{ c.numeroCommande }}</h3>
+            <span class="card-id">ID: {{ c.id }}</span>
+          </div>
+          <span class="type-badge" 
+                [ngClass]="c.typeSac === 'FOND_CARRE' ? 'badge-carre' : 'badge-v'">
+            <!-- {{ c.typeSac === 'FOND_CARRE' ? 'Fond Carré' : 'Fond V' }} -->
+                {{ getTypeBadgeLabel(c.typeSac) }}
+          </span>
+        </div>
+
+        <!-- Image de la carte -->
+        <!-- <div class="card-image-pro">
+          <div class="image-container-pro">
+            <p-image *ngIf="c.imageSac"
+                    [src]="c.imageSac"
+                    [preview]="false"
+                    alt="Aperçu du sac"
+                    styleClass="product-image">
+            </p-image>
+            <div *ngIf="!c.imageSac" class="no-image-pro">
+              <i class="pi pi-image"></i>
+              <span>Pas d'image</span>
+            </div>
+          </div> -->
+          
+          <!-- Badge grammage -->
+          <!-- <div class="grammage-badge">
+            {{ c.grammage | number:'1.0-0':'fr-FR' }} g/m²
+          </div>
+        </div> -->
+
+
+             <div class="card-image-pro">
+  <div class="image-container-pro image-preview-trigger" 
+       (click)="c.imageSac && openImagePreview(c.imageSac)">
+    <p-image *ngIf="c.imageSac"
+            [src]="c.imageSac"
+            [preview]="false"
+            alt="Aperçu du sac"
+            styleClass="product-image">
+    </p-image>
+    <div *ngIf="!c.imageSac" class="no-image-pro">
+      <i class="pi pi-image"></i>
+      <!-- <span>Pas d'image</span> -->
+         <span>{{ 'EXPORT_COMMANDS.CARD.NO_IMAGE' | translate }}</span>
+    </div>
+    
+    <!-- ✅ AJOUT: Overlay avec icône eye -->
+    <div class="image-overlay" *ngIf="c.imageSac">
+      <i class="pi pi-eye"></i>
+    </div>
+  </div>
+  
+  <div class="grammage-badge">
+  {{ c.grammage | number:'1.0-0':'fr-FR' }} g/m²
+  </div>
+</div>
+
+        <!-- Informations principales -->
+        <div class="card-body-pro">
+          
+          <!-- Poids unitaire -->
+          <div class="info-row">
+            <!-- <span class="info-label">Poids unitaire</span> -->
+             <span class="info-label">{{ 'EXPORT_COMMANDS.CARD.UNIT_WEIGHT' | translate }}</span>
+            <span class="info-value weight-value">
+              {{ formatGrams(calculPoidsUnitaireFromRow(c)) }}
+            </span>
+          </div>
+
+           <!-- Poids unitaire -->
+          <div class="info-row">
+            <!-- <span class="info-label">Quantité :</span> -->
+             <span class="info-label">{{ 'EXPORT_COMMANDS.CARD.QUANTITY' | translate }} :</span>
+            <span class="info-value weight-value">
+{{ c.quantite | number:'1.0-0':'fr-FR'}}            </span>
+          </div>
+
+        
+
+          <!-- Séparateur -->
+          <div class="divider-pro"></div>
+
+          <!-- Section Avancement - Design exact de l'image -->
+          <div class="avancement-section" *ngIf="c.quantite">
+                    <p-tag [value]="c.exportStatus" [severity]="getExportSeverity(c.exportStatus)"
+                      styleClass="px-3 py-1 text-sm border-round">
+                    </p-tag>
+                  </div>
+        <!-- Actions - Design exact de l'image -->
+        <div class="card-actions-pro">
+          <!-- <button class="btn-action-round btn-view" 
+                  pButton 
+                  pRipple 
+                  icon="pi pi-eye" 
+                  pTooltip="Voir les détails" 
+                  tooltipPosition="top"
+                  [routerLink]="['/pages/detail-commande', c.id]">
+          </button> -->
+             <button class="btn-action-round btn-view" 
+                  pButton 
+                  pRipple 
+                  icon="pi pi-eye" 
+        [pTooltip]="'EXPORT_COMMANDS.ACTIONS.VIEW' | translate"
+                  tooltipPosition="top"
+                  [routerLink]="['/pages/detail-commande', c.id]">
+          </button>
+          
+          <!-- <button class="btn-action-round btn-delete" 
+                  pButton 
+                  pRipple 
+                  icon="pi pi-trash"
+                  pTooltip="Supprimer" 
+                  tooltipPosition="top"
+                  (click)="askDelete($event, c)">
+          </button> -->
+            <button class="btn-action-round btn-delete" 
+                  pButton 
+                  pRipple 
+                  icon="pi pi-trash"
+        [pTooltip]="'EXPORT_COMMANDS.ACTIONS.REMOVE' | translate"
+                  tooltipPosition="top"
+                  (click)="askDelete($event, c)">
+          </button>
+
+          <!-- ✅ Nouveau bouton Exporter -->
+
+                      <!-- <button pButton pRipple icon="pi pi-info"
+                              class="btn-action-round btn-info"
+                              (click)="confirmerExport(c.id)"
+                              pTooltip="Export"></button> -->
+                               <button pButton pRipple icon="pi pi-info"
+                              class="btn-action-round btn-info"
+                              (click)="confirmerExport(c.id)"
+                              [pTooltip]="'EXPORT_COMMANDS.ACTIONS.EXPORT' | translate"                              ></button>
+      
+        </div>
+
+      </div>
+    </div>
+  </div>
+    <!-- ✅ Paginator pour la vue Card -->
+        <p-paginator
+          [rows]="cardRows"
+          [first]="cardFirst"
+          [totalRecords]="cardTotal"
+          [rowsPerPageOptions]="cardRowsOptions"
+          (onPageChange)="onCardPageChange($event)"
+          styleClass="mt-3">
+        </p-paginator>
+</div>

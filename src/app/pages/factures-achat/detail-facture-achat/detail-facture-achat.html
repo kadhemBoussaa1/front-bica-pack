@@ -1,0 +1,1985 @@
+<ng-container *ngIf="loading">
+    <div class="spinner-overlay">
+      <p-progressSpinner
+        styleClass="w-6rem h-6rem"
+        strokeWidth="2"
+        fill="var(--surface-ground)"
+        animationDuration=".5s"
+      >
+      </p-progressSpinner>
+    </div>
+  </ng-container>
+  
+
+  <div class="content-wrapper bounce-animation glass-container">
+<!-- AJOUT : Background Image -->
+<div class="background-image-wrapper">
+<div class="content-wrapper glass-container">
+  <div class="grid achat-page">
+    <div class="col-12">
+    <div class="card-glass px-6 py-6">
+
+
+          <!-- Toast -->
+      <p-toast></p-toast>
+<p-confirmDialog></p-confirmDialog>
+        
+
+              <!-- ===== HERO ===== -->
+    <div class="page-hero-glass">
+        <div class="hero-content">
+              <h2 class="hero-title">Factures Achat</h2>
+              <small class="hero-subtitle">Gestion & suivi des factures d'achat</small>
+            </div>
+          </div>
+   
+
+      <!-- ===== FILTRES ===== -->
+      <div class="filters-glass">
+          <div class="filters-row-glass">
+                <!-- Bouton Nouvelle commande -->
+            <button pButton pRipple label="Nouvelle Facture Achat" icon="pi pi-plus" severity="success"
+                    class="p-button-orange-glass"
+                    (click)="openNewDialog()"></button>
+
+
+               <!-- Bloc droite : recherche -->
+  <div class="p-input-icon-left">
+    <i class="pi pi-search"></i>
+    <input pInputText type="text" [(ngModel)]="search"
+           (input)="onSearchChange()"
+           placeholder="Rechercher..." class="w-full sm:w-auto" />
+  </div>
+          </div>
+
+          <div class="filters-right">
+           <!-- Bloc gauche : filtres par date -->
+  <div class="flex flex-wrap align-items-center gap-2">
+    <p-calendar [(ngModel)]="startDate" dateFormat="yy-mm-dd" placeholder="Date début"
+                [iconDisplay]="'input'" inputId="icondisplay1" showIcon="true"></p-calendar>
+
+    <p-calendar [(ngModel)]="endDate" dateFormat="yy-mm-dd" placeholder="Date fin"
+                [iconDisplay]="'input'" inputId="icondisplay2" showIcon="true"></p-calendar>
+
+    <button pButton label="Filtrer" icon="pi pi-filter" severity="secondary"
+            (click)="applyDateFilter()" class="p-button-sm p-button-outlined"></button>
+
+    <button *ngIf="startDate || endDate"
+            pButton label="Clear" icon="pi pi-times"
+            (click)="clearDateFilter()" severity="danger"
+            class="p-button-sm p-button-outlined"></button>
+  </div>
+          </div>
+        </div>
+      <!-- </div> -->
+
+
+
+
+<br>
+            <div class="table-glass-wrap">
+        <p-table #dtF [value]="factures"
+  [lazy]="true"
+  [paginator]="true"
+  [rows]="10"
+  [totalRecords]="totalRecords"
+  [loading]="loadingTable"
+  
+  [rowsPerPageOptions]="[10, 20, 30]"
+  [showCurrentPageReport]="true"
+  currentPageReportTemplate="Affichage de {first} à {last} sur {totalRecords} entrées"
+  (onLazyLoad)="loadFacturesLazy($event)"
+  [globalFilterFields]="['numeroFacture', 'fournisseur.nom', 'dateFacture', 'modePaiement']"
+  [responsiveLayout]="'scroll'"
+  styleClass="glass-table">
+
+
+         <!-- Totaux en haut de la page (avant le tableau) -->
+ <ng-template pTemplate="caption">
+              <div class="flex justify-content-center mt-2">
+                <div class="px-4 py-2 bg-blue-50 border border-blue-200 rounded-lg shadow-sm text-center">
+    <span class="total-label">Total TND :</span>
+                      <span class="total-value tnd">{{ totaux['TND'] | number:'1.3-3':'fr-FR' }} TND</span>
+
+                </div>
+
+                <div class="px-4 py-2 bg-blue-50 border border-blue-200 rounded-lg shadow-sm text-center">
+    <span class="total-label">Total EUR :</span>
+                      <span class="total-value eur">{{ totaux['EUR'] | number:'1.3-3':'fr-FR' }} EUR</span>
+
+                </div>
+              </div>
+            </ng-template>
+
+
+
+        <ng-template pTemplate="header">
+          <tr>
+            <th pSortableColumn="numeroFacture" class="th-glass"><i class="pi pi-hashtag"></i>
+              Numéro
+              <p-sortIcon field="numeroFacture"></p-sortIcon>
+            </th>
+            <th pSortableColumn="dateFacture" class="th-glass text-center">
+              Date
+              <p-sortIcon field="dateFacture" class="th-glass text-center"></p-sortIcon>
+            </th>
+            <th pSortableColumn="fournisseur.nom" class="th-glass text-center">
+              Fournisseur
+              <p-sortIcon field="fournisseur.nom" class="th-glass text-center"></p-sortIcon>
+            </th>
+        
+            <th pSortableColumn="datePaiement" class="th-glass text-center">
+              Date Paiement
+              <p-sortIcon field="datePaiement" class="th-glass text-center"></p-sortIcon>
+            </th>
+          
+            <th pSortableColumn="modePaiement" class="th-glass text-center">
+              Paiement
+              <p-sortIcon field="modePaiement"></p-sortIcon>
+            </th>
+                  <th pSortableColumn="totalTTC" class="th-glass text-center">
+              Net à payer
+              <p-sortIcon field="totalTTC" class="th-glass text-center"></p-sortIcon>
+            </th>
+            <th  class="th-glass text-center">Actions</th>
+          </tr>
+        </ng-template>
+
+        <ng-template pTemplate="body" let-facture>
+          <tr class="tr-glass">
+            <td class="td-glass"><b>{{ facture.numeroFacture || '-' }} </b></td>
+            <td class="td-glass text-center"><b>{{ facture?.dateFacture | date: 'dd/MM/yyyy' }}</b></td>
+            <td class="td-glass text-center">{{ facture?.fournisseur?.nom || '-' }}</td>
+       
+        
+       <td class="td-glass text-center"><b>{{ facture?.datePaiement ? (facture.datePaiement | date: 'dd/MM/yyyy') : '-' }}</b></td>
+            <td class="td-glass text-center"><b>{{ facture?.modePaiement || '-'}} </b></td>
+                   <td class="td-glass text-center">
+              {{ facture.netAPayer| number:'1.3-3':'fr-FR'
+ }} {{ facture.devise }}
+            </td>
+            
+            <td class="td-glass text-center">
+              <div class="actions-glass">
+                   <button pButton pRipple icon="pi pi-info"
+                              class="p-button-rounded p-button-sm btn-glass btn-success"
+                              [rounded]="true"
+                              [outlined]="true" severity="info"
+                              (click)="openViewFacture(facture)"
+                              pTooltip="Aperçu"
+                              tooltipPosition="top"></button>
+
+                       <button pButton pRipple icon="pi pi-pencil"
+                              class="p-button-rounded p-button-sm btn-glass btn-success"
+                              [rounded]="true"
+                              [outlined]="false" severity="info"
+                              (click)="editFacture(facture)"
+                              pTooltip="Modifier"></button>
+                
+                <button pButton pRipple icon="pi pi-trash"
+                       severity="danger" [rounded]="true" [outlined]="false"
+                              class="p-button-rounded p-button-sm btn-glass btn-danger"
+                              (click)="deleteFacture(facture)"
+                              pTooltip="Supprimer"></button>
+
+              </div>
+            </td>
+          </tr>
+        </ng-template>
+
+        <ng-template pTemplate="footer">
+          <tr>
+            <td colspan="4" class="text-right font-bold">Total TND :</td>
+            <td class="text-left font-bold text-green-600">
+              {{ getTotalByDevise('TND') | number:'1.3-3':'fr-FR'
+ }} TND
+            </td>
+            <td colspan="3"></td>
+          </tr>
+
+          <tr>
+            <td colspan="4" class="text-right font-bold">Total EUR :</td>
+            <td class="text-left font-bold text-blue-600">
+              {{ getTotalByDevise('EUR') | number:'1.3-3':'fr-FR'
+ }} EUR
+            </td>
+            <td colspan="3"></td>
+          </tr>
+        </ng-template>
+      
+    
+        <ng-template pTemplate="emptymessage">
+          <tr>
+            <td colspan="100%">
+              <div class="flex flex-column align-items-center justify-content-center py-6 text-center gap-3">
+                <i class="pi pi-folder-open text-4xl text-gray-400 animate-bounce"></i>
+                <span class="text-xl text-color-secondary font-semibold">
+                  Aucune Facture d’achat enregistrée.
+                </span>
+                <small class="text-sm text-gray-500">
+                  Les données s'afficheront ici dès qu'elles seront disponibles.
+                </small>
+              </div>
+            </td>
+          </tr>
+        </ng-template>
+
+      </p-table>
+    
+          </div>
+          </div>
+
+          
+
+        <!-- ✅ Dialog Nouvelle Facture Achat -->
+     <!-- ✅ Dialog Nouvelle Facture Achat -->
+        <p-dialog
+      header="NOUVELLE FACTURE ACHAT"
+  [maximizable]="true"
+  [(visible)]="dialogVisible"
+  [modal]="true"
+  [style]="{ width: '65vw' }"
+  [contentStyle]="{ 'max-height': '70vh', 'overflow-y': 'auto' }"
+  [baseZIndex]="10000"
+  [appendTo]="'body'"
+      >
+        <div class="grid">
+          <div class="col-12">
+            <div class="card mb-4">
+              <!-- Formulaire identique à FactureVente mais adapté -->
+              <div class="p-fluid grid formgrid">
+                <div class="field col-12 md:col-3">
+                  <label for="contact">Fournisseur</label>
+                  <!-- <p-autoComplete
+                    [dropdown]="true"
+                    [showClear]="true"
+                    [(ngModel)]="nouvelleFacture.fournisseur"
+                    [suggestions]="filteredFournisseur"
+                    styleClass="my-autocomplete"
+                    (completeMethod)="filterFournisseur($event)"
+                    optionLabel="nom"
+                  >
+                  </p-autoComplete> -->
+                  <p-autoComplete
+                  [dropdown]="true"
+                  [showClear]="true"
+                  [(ngModel)]="nouvelleFacture.fournisseur"
+                  [suggestions]="filteredFournisseur"
+                  (onSelect)="onFournisseurSelected($event)"
+                  styleClass="my-autocomplete"
+                  (completeMethod)="filterFournisseur($event)"
+                  optionLabel="nom"
+              >
+                  <ng-template let-item pTemplate="item">
+                      <div class="flex align-items-center gap-2">
+                          <div>{{ item?.nom }}</div>
+                      </div>
+                  </ng-template>
+
+                  <ng-template pTemplate="footer">
+                      <div class="flex align-items-center gap-2">
+                          <p-button
+                              label="Ajouter"
+                              size="small"
+                              severity="secondary"
+                              (onClick)="openNewFournisseur()"
+                              [text]="true"
+                              icon="pi pi-plus"
+                          ></p-button>
+                      </div>
+                  </ng-template>
+              </p-autoComplete>
+                </div>
+                <div class="field col-12 md:col-3" *ngIf="nouvelleFacture.fournisseur">
+                  <label for="famille">Famille Fournisseur</label>
+                  <p-autoComplete
+                    [(ngModel)]="nouvelleFacture.fournisseur.famille"
+                    [suggestions]="filteredFamilles"
+                    styleClass="my-autocomplete"
+                    (completeMethod)="filterFamilles($event)"
+                    [dropdown]="true"
+                    [forceSelection]="false"
+                    (ngModelChange)="convertFamilleMaj($event)"
+                    placeholder="Sélectionner ou saisir une famille"
+                    inputStyleClass="uppercase-input"
+                  ></p-autoComplete>
+                </div>
+                <div class="field col-12 md:col-3">
+                  <label for="numero">N° du document</label>
+                  <input pInputText id="numero" [(ngModel)]="nouvelleFacture.numeroFacture" />
+                </div>
+                <div class="field col-12 md:col-3">
+                  <label for="date">Date</label>
+                  <p-calendar
+                    [(ngModel)]="nouvelleFacture.dateFacture"
+                    dateFormat="dd/mm/yy"
+                    [iconDisplay]="'input'"   inputId="icondisplay" 
+                    showIcon="true"
+                  ></p-calendar>
+                </div>
+
+                   <div class="field col-12 md:col-3">
+                  <label for="date">Date Paiement</label>
+                  <p-calendar
+                    [(ngModel)]="nouvelleFacture.datePaiement"
+                    dateFormat="dd/mm/yy"
+                    [iconDisplay]="'input'"   inputId="icondisplay" 
+                    showIcon="true"
+                  ></p-calendar>
+                </div>
+                <!-- <div class="field col-12 md:col-3">
+                  <label for="echeance">Échéance</label>
+                  <p-calendar
+                    [(ngModel)]="nouvelleFacture.dateEcheance"
+                    dateFormat="dd/mm/yy"
+                    showIcon="true"
+                  ></p-calendar>
+                </div> -->
+                <div class="field col-12 md:col-3">
+                    <label for="modePaiement">Mode de Paiement</label>
+                    <p-dropdown
+                      id="modePaiement"
+                      [(ngModel)]="nouvelleFacture.modePaiement"
+                      [options]="modesPaiement"
+                      placeholder="Sélectionner"
+                    ></p-dropdown>
+                  </div>
+                  <div class="field col-6 md:col-3">
+                    <label for="devise">Devise</label>
+                    <p-dropdown 
+                      [(ngModel)]="nouvelleFacture.devise"
+                      [options]="[{label:'TND', value:'TND'},{label:'EUR', value:'EUR'}]"
+                      placeholder="Sélectionner devise">
+                    </p-dropdown>
+                  </div>
+                  
+                  <div class="field col-6 md:col-3" *ngIf="nouvelleFacture.devise === 'EUR'">
+                    <label for="cours">Cours EUR → TND</label>
+                    <input type="number" pInputText [(ngModel)]="nouvelleFacture.cours" />
+                  </div>
+              </div>
+      
+              <!-- 🔹 Mode Paiement + Catégorisation -->
+              <div class="p-fluid grid formgrid mt-3">
+               
+      
+                <!-- <div class="field col-12 md:col-6">
+                  <label for="categorisation">Catégorisation</label>
+                  <p-dropdown
+                    id="categorisation"
+                    [(ngModel)]="nouvelleFacture.categorisation"
+                    [options]="categorisations"
+                    placeholder="Sélectionner"
+                  ></p-dropdown>
+                </div> -->
+              </div>
+      
+              <!-- Table des lignes -->
+              <p-table [value]="nouvelleFacture.lignes" styleClass="p-datatable-sm mt-2">
+                <ng-template pTemplate="header">
+                  <tr>
+                    <th>Produit</th><th>Description</th><th>Qté</th>
+                    <th>Prix</th><th>TVA %</th><th>Réduction %</th>
+                    <!-- <th>Total</th> -->
+                    <th>Total</th><th>Actions</th>
+                  </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-ligne let-i="rowIndex">
+                  <tr>
+                    <td><input pInputText [(ngModel)]="ligne.produit" /></td>
+                    <td><input pInputText [(ngModel)]="ligne.description" /></td>
+                    <td><input type="number" pInputText [(ngModel)]="ligne.quantite" /></td>
+                    <td><input type="number" pInputText [(ngModel)]="ligne.prixUnitaire" /></td>
+                    <td><input pInputText type="number" [(ngModel)]="ligne.taxe" /></td>
+                    <td><input pInputText type="number" [(ngModel)]="ligne.reduction" /></td>
+                    <!-- <td><input type="number" pInputText [(ngModel)]="ligne.tot" /></td> -->
+                    <!-- <td>{{ (ligne.quantite * ligne.prixUnitaire  * (1 + ligne.taxe/100))* (1 - ligne.reduction/100) | number:'1.2-2' }}</td>
+                     -->
+                     <td>{{ getTotalLigne(ligne) | number:'1.3-3':'fr-FR'
+ }}</td>
+      
+                    <td class="text-center">
+                      <div class="flex justify-content-center gap-2">
+                        <button pButton icon="pi pi-trash"
+                                class="p-button-danger p-button-rounded p-button-outlined p-button-sm"
+                                (click)="removeLigne(i)" type="button"></button>
+                    
+                        <button pButton icon="pi pi-share-alt"
+                                class="p-button-help p-button-rounded p-button-outlined p-button-sm"
+                                (click)="openAffectationDialog(ligne)" type="button"></button>
+                      </div>
+                    </td>
+                    
+                  </tr>
+                </ng-template>
+              </p-table>
+      
+              <div class="flex flex-column mt-3 gap-3">
+                <p-button
+                  label="Ajouter une ligne"
+                  severity="secondary"
+                  [outlined]="true"
+                  (onClick)="addProduct()"
+                  icon="pi pi-plus"
+                ></p-button>
+              
+                <div class="text-right text-sm">
+                  <div>Total HT :
+                    <b>
+                      {{ totalHT| number:'1.3-3':'fr-FR'
+ }} {{ nouvelleFacture.devise }}
+                      <span *ngIf="nouvelleFacture.devise === 'EUR' && nouvelleFacture.cours">
+                        ({{ (totalHT * nouvelleFacture.cours) | number:'1.3-3':'fr-FR'
+ }} TND)
+                      </span>
+                    </b>
+                  </div>
+              
+                  <div>TVA :
+                    <b>
+                      {{ totalTVA | number:'1.3-3':'fr-FR'
+}} {{ nouvelleFacture.devise }}
+                      <span *ngIf="nouvelleFacture.devise === 'EUR' && nouvelleFacture.cours">
+                        ({{ (totalTVA * nouvelleFacture.cours) | number:'1.3-3':'fr-FR'
+}} TND)
+                      </span>
+                    </b>
+                  </div>
+              
+                  <div>Réduction :
+                    <b>
+                      {{ totalReduction | number:'1.3-3':'fr-FR'
+ }} {{ nouvelleFacture.devise }}
+                      <span *ngIf="nouvelleFacture.devise === 'EUR' && nouvelleFacture.cours">
+                        ({{ (totalReduction * nouvelleFacture.cours) | number:'1.3-3':'fr-FR'
+ }} TND)
+                      </span>
+                    </b>
+                  </div>
+              
+                  <div>Total :
+                    <b>
+                      {{ totalTTC| number:'1.3-3':'fr-FR'
+ }} {{ nouvelleFacture.devise }}
+                      <span *ngIf="nouvelleFacture.devise === 'EUR' && nouvelleFacture.cours">
+                        ({{ (totalTTC * nouvelleFacture.cours) | number:'1.3-3':'fr-FR'
+ }} TND)
+                      </span>
+                    </b>
+                  </div>
+              
+                  <!-- 🔹 Nouvelle ligne Retenue -->
+                  <div *ngIf="nouvelleFacture.compteRetenue?.taux">
+                    Retenue ({{ nouvelleFacture.compteRetenue.taux }}%) :
+                    <b>
+                      {{ totalRetenue| number:'1.3-3':'fr-FR'
+ }} {{ nouvelleFacture.devise }}
+                      <span *ngIf="nouvelleFacture.devise === 'EUR' && nouvelleFacture.cours">
+                        ({{ (totalRetenue * nouvelleFacture.cours) | number:'1.3-3':'fr-FR'
+ }} TND)
+                      </span>
+                    </b>
+                  </div>
+              
+                  <!-- 🔹 Ligne Net à Payer -->
+                  <div class="mt-2 font-bold text-lg text-green-700">
+                    Net à Payer :
+                    <b>
+                      {{ netAPayer| number:'1.3-3':'fr-FR'
+ }} {{ nouvelleFacture.devise }}
+                      <span *ngIf="nouvelleFacture.devise === 'EUR' && nouvelleFacture.cours">
+                        ({{ (netAPayer * nouvelleFacture.cours)| number:'1.3-3':'fr-FR'
+ }} TND)
+                      </span>
+                    </b>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="p-fluid grid formgrid mb-3">
+               <!-- Wrapper pour 2 colonnes -->
+<div class="categorisation-banque-wrapper">
+  
+  <!-- Bloc gauche : Catégorisation -->
+  <div class="section-card">
+    <div class="section-header">
+      <div class="section-icon">
+        <i class="pi pi-tags"></i>
+      </div>
+      <h3 class="section-title">Catégorisation</h3>
+    </div>
+    
+    <div class="p-fluid grid formgrid">
+      <!-- Compte Crédit -->
+      <div class="field col-12">
+        <label for="compteCredit">Compte Crédit</label>
+        <p-autoComplete
+          [dropdown]="true"
+          [showClear]="true"
+          appendTo="body"
+          [(ngModel)]="nouvelleFacture.compteCredit"
+          styleClass="my-autocomplete"
+          [suggestions]="filteredCompteCredit"
+          (completeMethod)="filterComptesCredit($event)"
+          optionLabel="numeroCompte"
+        >
+          <ng-template let-item pTemplate="item">
+            <div>{{ item?.numeroCompte }}</div>
+          </ng-template>
+          <ng-template pTemplate="footer">
+            <p-button label="Ajouter" size="small" severity="secondary"
+                      (onClick)="openNewCompteCredit()" [text]="true" icon="pi pi-plus"></p-button>
+          </ng-template>
+        </p-autoComplete>
+      </div>
+
+      <!-- Compte Débit -->
+      <div class="field col-12">
+        <label for="compteDebit">Compte Débit</label>
+        <p-autoComplete
+          [dropdown]="true"
+          [showClear]="true"
+          appendTo="body"
+          [(ngModel)]="nouvelleFacture.compteDebit"
+          [suggestions]="filteredCompteDebit"
+          styleClass="my-autocomplete"
+          (completeMethod)="filterComptesDebit($event)"
+          optionLabel="numeroCompte"
+        >
+          <ng-template let-item pTemplate="item">
+            <div>{{ item?.numeroCompte }}</div>
+          </ng-template>
+          <ng-template pTemplate="footer">
+            <p-button label="Ajouter" size="small" severity="secondary"
+                      (onClick)="openNewCompteDebit()" [text]="true" icon="pi pi-plus"></p-button>
+          </ng-template>
+        </p-autoComplete>
+      </div>
+
+      <!-- Compte Retenue -->
+      <div class="field col-12">
+        <label for="compteRetenue">Compte Retenue</label>
+        <p-autoComplete
+          [dropdown]="true"
+          [showClear]="true"
+          appendTo="body"
+          [(ngModel)]="nouvelleFacture.compteRetenue"
+          [suggestions]="filteredCompteRetenue"
+          styleClass="my-autocomplete"
+          (completeMethod)="filterComptesRetenue($event)"
+          optionLabel="numeroCompte"
+        >
+          <ng-template let-item pTemplate="item">
+            <div>{{ item?.nom + ' - '}}  {{ item?.numeroCompte}} — {{ item?.taux || 0 }}% </div>
+          </ng-template>
+          <ng-template pTemplate="footer">
+            <p-button label="Ajouter" size="small" severity="secondary"
+                      (onClick)="opennewCompteRetenue()" [text]="true" icon="pi pi-plus"></p-button>
+          </ng-template>
+        </p-autoComplete>
+      </div>
+
+      <div class="field col-12" *ngIf="nouvelleFacture?.compteRetenue">
+        <label for="taux">Taux Retenue (%)</label>
+        <p-inputNumber
+          [(ngModel)]="nouvelleFacture.compteRetenue.taux"
+          [min]="0" [max]="100"
+          [step]="0.1"
+          suffix=" %"
+          mode="decimal"
+          [showButtons]="true"
+          decrementButtonClass="p-button-outlined p-button-secondary"
+          incrementButtonClass="p-button-outlined p-button-secondary"
+        ></p-inputNumber>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bloc droit : Banque -->
+  <div class="section-card">
+    <div class="section-header">
+      <div class="section-icon">
+        <i class="pi pi-building-columns"></i>
+      </div>
+      <h3 class="section-title">Banque</h3>
+    </div>
+    
+    <div class="p-fluid grid formgrid">
+      <div class="field col-12">
+        <label for="banque">RIB (IBAN)</label>
+        <p-autoComplete
+          [dropdown]="true"
+          [showClear]="true"
+          appendTo="body"
+          [(ngModel)]="nouvelleFacture.banque"
+          [suggestions]="filteredBanque"
+          styleClass="my-autocomplete"
+          (completeMethod)="filterBanque($event)"
+          optionLabel="numeroRib"
+        >
+          <ng-template let-item pTemplate="item">
+            <div>{{ item?.numeroRib }}</div>
+          </ng-template>
+          <ng-template pTemplate="footer">
+            <p-button label="Ajouter" size="small" severity="secondary"
+                      (onClick)="openNewBanque()" [text]="true" icon="pi pi-plus"></p-button>
+          </ng-template>
+        </p-autoComplete>
+      </div>
+
+      <div class="field col-12" *ngIf="nouvelleFacture.banque">
+        <label for="compteComptable">Compte Comptable</label>
+        <p-autoComplete
+          [dropdown]="true"
+          [showClear]="true"
+          appendTo="body"
+          [(ngModel)]="nouvelleFacture.banque.compteComptable"
+          [suggestions]="filteredComptesBanque"
+          styleClass="my-autocomplete"
+          (completeMethod)="filterComptesBanque($event)"
+          optionLabel="numeroCompte"
+        >
+          <ng-template let-item pTemplate="item">
+            <div>{{ item?.numeroCompte }}</div>
+          </ng-template>
+          <ng-template pTemplate="footer">
+            <p-button label="Ajouter" size="small" severity="secondary"
+                      (onClick)="openNewCompteBanque()" [text]="true" icon="pi pi-plus"></p-button>
+          </ng-template>
+        </p-autoComplete>
+      </div>
+    </div>
+  </div>
+
+</div>
+                
+              </div>
+              <!-- Upload multiple documents -->
+              <!-- <p-fileUpload
+              #factureAchatUploadCreate
+                name="files[]"
+                [multiple]="true"
+                accept=".pdf"
+                [maxFileSize]="20000000"
+                customUpload="true"
+                (uploadHandler)="uploadFactures($event)"
+              ></p-fileUpload> -->
+      
+              <div class="flex justify-content-end mt-3 gap-2">
+                <p-button label="Sauvegarder" severity="success" icon="pi pi-check" (onClick)="saveFacture()" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </p-dialog>
+ <p-dialog
+ [header]="'FACTURE N° ' + (nouvelleFacture?.numeroFacture || '')"
+  [maximizable]="true"
+  [(visible)]="dialogUpdate"
+  [modal]="true"
+  [style]="{ width: '95vw', height: '95vh' }"
+>
+  <div class="grid h-full">
+    
+    <!-- ===== Partie gauche : iFrame (40%) ===== -->
+    <div class="col-12 md:col-4 h-full">
+      <div class="h-full border-1 border-300 border-round overflow-hidden surface-card">
+        <ng-container *ngIf="nouvelleFacture.documents?.length > 0; else emptyIframe">
+          <iframe 
+            [src]="(nouvelleFacture.documents[0].fileUrl) | safeUrl"
+            width="100%" height="100%" frameborder="0"></iframe>
+        </ng-container>
+
+        <!-- Placeholder si aucun fichier -->
+        <ng-template #emptyIframe>
+          <div class="flex flex-column align-items-center justify-content-center h-full text-center">
+            <i class="pi pi-file-pdf text-6xl text-400 mb-3"></i>
+            <p class="text-600 text-lg">Aucun document à prévisualiser</p>
+          </div>
+        </ng-template>
+      </div>
+    </div>
+
+    <!-- ===== Partie droite : Infos facture (60%) ===== -->
+    <div class="col-12 md:col-8 h-full">
+      <div class="card h-full flex flex-column">
+        <div class="flex-grow-1 overflow-y-auto pr-2">
+        <!-- Formulaire facture -->
+        <div class="p-fluid grid formgrid mb-3">
+          <div class="field col-12 md:col-3">
+            <label for="fournisseur">Fournisseur</label>
+            <p-autoComplete
+            [dropdown]="true"
+            [showClear]="true"
+            [(ngModel)]="nouvelleFacture.fournisseur"
+            [suggestions]="filteredFournisseur"
+            styleClass="my-autocomplete"
+            (onSelect)="onFournisseurSelected($event)"
+            (completeMethod)="filterFournisseur($event)"
+            optionLabel="nom"
+        >
+            <ng-template let-item pTemplate="item">
+                <div class="flex align-items-center gap-2">
+                    <div>{{ item?.nom }}</div>
+                </div>
+            </ng-template>
+
+            <ng-template pTemplate="footer">
+                <div class="flex align-items-center gap-2">
+                    <p-button
+                        label="Ajouter"
+                        size="small"
+                        severity="secondary"
+                        (onClick)="openNewFournisseur()"
+                        [text]="true"
+                        icon="pi pi-plus"
+                    ></p-button>
+                </div>
+            </ng-template>
+        </p-autoComplete>
+          </div>
+          <div class="field col-12 md:col-3" *ngIf="nouvelleFacture.fournisseur">
+            <label for="famille">Famille Fournisseur</label>
+            <p-autoComplete
+              [(ngModel)]="nouvelleFacture.fournisseur.famille"
+              [suggestions]="filteredFamilles"
+              (completeMethod)="filterFamilles($event)"
+              styleClass="my-autocomplete"
+              [dropdown]="true"
+              [forceSelection]="false"
+              (ngModelChange)="convertFamilleMaj($event)"
+              placeholder="Sélectionner ou saisir une famille"
+              inputStyleClass="uppercase-input"
+            ></p-autoComplete>
+          </div>
+          
+          <div class="field col-6 md:col-3">
+            <label for="numero">N° Document</label>
+            <input pInputText id="numero" [(ngModel)]="nouvelleFacture.numeroFacture" />
+          </div>
+          <div class="field col-6 md:col-3">
+            <label for="date">Date</label>
+            <p-calendar [(ngModel)]="nouvelleFacture.dateFacture"    [iconDisplay]="'input'"   inputId="icondisplay" 
+                        dateFormat="dd/mm/yy" showIcon="true"></p-calendar>
+          </div>
+          <div class="field col-12 md:col-3">
+                  <label for="date">Date Paiement</label>
+                  <p-calendar
+                    [(ngModel)]="nouvelleFacture.datePaiement"
+                    dateFormat="dd/mm/yy"
+                    [iconDisplay]="'input'"   inputId="icondisplay" 
+                    showIcon="true"
+                  ></p-calendar>
+                </div>
+          <div class="field col-12 md:col-3">
+            <label for="modePaiement">Mode Paiement</label>
+            <p-dropdown [(ngModel)]="nouvelleFacture.modePaiement"
+                        [options]="modesPaiement"
+                        placeholder="Sélectionner"></p-dropdown>
+          </div>
+          <div class="field col-6 md:col-3">
+            <label for="devise">Devise</label>
+            <p-dropdown 
+              [(ngModel)]="nouvelleFacture.devise"
+              [options]="[{label:'TND', value:'TND'},{label:'EUR', value:'EUR'}]"
+              placeholder="Sélectionner devise">
+            </p-dropdown>
+          </div>
+          
+          <div class="field col-6 md:col-3" *ngIf="nouvelleFacture.devise === 'EUR'">
+            <label for="cours">Cours EUR → TND</label>
+            <input type="number" pInputText [(ngModel)]="nouvelleFacture.cours" />
+          </div>
+          
+          
+        </div>
+
+        <!-- Table des lignes -->
+        <p-table [value]="nouvelleFacture.lignes" styleClass="p-datatable-sm mt-2">
+          <ng-template pTemplate="header">
+            <tr>
+              <th>Produit</th><th>Description</th><th>Qté</th>
+              <th>Prix</th><th>TVA %</th><th>Réduction %</th>
+              <!-- <th>Total</th> -->
+              <th>Total</th><th>Actions</th>
+            </tr>
+          </ng-template>
+          <ng-template pTemplate="body" let-ligne let-i="rowIndex">
+            <tr>
+              <td><input pInputText [(ngModel)]="ligne.produit" /></td>
+              <td><input pInputText [(ngModel)]="ligne.description" /></td>
+              <td><input type="number" pInputText [(ngModel)]="ligne.quantite" /></td>
+              <td><input type="number" pInputText [(ngModel)]="ligne.prixUnitaire" /></td>
+              <td><input pInputText type="number" [(ngModel)]="ligne.taxe" /></td>
+              <td><input pInputText type="number" [(ngModel)]="ligne.reduction" /></td>
+              <!-- <td><input type="number" pInputText [(ngModel)]="ligne.tot" /></td> -->
+              <!-- <td>{{ (ligne.quantite * ligne.prixUnitaire  * (1 + ligne.taxe/100))* (1 - ligne.reduction/100) | number:'1.2-2' }}</td>
+               -->
+               <td>{{ getTotalLigne(ligne) | number:'1.3-3':'fr-FR'
+ }}</td>
+
+              <td class="text-center">
+                <div class="flex justify-content-center gap-2">
+                  <button pButton icon="pi pi-trash"
+                          class="p-button-danger p-button-rounded p-button-outlined p-button-sm"
+                          (click)="removeLigne(i)" type="button"></button>
+              
+                  <button pButton icon="pi pi-share-alt"
+                          class="p-button-help p-button-rounded p-button-outlined p-button-sm"
+                          (click)="openAffectationDialog(ligne)" type="button"></button>
+                </div>
+              </td>
+              
+            </tr>
+          </ng-template>
+        </p-table>
+
+        <!-- Ajouter ligne + Totaux -->
+        <!-- <div class="flex justify-content-between align-items-center mt-3 mb-4">
+          <p-button label="Ajouter ligne" severity="secondary" [outlined]="true"
+                    (onClick)="addProduct()" icon="pi pi-plus"></p-button>
+          <div class="text-right text-sm">
+            <div>Total HT : <b>{{ totalHT | number:'1.2-2' }} €</b></div>
+            <div>TVA : <b>{{ totalTVA | number:'1.2-2' }} €</b></div>
+            <div>Total : <b>{{ totalTTC | number:'1.2-2' }} €</b></div>
+          </div>
+        </div> -->
+        <div class="flex flex-column mt-3 gap-3">
+          <p-button
+            label="Ajouter une ligne"
+            severity="secondary"
+            [outlined]="true"
+            (onClick)="addProduct()"
+            icon="pi pi-plus"
+          ></p-button>
+        
+          <div class="text-right text-sm">
+            <div>Total HT :
+              <b>
+                {{ totalHT | number:'1.3-3':'fr-FR'
+}} {{ nouvelleFacture.devise }}
+                <span *ngIf="nouvelleFacture.devise === 'EUR' && nouvelleFacture.cours">
+                  ({{ (totalHT * nouvelleFacture.cours) | number:'1.3-3':'fr-FR'
+ }} TND)
+                </span>
+              </b>
+            </div>
+        
+            <div>TVA :
+              <b>
+                {{ totalTVA | number:'1.3-3':'fr-FR'
+ }} {{ nouvelleFacture.devise }}
+                <span *ngIf="nouvelleFacture.devise === 'EUR' && nouvelleFacture.cours">
+                  ({{ (totalTVA * nouvelleFacture.cours) | number:'1.3-3':'fr-FR'
+ }} TND)
+                </span>
+              </b>
+            </div>
+        
+            <div>Réduction :
+              <b>
+                {{ totalReduction | number:'1.3-3':'fr-FR'
+ }} {{ nouvelleFacture.devise }}
+                <span *ngIf="nouvelleFacture.devise === 'EUR' && nouvelleFacture.cours">
+                  ({{ (totalReduction * nouvelleFacture.cours) | number:'1.3-3':'fr-FR'
+ }} TND)
+                </span>
+              </b>
+            </div>
+        
+            <div>Total :
+              <b>
+                {{ totalTTC| number:'1.3-3':'fr-FR'
+ }} {{ nouvelleFacture.devise }}
+                <span *ngIf="nouvelleFacture.devise === 'EUR' && nouvelleFacture.cours">
+                  ({{ (totalTTC * nouvelleFacture.cours)| number:'1.3-3':'fr-FR'
+}} TND)
+                </span>
+              </b>
+            </div>
+        
+            <!-- 🔹 Nouvelle ligne Retenue -->
+            <div *ngIf="nouvelleFacture.compteRetenue?.taux">
+              Retenue ({{ nouvelleFacture.compteRetenue.taux }}%) :
+              <b>
+                {{ totalRetenue | number:'1.3-3':'fr-FR'
+}} {{ nouvelleFacture.devise }}
+                <span *ngIf="nouvelleFacture.devise === 'EUR' && nouvelleFacture.cours">
+                  ({{ (totalRetenue * nouvelleFacture.cours)| number:'1.3-3':'fr-FR'
+ }} TND)
+                </span>
+              </b>
+            </div>
+        
+            <!-- 🔹 Ligne Net à Payer -->
+            <div class="mt-2 font-bold text-lg text-green-700">
+              Net à Payer :
+              <b>
+                {{ netAPayer| number:'1.3-3':'fr-FR'
+ }} {{ nouvelleFacture.devise }}
+                <span *ngIf="nouvelleFacture.devise === 'EUR' && nouvelleFacture.cours">
+                  ({{ (netAPayer * nouvelleFacture.cours)| number:'1.3-3':'fr-FR'
+}} TND)
+                </span>
+              </b>
+            </div>
+          </div>
+        </div>
+        
+        
+       <div class="categorisation-banque-wrapper">
+  
+  <!-- ===== BLOC CATÉGORISATION (Gauche) ===== -->
+  <div class="section-card">
+    <div class="section-header">
+      <div class="section-icon">
+        <i class="pi pi-tag"></i>
+      </div>
+      <h5 class="section-title">Catégorisation</h5>
+    </div>
+
+    <div class="p-fluid grid formgrid">
+      
+      <!-- Compte Crédit -->
+      <div class="field col-12">
+        <label for="compteCredit">Compte Crédit</label>
+        <p-autoComplete
+          [dropdown]="true"
+          [showClear]="true"
+          appendTo="body"
+          [(ngModel)]="nouvelleFacture.compteCredit"
+          styleClass="my-autocomplete"
+          [suggestions]="filteredCompteCredit"
+          (completeMethod)="filterComptesCredit($event)"
+          optionLabel="numeroCompte"
+        >
+          <ng-template let-item pTemplate="item">
+            <div>{{ item?.numeroCompte }}</div>
+          </ng-template>
+          <ng-template pTemplate="footer">
+            <p-button label="Ajouter" size="small" severity="secondary"
+                      (onClick)="openNewCompteCredit()" [text]="true" icon="pi pi-plus"></p-button>
+          </ng-template>
+        </p-autoComplete>
+      </div>
+
+      <!-- Compte Débit -->
+      <div class="field col-12">
+        <label for="compteDebit">Compte Débit</label>
+        <p-autoComplete
+          [dropdown]="true"
+          [showClear]="true"
+          appendTo="body"
+          [(ngModel)]="nouvelleFacture.compteDebit"
+          [suggestions]="filteredCompteDebit"
+          styleClass="my-autocomplete"
+          (completeMethod)="filterComptesDebit($event)"
+          optionLabel="numeroCompte"
+        >
+          <ng-template let-item pTemplate="item">
+            <div>{{ item?.numeroCompte }}</div>
+          </ng-template>
+          <ng-template pTemplate="footer">
+            <p-button label="Ajouter" size="small" severity="secondary"
+                      (onClick)="openNewCompteDebit()" [text]="true" icon="pi pi-plus"></p-button>
+          </ng-template>
+        </p-autoComplete>
+      </div>
+
+      <!-- Compte Retenue -->
+      <div class="field col-12">
+        <label for="compteRetenue">Compte Retenue</label>
+        <p-autoComplete
+          [dropdown]="true"
+          [showClear]="true"
+          appendTo="body"
+          [(ngModel)]="nouvelleFacture.compteRetenue"
+          [suggestions]="filteredCompteRetenue"
+          styleClass="my-autocomplete"
+          (completeMethod)="filterComptesRetenue($event)"
+          optionLabel="numeroCompte"
+        >
+          <ng-template let-item pTemplate="item">
+            <div>{{ item?.nom + ' - '}}  {{ item?.numeroCompte}} — {{ item?.taux || 0 }}% </div>
+          </ng-template>
+          <ng-template pTemplate="footer">
+            <p-button label="Ajouter" size="small" severity="secondary"
+                      (onClick)="opennewCompteRetenue()" [text]="true" icon="pi pi-plus"></p-button>
+          </ng-template>
+        </p-autoComplete>
+      </div>
+
+      <!-- Taux Retenue -->
+      <div class="field col-12" *ngIf="nouvelleFacture?.compteRetenue">
+        <label for="taux">Taux Retenue (%)</label>
+        <p-inputNumber
+          [(ngModel)]="nouvelleFacture.compteRetenue.taux"
+          [min]="0" [max]="100"
+          [step]="0.1"
+          suffix=" %"
+          mode="decimal"
+          [showButtons]="true"
+          decrementButtonClass="p-button-outlined p-button-secondary"
+          incrementButtonClass="p-button-outlined p-button-secondary"
+        ></p-inputNumber>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ===== BLOC BANQUE (Droite) ===== -->
+  <div class="section-card">
+    <div class="section-header">
+      <div class="section-icon">
+        <i class="pi pi-building-columns"></i>
+      </div>
+      <h5 class="section-title">Banque</h5>
+    </div>
+
+    <div class="p-fluid">
+      <!-- RIB -->
+      <div class="field">
+        <label for="banque">RIB (IBAN)</label>
+        <p-autoComplete
+          [dropdown]="true"
+          [showClear]="true"
+          appendTo="body"
+          [(ngModel)]="nouvelleFacture.banque"
+          [suggestions]="filteredBanque"
+          styleClass="my-autocomplete"
+          (completeMethod)="filterBanque($event)"
+          optionLabel="numeroRib"
+        >
+          <ng-template let-item pTemplate="item">
+            <div>{{ item?.numeroRib }}</div>
+          </ng-template>
+          <ng-template pTemplate="footer">
+            <p-button label="Ajouter" size="small" severity="secondary"
+                      (onClick)="openNewBanque()" [text]="true" icon="pi pi-plus"></p-button>
+          </ng-template>
+        </p-autoComplete>
+      </div>
+
+      <!-- Compte Comptable -->
+      <div class="field" *ngIf="nouvelleFacture.banque">
+        <label for="compteComptable">Compte Comptable</label>
+        <p-autoComplete
+          [dropdown]="true"
+          [showClear]="true"
+          appendTo="body"
+          [(ngModel)]="nouvelleFacture.banque.compteComptable"
+          [suggestions]="filteredComptesBanque"
+          styleClass="my-autocomplete"
+          (completeMethod)="filterComptesBanque($event)"
+          optionLabel="numeroCompte"
+        >
+          <ng-template let-item pTemplate="item">
+            <div>{{ item?.numeroCompte }}</div>
+          </ng-template>
+          <ng-template pTemplate="footer">
+            <p-button label="Ajouter" size="small" severity="secondary"
+                      (onClick)="openNewCompteBanque()" [text]="true" icon="pi pi-plus"></p-button>
+          </ng-template>
+        </p-autoComplete>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+        </div>
+        
+        <!-- Liste fichiers -->
+      
+        <!-- Actions -->
+     
+        
+        <p-panel header="Documents associés" [toggleable]="true" [collapsed]="true" class="mt-4 flex-grow-1 overflow-auto">
+          <ng-container *ngIf="nouvelleFacture.documents?.length > 0; else noDocs">
+            <ul class="list-none m-0 p-0">
+              <li *ngFor="let doc of nouvelleFacture.documents"
+                  class="flex items-center py-2 px-2 border-bottom-1 border-300">
+                <a [href]="doc.fileUrl" target="_blank" rel="noopener noreferrer"
+                   class="text-blue-600 hover:underline truncate max-w-[250px]">
+                  {{ doc.filename }}
+                </a>
+                <button pButton icon="pi pi-trash"
+                        class="p-button-rounded p-button-text p-button-danger ml-auto"
+                        (click)="confirmDeleteDocument(nouvelleFacture.id, doc.id)"
+                        type="button"></button>
+              </li>
+            </ul>
+          </ng-container>
+          <ng-template #noDocs>
+            <small class="text-500 italic">Aucun document uploadé</small>
+          </ng-template>
+        </p-panel>
+        </div>
+      </div>
+    </div>
+ 
+
+
+  <ng-template pTemplate="footer">
+    
+    <div class="flex justify-content-end mt-4 mb-4 gap-2">
+      <p-fileUpload #factureAchatUpload mode="basic" name="file"
+                    accept=".pdf" [auto]="true"
+                    (onSelect)="onFileSelect($event,factureAchatUpload )"
+                    chooseLabel="Téléverser PDF"
+                    chooseIcon="pi pi-file-arrow-up"
+                    [style]="{'background-color':'#D3D3D3','color':'black','border':'none'}">
+      </p-fileUpload>
+    
+      <p-button label="Mettre à jour"
+                severity="success"
+                icon="pi pi-check"
+                [disabled]="!isFormValid()"
+                (onClick)="updateFacture()"></p-button>
+    </div>
+    
+</ng-template>
+</p-dialog>
+
+    
+     
+      </div>
+    </div>
+
+  <p-dialog header="Confirmer la suppression" [(visible)]="dialogDelete" [modal]="true" [style]="{width: '30vw'}">
+    <div class="flex align-items-center justify-content-center">
+      <i class="pi pi-exclamation-triangle mr-3" style="font-size: 2rem"></i>
+      <span *ngIf="factureToDelete">Êtes-vous sûr de vouloir supprimer <b>{{factureToDelete.numeroFacture}}</b>
+        ?</span>
+    </div>
+    <ng-template pTemplate="footer">
+      <button  
+          pButton
+          pRipple
+          icon="pi pi-times" 
+          class="p-button-text"
+          label="Non"
+        (click)="dialogDelete = false">
+      </button>
+      <button  
+        pButton
+        pRipple
+        icon="pi pi-check" 
+        class="p-button-text" 
+        label="Oui"
+        (click)="confirmDelete(factureToDelete!)">
+      </button>
+
+    </ng-template>
+
+  </p-dialog>
+
+
+
+ <p-dialog 
+  header="Affecter Ligne" 
+  [(visible)]="dialogAffectation" 
+  [modal]="true" 
+  [style]="{width: '70vw'}"
+  styleClass="affectation-dialog">
+
+  <div class="affectation-wrapper">
+    
+    <!-- Section Affectations Existantes -->
+    <div class="affectation-section">
+      <h5 class="section-subtitle">
+        <i class="pi pi-list"></i>
+        Affectations existantes
+      </h5>
+      
+      <ng-container *ngIf="ligneEnCours?.affectations?.length > 0; else noAffExist">
+        <div *ngFor="let aff of ligneEnCours.affectations; trackBy: trackByIndex; let i = index" class="affectation-item">
+          <div class="affectation-row">
+            <div class="affectation-field">
+              <label>Commande</label>
+              <p-dropdown 
+                [options]="commandes" 
+                [(ngModel)]="aff.commandeId" 
+                optionLabel="numeroCommande" 
+                optionValue="id" 
+                placeholder="Sélectionner"
+                styleClass="w-full">
+              </p-dropdown>
+            </div>
+            
+            <div class="affectation-field-small">
+              <label>Pourcentage (%)</label>
+              <input type="number" pInputText [(ngModel)]="aff.pourcentage" 
+                     [min]="1" [max]="100" class="text-center" />
+            </div>
+          </div>
+        </div>
+      </ng-container>
+
+      <ng-template #noAffExist>
+        <div class="empty-state">
+          <i class="pi pi-inbox"></i>
+          <p>Aucune affectation existante</p>
+        </div>
+      </ng-template>
+    </div>
+
+    <!-- Divider vertical -->
+    <div class="vertical-divider"></div>
+
+    <!-- Section Nouvelles Affectations -->
+    <div class="affectation-section">
+      <h5 class="section-subtitle">
+        <i class="pi pi-plus-circle"></i>
+        Nouvelles affectations
+      </h5>
+
+      <div *ngFor="let aff of affectations; trackBy: trackByIndex; let i = index" class="affectation-item">
+        <div class="affectation-row">
+          <div class="affectation-field">
+            <label>Commande</label>
+            <p-dropdown 
+              [options]="commandes" 
+              [(ngModel)]="aff.commandeId" 
+              optionLabel="numeroCommande" 
+              optionValue="id" 
+              placeholder="Sélectionner"
+              styleClass="w-full">
+            </p-dropdown>
+          </div>
+
+          <div class="affectation-field-small">
+            <label>Pourcentage (%)</label>
+            <input type="number" pInputText [(ngModel)]="aff.pourcentage" 
+                   [min]="1" [max]="100" class="text-center" />
+          </div>
+
+          <button pButton icon="pi pi-trash" 
+                  class="p-button-danger p-button-rounded p-button-sm delete-btn" 
+                  (click)="removeAffectation(i)"
+                  type="button">
+          </button>
+        </div>
+      </div>
+
+      <button pButton 
+              label="Ajouter une affectation" 
+              icon="pi pi-plus" 
+              class="p-button-outlined w-full mt-3 add-affectation-btn" 
+              (click)="addAffectation()"
+              type="button">
+      </button>
+    </div>
+
+  </div>
+
+  <!-- Footer -->
+  <ng-template pTemplate="footer">
+    <button pButton label="Annuler" icon="pi pi-times" 
+            class="p-button-text" 
+            (click)="dialogAffectation=false"
+            type="button">
+    </button>
+    <button pButton label="Enregistrer" icon="pi pi-check" 
+            class="p-button-success" 
+            (click)="saveAffectations()"
+            type="button">
+    </button>
+  </ng-template>
+</p-dialog>
+
+  <!-- <p-dialog 
+  header="Affecter Ligne" 
+  [(visible)]="dialogAffectation" 
+  [modal]="true" 
+  [style]="{width: '70vw'}">
+
+  <div class="p-fluid p-grid">
+
+    <div class="p-col-6">
+      <h5 class="mb-2">Affectations existantes</h5>
+      <div *ngIf="ligneEnCours?.affectations?.length > 0">
+        <div *ngFor="let aff of ligneEnCours.affectations; trackBy: trackByIndex; let i = index" class="p-formgrid p-grid mb-2">
+          <div class="p-field p-col-7">
+            <label>Commande</label>
+            <p-dropdown 
+              [options]="commandes" 
+              [(ngModel)]="aff.commandeId" 
+              optionLabel="numeroCommande" 
+              optionValue="id" 
+              placeholder="Sélectionner une commande">
+            </p-dropdown>
+          </div>
+          <div class="p-field p-col-3">
+            <label>%</label>
+            <input type="number" pInputText [(ngModel)]="aff.pourcentage" />
+          </div>
+        
+        </div>
+      </div>
+      <ng-container *ngIf="!(ligneEnCours?.affectations?.length > 0)">
+        <small class="text-gray-500">Aucune affectation existante</small>
+      </ng-container>
+    </div>
+    <div class="p-col-6">
+      <h5 class="mb-2">Nouvelles affectations</h5>
+      <div *ngFor="let aff of affectations; trackBy: trackByIndex; let i = index" class="p-formgrid p-grid mb-2">
+        <div class="p-field p-col-7">
+          <label>Commande</label>
+          <p-dropdown 
+            [options]="commandes" 
+            [(ngModel)]="aff.commandeId" 
+            optionLabel="numeroCommande" 
+            optionValue="id" 
+            placeholder="Sélectionner une commande">
+          </p-dropdown>
+        </div>
+        <div class="p-field p-col-3">
+          <label>%</label>
+          <input type="number" pInputText [(ngModel)]="aff.pourcentage" />
+        </div>
+        <div class="p-field p-col-2 flex align-items-end">
+          <button 
+            pButton 
+            icon="pi pi-trash" 
+            class="p-button-danger p-button-text" 
+            (click)="removeAffectation(i)">
+          </button>
+        </div>
+      </div>
+
+      <button 
+        pButton 
+        label="Ajouter une affectation" 
+        icon="pi pi-plus" 
+        class="p-button-outlined mt-2" 
+        (click)="addAffectation()">
+      </button>
+    </div>
+
+  </div>
+
+  <p-footer>
+    <button 
+      pButton 
+      label="Annuler" 
+      icon="pi pi-times" 
+      class="p-button-text" 
+      (click)="dialogAffectation=false">
+    </button>
+    <button 
+      pButton 
+      label="Enregistrer" 
+      icon="pi pi-check" 
+      class="p-button-success" 
+      (click)="saveAffectations()">
+    </button>
+  </p-footer>
+</p-dialog> -->
+
+  
+
+
+
+<p-dialog
+    [(visible)]="fournisseurDialogCreate"
+    [style]="{ width: '300px', height: '30%' }"
+    [maximizable]="true"
+    header="Nouveau Fournisseur"
+    (onHide)="hideDialogFournisseur()"
+    [modal]="true"
+    class="p-fluid"
+>
+    <ng-template pTemplate="content">
+        <div class="field">
+            <label for="name">Nom</label>
+            <input
+                type="text"
+                pInputText
+                id="name"
+                [(ngModel)]="fournisseur.nom"
+                required
+                autofocus
+            />
+        </div>
+    </ng-template>
+
+    <ng-template pTemplate="footer">
+        <button
+            pButton
+            pRipple
+            label="Annuler"
+            icon="pi pi-times"
+            class="p-button-text"
+            (click)="hideDialogFournisseur()"
+        ></button>
+        <button
+            pButton
+            pRipple
+            label="Enregistrer"
+            icon="pi pi-check"
+            class="p-button-text"
+            (click)="saveFournisseur()"
+        ></button>
+    </ng-template>
+</p-dialog>
+
+<p-dialog
+    [(visible)]="compteCreditDialog"
+    [style]="{ width: '300px', height: '30%' }"
+    [maximizable]="true"
+    header="Compte Crédit"
+    (onHide)="hideDialogCompteCredit()"
+    [modal]="true"
+    class="p-fluid"
+>
+    <ng-template pTemplate="content">
+        <div class="field">
+            <label for="name">Numéro Compte</label>
+            <input
+                type="text"
+                pInputText
+                id="name"
+                [(ngModel)]="compteCredit.numeroCompte"
+                required
+                autofocus
+            />
+        </div>
+    </ng-template>
+
+    <ng-template pTemplate="footer">
+        <button
+            pButton
+            pRipple
+            label="Annuler"
+            icon="pi pi-times"
+            class="p-button-text"
+            (click)="hideDialogCompteCredit()"
+        ></button>
+        <button
+            pButton
+            pRipple
+            label="Enregistrer"
+            icon="pi pi-check"
+            class="p-button-text"
+            (click)="saveCompteCredit()"
+        ></button>
+    </ng-template>
+</p-dialog>
+
+
+<p-dialog
+    [(visible)]="compteDebitDialog"
+    [style]="{ width: '300px', height: '30%' }"
+    [maximizable]="true"
+    header="Compte Débit"
+    (onHide)="hideDialogCompteDebit()"
+    [modal]="true"
+    class="p-fluid"
+>
+    <ng-template pTemplate="content">
+        <div class="field">
+            <label for="name">Numéro Compte</label>
+            <input
+                type="text"
+                pInputText
+                id="name"
+                [(ngModel)]="compteDebit.numeroCompte"
+                required
+                autofocus
+            />
+        </div>
+    </ng-template>
+
+    <ng-template pTemplate="footer">
+        <button
+            pButton
+            pRipple
+            label="Annuler"
+            icon="pi pi-times"
+            class="p-button-text"
+            (click)="hideDialogCompteDebit()"
+        ></button>
+        <button
+            pButton
+            pRipple
+            label="Enregistrer"
+            icon="pi pi-check"
+            class="p-button-text"
+            (click)="saveCompteDebit()"
+        ></button>
+    </ng-template>
+</p-dialog>
+<p-dialog
+    [(visible)]="compteRetenueDialog"
+    [style]="{ width: '300px', height: '50%' }"
+    [maximizable]="true"
+    header="Compte Retenu"
+    (onHide)="hideCompteRetenueDialog()"
+    [modal]="true"
+    class="p-fluid"
+>
+    <ng-template pTemplate="content">
+        <div class="field">
+            <label for="name">Numéro Compte</label>
+            <input
+                type="text"
+                pInputText
+                id="name"
+                [(ngModel)]="compteRetenue.numeroCompte"
+                required
+                autofocus
+            />
+        </div>
+        <div class="field">
+          <label for="name">Intitulé</label>
+          <input
+              type="text"
+              pInputText
+              id="name"
+              [(ngModel)]="compteRetenue.intitule"
+              required
+              
+          />
+      </div>
+      <div class="field">
+        <label for="name">Taux (%)</label>
+        <input
+            type="text"
+            pInputText
+            id="name"
+            [(ngModel)]="compteRetenue.taux"
+            required
+            
+        />
+    </div>
+    </ng-template>
+
+    <ng-template pTemplate="footer">
+        <button
+            pButton
+            pRipple
+            label="Annuler"
+            icon="pi pi-times"
+            class="p-button-text"
+            (click)="hideCompteRetenueDialog()"
+        ></button>
+        <button
+            pButton
+            pRipple
+            label="Enregistrer"
+            icon="pi pi-check"
+            class="p-button-text"
+            (click)="saveCompteRetenue()"
+        ></button>
+    </ng-template>
+</p-dialog>
+<p-dialog
+    [(visible)]="compteBanqueDialog"
+    [style]="{ width: '300px', height: '50%' }"
+    [maximizable]="true"
+    header="Compte Comptable"
+    (onHide)="hideCompteBanqueDialog()"
+    [modal]="true"
+    class="p-fluid"
+>
+    <ng-template pTemplate="content">
+        <div class="field">
+            <label for="name">Numéro Compte</label>
+            <input
+                type="text"
+                pInputText
+                id="name"
+                [(ngModel)]="compteComptableBanque.numeroCompte"
+                required
+                autofocus
+            />
+        </div>
+        <!-- <div class="field">
+          <label for="name">Intitulé</label>
+          <input
+              type="text"
+              pInputText
+              id="name"
+              [(ngModel)]="compteComptableBanque.intitule"
+              required
+              
+          />
+      </div>
+      <div class="field">
+        <label for="name">Taux (%)</label>
+        <input
+            type="text"
+            pInputText
+            id="name"
+            [(ngModel)]="compteRetenue.taux"
+            required
+            
+        />
+    </div> -->
+    </ng-template>
+
+    <ng-template pTemplate="footer">
+        <button
+            pButton
+            pRipple
+            label="Annuler"
+            icon="pi pi-times"
+            class="p-button-text"
+            (click)="hideCompteBanqueDialog()"
+        ></button>
+        <button
+            pButton
+            pRipple
+            label="Enregistrer"
+            icon="pi pi-check"
+            class="p-button-text"
+            (click)="saveCompteBanque()"
+        ></button>
+    </ng-template>
+</p-dialog>
+
+<p-dialog
+    [(visible)]="banqueDialog"
+    [style]="{ width: '300px', height: '40%' }"
+    [maximizable]="true"
+    header="BANQUE"
+    (onHide)="hdieDialogBanque()"
+    [modal]="true"
+    class="p-fluid"
+>
+    <ng-template pTemplate="content">
+      <div class="field">
+        <label for="name">Banque</label>
+        <input
+            type="text"
+            pInputText
+            id="name"
+            [(ngModel)]="banque.nom"
+        />
+    </div>
+        <div class="field">
+            <label for="name">Numéro RIB</label>
+            <input
+                type="text"
+                pInputText
+                id="name"
+                [(ngModel)]="banque.numeroRib"
+                required
+                autofocus
+            />
+        </div>
+        
+    </ng-template>
+
+    <ng-template pTemplate="footer">
+        <button
+            pButton
+            pRipple
+            label="Annuler"
+            icon="pi pi-times"
+            class="p-button-text"
+            (click)="hdieDialogBanque()"
+        ></button>
+        <button 
+            pButton
+            pRipple
+            label="Enregistrer"
+            icon="pi pi-check"
+            class="p-button-text"
+            (click)="ajouterBanque()"
+        ></button>
+    </ng-template>
+</p-dialog>
+
+
+
+<!-- Dialog de visualisation -->
+<p-dialog 
+  [header]="'FACTURE N° ' + (selectedFacture?.numeroFacture || '')" 
+  [dismissableMask]="true" 
+  [resizable]="true"
+  [(visible)]="dialogView" 
+  [modal]="true" 
+  [style]="{ width: '90%', height: '90vh' }" 
+  [maximizable]="true"
+  [contentStyle]="{ padding: '0' }">
+
+  <div class="view-dialog-wrapper">
+    
+    <!-- ===== PANNEAU GAUCHE : Informations ===== -->
+    <div class="view-left-panel">
+      
+      <!-- En-tête -->
+      <div class="view-header">
+        <div>
+          <h2 class="view-title">FACTURE</h2>
+          <small style="color: var(--brown-light);">Facture d'achat</small>
+        </div>
+        
+        <div class="view-info-grid">
+          <span class="view-info-label">Date :</span>
+          <span class="view-info-value">{{ selectedFacture?.dateFacture | date:'dd/MM/yyyy' }}</span>
+          
+          <span class="view-info-label">N° Document :</span>
+          <span class="view-info-value">{{ selectedFacture?.numeroFacture || '-' }}</span>
+          
+          <span class="view-info-label">Mode paiement :</span>
+          <span class="view-info-value">{{ selectedFacture?.modePaiement || '-' }}</span>
+          
+          <span class="view-info-label">Date Paiement :</span>
+          <span class="view-info-value">{{ selectedFacture?.datePaiement | date:'dd/MM/yyyy' }}</span>
+          
+          <span class="view-info-label">Devise :</span>
+          <span class="view-info-value">{{ selectedFacture?.devise || '-' }}</span>
+          
+          <span class="view-info-label">Fournisseur :</span>
+          <span class="view-info-value">{{ selectedFacture?.fournisseur?.nom || '-' }}</span>
+        </div>
+      </div>
+<br>
+      <!-- Section Lignes de produits -->
+      <div class="view-section">
+        <div class="view-section-header">
+          <div class="view-section-icon">
+            <i class="pi pi-list"></i>
+          </div>
+          <h3 class="view-section-title">Lignes de Produits</h3>
+        </div>
+
+        <p-table [value]="selectedFacture?.lignes" 
+                 responsiveLayout="scroll"
+                 styleClass="p-datatable-sm p-datatable-gridlines">
+          <ng-template pTemplate="header">
+            <tr>
+              <th>Produit</th>
+              <th>Description</th>
+              <th class="text-center">Qté</th>
+              <th class="text-right">Prix</th>
+              <th class="text-center">TVA %</th>
+              <th class="text-center">Réduction %</th>
+              <th class="text-right">Total</th>
+            </tr>
+          </ng-template>
+          <ng-template pTemplate="body" let-l>
+            <tr>
+              <td class="text-900 font-semibold">{{ l?.produit || '-' }}</td>
+              <td class="text-700">{{ l?.description || '-' }}</td>
+              <td class="text-center font-semibold">{{ l?.quantite || 0 }}</td>
+              <td class="text-right">{{ l?.prixUnitaire | number:'1.3-3':'fr-FR' }} {{ selectedFacture?.devise }}</td>
+              <td class="text-center">{{ l?.taxe || 0 }}%</td>
+              <td class="text-center">{{ l?.reduction || 0 }}%</td>
+              <td class="text-right font-bold">{{ getTotalLigne(l) | number:'1.3-3':'fr-FR' }} {{ selectedFacture?.devise }}</td>
+            </tr>
+          </ng-template>
+          <ng-template pTemplate="emptymessage">
+            <tr>
+              <td colspan="7">
+                <div class="flex align-items-center justify-content-center py-4 text-600">
+                  Aucune ligne.
+                </div>
+              </td>
+            </tr>
+          </ng-template>
+        </p-table>
+      </div>
+
+      <!-- Section Totaux -->
+      <div class="view-section">
+        <div class="view-section-header">
+          <div class="view-section-icon">
+            <i class="pi pi-calculator"></i>
+          </div>
+          <h3 class="view-section-title">Totaux</h3>
+        </div>
+
+        <div class="totaux-card">
+          <div class="totaux-row">
+            <span class="label">Total HT</span>
+            <span class="value">{{ selectedTotalHT | number:'1.3-3':'fr-FR' }} {{ selectedFacture?.devise }}</span>
+          </div>
+
+          <div class="totaux-row">
+            <span class="label">TVA</span>
+            <span class="value">{{ selectedTotalTVA | number:'1.3-3':'fr-FR' }} {{ selectedFacture?.devise }}</span>
+          </div>
+
+          <div class="totaux-row">
+            <span class="label">Réduction</span>
+            <span class="value">-{{ selectedTotalReduction | number:'1.3-3':'fr-FR' }} {{ selectedFacture?.devise }}</span>
+          </div>
+
+          <div class="totaux-row">
+            <span class="label">Total</span>
+            <span class="value">{{ selectedTotalTTC | number:'1.3-3':'fr-FR' }} {{ selectedFacture?.devise }}</span>
+          </div>
+
+          <div class="totaux-row" *ngIf="selectedTotalRetenue > 0">
+            <span class="label">Retenue ({{ selectedFacture?.compteRetenue?.taux }}%)</span>
+            <span class="value">-{{ selectedTotalRetenue | number:'1.3-3':'fr-FR' }} {{ selectedFacture?.devise }}</span>
+          </div>
+
+          <div class="totaux-row total-final">
+            <span class="label">NET À PAYER</span>
+            <span class="value">{{ selectedNetAPayer | number:'1.3-3':'fr-FR' }} {{ selectedFacture?.devise }}</span>
+          </div>
+
+          <div class="conversion-note" *ngIf="selectedFacture?.devise === 'EUR' && selectedFacture?.cours">
+            Conversion (EUR → TND {{ selectedFacture.cours }}) : 
+            {{ (selectedNetAPayer * selectedFacture.cours) | number:'1.3-3':'fr-FR' }} TND
+          </div>
+        </div>
+      </div>
+
+      <!-- Section Comptes -->
+      <div class="view-section">
+        <div class="view-section-header">
+          <div class="view-section-icon">
+            <i class="pi pi-wallet"></i>
+          </div>
+          <h3 class="view-section-title">Comptes</h3>
+        </div>
+
+        <div class="accounts-grid">
+          <!-- Compte Crédit -->
+          <div class="account-tile">
+            <div class="account-head">
+              <div class="head-left">
+                <i class="pi pi-credit-card text-blue-600"></i>
+                <span>Compte Crédit</span>
+              </div>
+              <p-chip label="Crédit" styleClass="text-xs"></p-chip>
+            </div>
+            <div class="account-value">
+              {{ selectedFacture?.compteCredit?.numeroCompte || '—' }}
+            </div>
+            <div class="text-600 text-sm mt-1" *ngIf="selectedFacture?.compteCredit?.intitule">
+              {{ selectedFacture?.compteCredit?.intitule }}
+            </div>
+          </div>
+
+          <!-- Compte Débit -->
+          <div class="account-tile">
+            <div class="account-head">
+              <div class="head-left">
+                <i class="pi pi-wallet text-green-600"></i>
+                <span>Compte Débit</span>
+              </div>
+              <p-chip label="Débit" styleClass="text-xs"></p-chip>
+            </div>
+            <div class="account-value">
+              {{ selectedFacture?.compteDebit?.numeroCompte || '—' }}
+            </div>
+            <div class="text-600 text-sm mt-1" *ngIf="selectedFacture?.compteDebit?.intitule">
+              {{ selectedFacture?.compteDebit?.intitule }}
+            </div>
+          </div>
+
+          <!-- Compte Retenu -->
+          <div class="account-tile">
+            <div class="account-head">
+              <div class="head-left">
+                <i class="pi pi-shield text-indigo-600"></i>
+                <span>Compte Retenu</span>
+              </div>
+              <p-chip 
+                *ngIf="selectedFacture?.compteRetenue?.taux"
+                [label]="'Taux ' + selectedFacture?.compteRetenue?.taux + '%'" 
+                styleClass="text-xs">
+              </p-chip>
+            </div>
+            <div class="account-value">
+              {{ selectedFacture?.compteRetenue?.numeroCompte || '—' }}
+            </div>
+            <div class="text-600 text-sm mt-1" *ngIf="selectedFacture?.compteRetenue?.intitule">
+              {{ selectedFacture?.compteRetenue?.intitule }}
+            </div>
+          </div>
+
+          <!-- Banque -->
+          <div class="account-tile">
+            <div class="account-head">
+              <div class="head-left">
+                <i class="pi pi-building-columns text-primary"></i>
+                <span>{{ selectedFacture?.banque?.nom || 'Banque' }}</span>
+              </div>
+              <p-chip label="Banque" styleClass="text-xs"></p-chip>
+            </div>
+            <div class="text-xs text-600 mb-1">
+              {{ selectedFacture?.banque?.agence || '' }}
+            </div>
+            <div class="account-value">
+              {{ selectedFacture?.banque?.numeroRib || '—' }}
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ===== PANNEAU DROIT : Viewer PDF ===== -->
+    <div class="view-right-panel">
+      <div class="pdf-viewer-wrapper">
+        
+        <ng-container *ngIf="selectedFacture?.documents?.length; else noPdf">
+          <!-- Header PDF -->
+          <div class="pdf-header">
+            <span class="pdf-filename">
+              {{ selectedFacture.documents[0]?.filename }}
+            </span>
+            <a [href]="selectedFacture.documents[0]?.fileUrl" 
+               target="_blank" 
+               rel="noopener noreferrer" 
+               pButton 
+               type="button" 
+               class="p-button-text p-button-sm" 
+               label="Ouvrir" 
+               icon="pi pi-external-link">
+            </a>
+          </div>
+
+          <!-- Viewer PDF -->
+          <div class="pdf-content">
+            <iframe 
+              [src]="selectedFacture.documents[0]?.fileUrl | safeUrl">
+            </iframe>
+          </div>
+
+          <!-- Autres documents -->
+          <div class="mt-2 flex-none" *ngIf="selectedFacture.documents.length > 1">
+            <div class="text-600 text-xs mb-1 px-3">Autres documents</div>
+            <div class="flex flex-wrap gap-2 px-3 pb-2">
+              <a *ngFor="let d of selectedFacture.documents.slice(1)" 
+                 [href]="d.fileUrl" 
+                 target="_blank"
+                 rel="noopener noreferrer" 
+                 pButton 
+                 type="button" 
+                 class="p-button-text p-button-sm" 
+                 [label]="d.filename"
+                 icon="pi pi-paperclip">
+              </a>
+            </div>
+          </div>
+        </ng-container>
+
+        <ng-template #noPdf>
+          <div class="no-pdf-state">
+            <i class="pi pi-file-pdf"></i>
+            <span>Aucun fichier PDF disponible.</span>
+          </div>
+        </ng-template>
+
+      </div>
+    </div>
+
+  </div>
+</p-dialog>
+
+<!-- Dialog de confirmation suppression -->
+<p-confirmDialog 
+  [style]="{width: '450px'}"
+  [baseZIndex]="10000"
+  rejectButtonStyleClass="p-button-text"
+  acceptButtonStyleClass="p-button-danger">
+</p-confirmDialog>

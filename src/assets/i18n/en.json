@@ -1,0 +1,629 @@
+{
+  "COMMON": {
+    "WELCOME": "Welcome",
+    "LOADING": "Loading...",
+    "SAVE": "Save",
+    "CANCEL": "Cancel",
+    "DELETE": "Delete",
+    "EDIT": "Edit",
+    "SEARCH": "Search",
+    "LOGOUT": "Logout",
+    "HOME": "Home",
+    "YES": "Yes",
+    "NO": "No",
+    "CLOSE": "Close"
+  },
+  
+  "TOPBAR": {
+    "LOGOUT": "Logout",
+    "LOGOUT_TOOLTIP": "Sign out",
+    "PROFILE": "Profile",
+    "SETTINGS": "Settings"
+  },
+  
+  "MENU": {
+    "PRODUCTION": "PRODUCTION",
+    "COMMANDS": "Commands",
+    "SUPPLIERS": "Suppliers",
+    "FACTURATION_EXPORT": "BILLING & EXPORT",
+    "PRICE_OFFER": "Price Offer",
+    "BILLING": "Billing",
+    "EXPORTS": "Exports",
+    "SALES": "Sales",
+    "STOCK": "STOCK",
+    "PURCHASES": "Purchases",
+    "IMPORTS": "Imports",
+    "PURCHASE_ORDER": "Purchase Order",
+    "RECEIPT_NOTE": "Receipt Note",
+    "HRM": "HRM",
+    "EMPLOYEES": "Employees",
+    "ATTENDANCE": "Attendance Sheet",
+    "ACCOUNTING": "Accounting"
+  },
+  
+  "LOGIN": {
+    "TITLE": "Login",
+    "WELCOME_TO": "Welcome to",
+    "SUBTITLE": "Log in to your account",
+    "USERNAME": "Username",
+    "PASSWORD": "Password",
+    "REMEMBER_ME": "Remember me",
+    "FORGOT_PASSWORD": "Forgot password",
+    "LOGIN_BUTTON": "Log in",
+    "SUCCESS": "Login successful",
+    "ERROR": "Login failed",
+    "INVALID_CREDENTIALS": "Username or Password Incorrect"
+  },
+   "BICAPACK": {
+    "SLOGAN": "Your partner of excellence for innovative and sustainable packaging solutions",
+    "COMPANY_NAME": "Bica Pack"
+  },
+
+
+
+    "HOME": {
+    "WELCOME_TITLE": "WELCOME TO",
+    "BICA": "BICA",
+    "PACK": "PACK",
+    "MODULES": {
+      "COMMANDS": "Commands",
+      "SUPPLIERS": "Suppliers",
+      "BILLING_EXPORT": "Billing & Export",
+      "HRM": "HRM",
+      "STOCK": "Stock",
+      "IMPORT": "Import"
+    },
+    "USER": {
+      "ROLE_ADMIN": "Administrator",
+      "LOGOUT": "Logout"
+    },
+    "LOADING": "Loading",
+    "FOOTER": {
+      "COPYRIGHT": "BICAPACK By",
+      "YEAR": "© 2025"
+    }
+  },
+  
+  "LANGUAGE": {
+    "FRENCH": "🇫🇷 French",
+    "ENGLISH": "🇬🇧 English"
+  },
+  
+ 
+
+  "COMMANDES": {
+    "TITLE": "ORDERS",
+    "SUBTITLE": "Order management and tracking",
+    "NEW_COMMAND": "New order",
+    "SEARCH_PLACEHOLDER": "Search...",
+    "CLEAR_SEARCH": "Clear search",
+    "TABLE_VIEW": "Table",
+    "CARD_VIEW": "Card",
+    "COMMANDS_COUNTER": "Orders",
+    "NO_COMMANDS": "No orders",
+    
+    "TABLE": {
+      "NUMERO": "Order #",
+      "QUANTITY": "Quantity",
+      "PRODUCED": "Quantity Produced",
+      "WEIGHT": "Weight (unit)",
+      "ACTIONS": "Actions"
+    },
+    
+    "ACTIONS": {
+      "VIEW": "Details",
+      "PRODUCTION": "Production",
+      "EDIT": "Edit",
+      "INVOICE": "Invoice",
+      "DELETE": "Delete"
+    },
+    
+    "FORM": {
+      "TITLE_NEW": "New Order",
+      "TITLE_EDIT": "Edit Order",
+      "SUBTITLE": "Order management & tracking",
+      
+      "CLIENT_SECTION": "Client Information",
+      "CLIENT": "Client",
+      "CLIENT_PLACEHOLDER": "Select or search",
+      "ADD_CLIENT": "Add",
+      "BAG_TYPE": "Bag type",
+      "QUANTITY_ORDERED": "Ordered quantity",
+      "COLORS": "Number of colors",
+      
+      "DIMENSIONS_SECTION": "Dimensions",
+      "WIDTH": "Width",
+      "LENGTH": "Length",
+      
+      "SPECIFICATIONS_SECTION": "Specifications",
+      "GRAMMAGE": "Grammage",
+      "GUSSET": "Gusset (v)",
+      
+      "FOLD_SECTION": "Fold",
+      "FOLD_LENGTH": "Fold (length)",
+      "FOLD_WIDTH": "Fold (width)",
+      
+      "DESCRIPTION_SECTION": "Description & Notes",
+      "DESCRIPTION_PLACEHOLDER": "Add notes or additional details...",
+      
+      "PREVIEW_3D": "3D Preview",
+      "PREVIEW_SUBTITLE": "Real-time visualization",
+      "TYPE": "Type",
+      "SURFACE": "Surface",
+      "QUANTITY": "Quantity",
+      "UNITS": "units",
+      
+      "CANCEL": "Cancel",
+      "SAVE": "Save order"
+    },
+    
+    "BAG_TYPES": {
+      "FOND_V": "V-Bottom",
+      "FOND_CARRE": "Square Bottom"
+    },
+    
+    "UNITS": {
+      "CM": "cm",
+      "GM2": "g/m²",
+      "G": "g"
+    },
+    
+    "CARD": {
+      "ID": "ID",
+      "PACKAGES": "packages",
+      "PROGRESS": "PROGRESS",
+      "TODAY": "today",
+      "NO_IMAGE": "No image",
+      "UNIT_WEIGHT": "Unit weight"
+    },
+    
+    "DIALOGS": {
+      "DELETE_TITLE": "Confirmation",
+      "DELETE_MESSAGE": "Are you sure you want to delete this order?",
+      "DELETE_WARNING": "This action is irreversible",
+      "YES": "Yes",
+      "NO": "No",
+      
+      "CLIENT_TITLE": "New Client",
+      "CLIENT_NAME": "Client name",
+      "CLIENT_NAME_PLACEHOLDER": "Enter client name",
+      "CANCEL": "Cancel",
+      "SAVE": "Save",
+      
+      "EXPORT_MESSAGE": "Do you really want to mark this order as exported?",
+      "EXPORT_TITLE": "Export Confirmation",
+      "INVOICE_MESSAGE": "Do you really want to invoice this order?",
+      "INVOICE_TITLE": "Invoice Confirmation"
+    },
+    
+    "MESSAGES": {
+      "DELETED": "Order deleted",
+      "UPDATED": "Order updated",
+      "CREATED": "New order added",
+      "ERROR": "An error occurred",
+      "VALIDATION": "Check values",
+      "EXPORT_SUCCESS": "Order exported",
+      "INVOICE_SUCCESS": "Order invoiced"
+    }
+  },
+  
+ 
+
+   "FOURNISSEURS": {
+    "TITLE": "Suppliers",
+    "SUBTITLE": "Supplier management & tracking",
+    "NEW_SUPPLIER": "New Supplier",
+    "EXPORT": "Export",
+    "TABLE": {
+      "NAME": "Supplier Name",
+      "TAX_ID": "Tax ID",
+      "FAMILY": "Product Family",
+      "PHONE": "Phone",
+      "ACTIONS": "Actions"
+    },
+    "FORM": {
+      "TITLE_NEW": "New Supplier",
+      "TITLE_EDIT": "Edit Supplier",
+      "MAIN_INFO": "Main Information",
+      "NAME": "Name",
+      "NAME_PLACEHOLDER": "Supplier name",
+      "TAX_ID": "Tax ID",
+      "TAX_ID_PLACEHOLDER": "Ex: 1234567/A/B/000",
+      "TVA": "VAT",
+      "TVA_PLACEHOLDER": "VAT number",
+      "EMAIL": "Email",
+      "EMAIL_PLACEHOLDER": "contact@example.com",
+      "ACCOUNTING": "Accounting Accounts",
+      "CREDIT_ACCOUNT": "Credit Account",
+      "DEBIT_ACCOUNT": "Debit Account",
+      "SELECT_ACCOUNT": "Select an account",
+      "ADD_ACCOUNT": "Add account",
+      "CONTACT": "Contact Information",
+      "PHONE1": "Phone 1",
+      "PHONE2": "Phone 2",
+      "PHONE_PLACEHOLDER": "+216 XX XXX XXX",
+      "FAX": "Fax",
+      "FAX_PLACEHOLDER": "Fax number",
+      "WEBSITE": "Website",
+      "WEBSITE_PLACEHOLDER": "https://www.example.com",
+      "ADDRESS": "Full Address",
+      "ADDRESS_PLACEHOLDER": "Supplier full address",
+      "CANCEL": "Cancel",
+      "SAVE": "Save",
+      "NAME_REQUIRED": "Name is required.",
+      "TAX_ID_REQUIRED": "Tax ID is required."
+    },
+    "DIALOGS": {
+      "DELETE_TITLE": "Confirm",
+      "DELETE_MESSAGE": "Are you sure you want to delete",
+      "DELETE_MULTIPLE": "Are you sure you want to delete the selected suppliers?",
+      "NO": "No",
+      "YES": "Yes",
+      "CREDIT_ACCOUNT_TITLE": "Credit Account",
+      "DEBIT_ACCOUNT_TITLE": "Debit Account",
+      "ACCOUNT_LABEL": "Label",
+      "ACCOUNT_NUMBER": "Account Number"
+    },
+    "MESSAGES": {
+      "CREATED": "Supplier created",
+      "UPDATED": "Supplier updated",
+      "DELETED": "Supplier deleted",
+      "DELETED_MULTIPLE": "Suppliers deleted",
+      "ACCOUNT_CREATED": "Account created successfully",
+      "ACCOUNT_FAILED": "Account creation failed"
+    },
+    "EMPTY": "No suppliers",
+    "SHOWING": "Showing {first} to {last} of {totalRecords} entries",
+    "TOOLTIPS": {
+      "EDIT": "Edit",
+      "DELETE": "Delete"
+    }
+  },
+
+
+  "FACTURATION": {
+  "TITLE": "ORDERS IN BILLING",
+  "SUBTITLE": "Billing orders tracking",
+  "SEARCH_PLACEHOLDER": "Search by # or quantity…",
+  "CLEAR_SEARCH": "Clear search",
+  "TABLE_VIEW": "Table",
+  "CARD_VIEW": "Card",
+  
+  "TABLE": {
+    "NUM_COMMAND": "Order #",
+    "QUANTITY": "Quantity",
+    "UNIT_PRICE": "Unit Price",
+    "TOTAL_PRICE": "Total Price",
+    "ACTIONS": "Actions"
+  },
+  
+  "TOOLTIPS": {
+    "DETAILS": "Details",
+    "CANCEL_INVOICE": "Cancel Billing",
+    "EXPORT": "Export",
+    "DELETE": "Delete"
+  },
+  
+  "CARD": {
+    "SQUARE_BOTTOM": "Square Bottom",
+    "V_BOTTOM": "V Bottom",
+    "TOTAL_PRICE": "Total Price",
+    "PROGRESS": "PROGRESS",
+    "TODAY": "today",
+    "NO_IMAGE": "No image"
+  },
+  
+  "DIALOGS": {
+    "DELETE_TITLE": "Confirmation",
+    "DELETE_MESSAGE": "Do you confirm the deletion of this order?",
+    "YES": "Yes",
+    "NO": "No",
+    
+    "CANCEL_INVOICE_TITLE": "Billing Confirmation",
+    "CANCEL_INVOICE_MESSAGE": "Do you really want to cancel the billing of this order?",
+    
+    "EXPORT_TITLE": "Export Update",
+    "EXPORT_STATUS": "Export status",
+    "EXPORT_PLACEHOLDER": "Choose a status",
+    "EXPORT_STATUSES": {
+      "PENDING": "Pending",
+      "PREPARATION": "Preparation",
+      "EXPORTED": "Exported"
+    },
+    "VALIDATE": "Validate",
+    "CANCEL": "Cancel",
+    "CHOOSE_STATUS": "Please choose a status."
+  },
+  
+  "MESSAGES": {
+    "NO_COMMANDS": "No orders",
+    "EXPORT_SUCCESS": "Export",
+    "EXPORT_ERROR": "Unable to update",
+    "INVOICE_CANCELLED": "Billing",
+    "INVOICE_ERROR": "Unable to update",
+    "DELETED": "Order deleted",
+    "DELETE_ERROR": "Deletion failed",
+    "CHOOSE_STATUS_WARNING": "Please choose a status"
+  },
+  
+  "IMAGE_PREVIEW": "Image Preview"
+},
+
+
+
+
+  
+  "OFFRES_PRIX": {
+    "TITLE": "PRICE OFFERS",
+    "SUBTITLE": "Price offers management & tracking",
+    "NEW_COMMAND": "New order",
+    "SEARCH_PLACEHOLDER": "Search...",
+    "CLEAR_SEARCH": "Clear search",
+    "TABLE_VIEW": "Table",
+    "CARD_VIEW": "Card",
+    
+    "TABLE": {
+      "NUM_COMMAND": "Order #",
+      "QUANTITY": "Quantity",
+      "WEIGHT_UNIT": "Weight (unit)",
+      "PACKAGE_PRICE": "Package Price",
+      "ACTIONS": "Actions"
+    },
+    
+    "TOOLTIPS": {
+      "DETAILS": "Details",
+      "EDIT": "Edit",
+      "DELETE": "Delete"
+    },
+    
+    "CARD": {
+      "PIECES": "packages",
+      "SQUARE_BOTTOM": "Square Bottom",
+      "V_BOTTOM": "V Bottom",
+      "UNIT_WEIGHT": "Unit weight",
+      "PROGRESS": "PROGRESS",
+      "TODAY": "today",
+      "NO_IMAGE": "No image"
+    },
+    
+    "DIALOG": {
+      "NEW_TITLE": "New Order",
+      "SUBTITLE": "Order management & tracking",
+      "CLIENT_INFO": "Client Information",
+      "CLIENT": "Client",
+      "SELECT_CLIENT": "Select or search",
+      "ADD_CLIENT": "Add",
+      "BAG_TYPE": "Bag type",
+      "V_BOTTOM": "V Bottom",
+      "SQUARE_BOTTOM": "Square Bottom",
+      "QUANTITY": "Ordered quantity",
+      "COLOR_COUNT": "Number of colors",
+      
+      "DIMENSIONS": "Dimensions",
+      "WIDTH": "Width",
+      "LENGTH": "Length",
+      
+      "SPECIFICATIONS": "Specifications",
+      "GRAMMAGE": "Grammage",
+      "GUSSET": "Gusset (v)",
+      
+      "FOLD": "Fold",
+      "FOLD_LENGTH": "Fold (length)",
+      "FOLD_WIDTH": "Fold (width)",
+      
+      "DESCRIPTION_NOTES": "Description & Notes",
+      "DESCRIPTION_PLACEHOLDER": "Add notes or additional details...",
+      
+      "PRICE_OFFER": "Price offer",
+      "PRICE_OFFER_DESC": "Mark this order as a price offer",
+      
+      "CANCEL": "Cancel",
+      "SAVE": "Save order"
+    },
+    
+    "DELETE": {
+      "TITLE": "Confirmation",
+      "MESSAGE": "Do you confirm the deletion of this order?",
+      "MESSAGE_MULTIPLE": "Do you confirm the deletion of selected orders?",
+      "NO": "No",
+      "YES": "Yes"
+    },
+    
+    "CLIENT_DIALOG": {
+      "TITLE": "New Client",
+      "NAME": "Client name",
+      "NAME_PLACEHOLDER": "Enter client name",
+      "CANCEL": "Cancel",
+      "SAVE": "Save"
+    },
+    
+    "MESSAGES": {
+      "NO_COMMANDS": "No orders",
+      "CREATED": "New order added",
+      "UPDATED": "Order modified",
+      "DELETED": "Order deleted",
+      "DELETED_MULTIPLE": "Orders deleted",
+      "ERROR_CREATE": "Creation failed",
+      "ERROR_UPDATE": "Update failed",
+      "ERROR_DELETE": "Deletion failed",
+      "ERROR_DELETE_MULTIPLE": "Multiple deletion failed",
+      "VERIFY_VALUES": "Check values",
+      "QUANTITY_DIMENSIONS": "Quantity and dimensions",
+      "EXPORT_SUCCESS": "Export",
+      "EXPORT_ERROR": "Unable to update",
+      "BILLING_SUCCESS": "Billing",
+      "CLIENT_CREATED": "Client created"
+    },
+    
+    "UNITS": {
+      "CM": "cm",
+      "G_M2": "g/m²",
+      "G": "g"
+    }
+  },
+
+   "EXPORT_COMMANDS": {
+    "TITLE": "EXPORTED ORDERS",
+    "SUBTITLE": "Exported orders management & tracking",
+    "TOTAL": "Total",
+    "SELECTION": "Selection",
+    
+    "FILTERS": {
+      "EXPORT_STATUS": "Filter by export status:",
+      "CHOOSE_STATUS": "Choose a status",
+      "SEARCH_PLACEHOLDER": "Search by No. or quantity…",
+      "CLEAR_SEARCH": "Clear search",
+        "TABLE": "Table",
+      "CARD": "Card"
+    },
+    
+    "STATUS": {
+      "ALL": "All",
+      "EN_ATTENTE": "Pending",
+      "PREPARATION": "Preparation",
+      "EXPORTED": "Exported"
+    },
+    
+    "TABLE": {
+      "COLUMNS": {
+        "NUMBER": "Order No.",
+        "QUANTITY": "Quantity",
+        "WEIGHT": "Weight (unit)",
+        "STATUS": "Status",
+        "ACTIONS": "Actions"
+      },
+      "EMPTY": "No orders"
+    },
+    
+    "ACTIONS": {
+      "DETAILS": "Details",
+      "DELETE": "Back to Billing",
+      "EXPORT": "Export",
+      "VIEW": "View details",
+      "REMOVE": "Delete"
+    },
+    
+    "DIALOGS": {
+      "IMAGE_PREVIEW": "Image preview",
+      "EXPORT_UPDATE": "Export Update",
+      "EXPORT_STATUS_LABEL": "Export status",
+      "CHOOSE_STATUS": "Choose a status",
+      "CANCEL": "Cancel",
+      "VALIDATE": "Validate",
+      "CONFIRM_CANCEL_EXPORT": "Do you really want to cancel the export of this order?",
+      "CONFIRM_TITLE": "Cancellation Confirmation",
+      "CHOOSE_STATUS_WARNING": "Please choose a status.",
+          "DELETE_TITLE": "Confirmation",
+      "DELETE_MESSAGE": "Do you confirm the deletion of this order?",
+      "DELETE_MULTIPLE_MESSAGE": "Do you confirm the deletion of selected orders?",
+      "YES": "Yes",
+      "NO": "No",
+      
+      "CRUD_TITLE": "Order Details",
+      "IDENTITY_SECTION": "Identity",
+      "NUMERO_COMMANDE": "Order No.",
+      "DESCRIPTION": "Description",
+      "TYPE_SAC": "Bag type",
+      "SELECT_PLACEHOLDER": "Select",
+      "FOND_V": "V Bottom",
+      "FOND_CARRE": "Square Bottom",
+      "QUANTITY_SECTION": "Quantity",
+      "QUANTITY": "Quantity",
+      "DIMENSIONS_SECTION": "Dimensions",
+      "WIDTH": "Width (cm)",
+      "LENGTH": "Length (cm)",
+      "GRAMMAGE": "Grammage (g/m²)",
+      "GUSSET": "Gusset (v) — cm",
+      "FOLD_SECTION": "Folds",
+      "FOLD_LENGTH": "Fold (length)",
+      "FOLD_WIDTH": "Fold (width)",
+      "SAVE": "Save"
+    },
+    
+    "CARD": {
+      "UNIT_WEIGHT": "Unit weight",
+      "QUANTITY": "Quantity:",
+      "TYPE_BADGE": {
+        "FOND_CARRE": "Square Bottom",
+        "FOND_V": "V Bottom"
+      },
+      "NO_IMAGE": "No image",
+      "GRAMMAGE": "g/m²"
+    },
+    
+    "TOAST": {
+      "EXPORT_SUCCESS": "Export validated successfully",
+      "EXPORT_ERROR": "Unable to validate export",
+      "STATUS_ERROR": "Unable to update status",
+      "CANCEL_SUCCESS": "Export cancelled successfully",
+      "CANCEL_ERROR": "Unable to cancel export"
+    }
+  },
+
+
+
+  
+  "ERRORS": {
+    "REQUIRED_FIELD": "This field is required",
+    "INVALID_EMAIL": "Invalid email",
+    "SERVER_ERROR": "Server error, please try again",
+    "NETWORK_ERROR": "Unable to contact server",
+    "UNAUTHORIZED": "Unauthorized",
+    "NOT_FOUND": "Resource not found"
+  },
+  
+  "MESSAGES": {
+    "SAVE_SUCCESS": "Saved successfully",
+    "DELETE_SUCCESS": "Deleted successfully",
+    "UPDATE_SUCCESS": "Updated successfully",
+    "CONFIRM_DELETE": "Are you sure you want to delete?",
+    "OPERATION_SUCCESS": "Operation successful",
+    "OPERATION_FAILED": "Operation failed"
+  },
+  
+  "PRIMENG": {
+    "startsWith": "Starts with",
+    "contains": "Contains",
+    "notContains": "Does not contain",
+    "endsWith": "Ends with",
+    "equals": "Equals",
+    "notEquals": "Not equals",
+    "noFilter": "No filter",
+    "lt": "Less than",
+    "lte": "Less than or equal to",
+    "gt": "Greater than",
+    "gte": "Greater than or equal to",
+    "is": "Is",
+    "isNot": "Is not",
+    "before": "Before",
+    "after": "After",
+    "dateIs": "Date is",
+    "dateIsNot": "Date is not",
+    "dateBefore": "Date before",
+    "dateAfter": "Date after",
+    "clear": "Clear",
+    "apply": "Apply",
+    "matchAll": "Match All",
+    "matchAny": "Match Any",
+    "addRule": "Add Rule",
+    "removeRule": "Remove Rule",
+    "accept": "Yes",
+    "reject": "No",
+    "choose": "Choose",
+    "upload": "Upload",
+    "cancel": "Cancel",
+    "dayNames": ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+    "dayNamesShort": ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
+    "dayNamesMin": ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"],
+    "monthNames": ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
+    "monthNamesShort": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+    "today": "Today",
+    "weekHeader": "Wk",
+    "weak": "Weak",
+    "medium": "Medium",
+    "strong": "Strong",
+    "passwordPrompt": "Enter a password",
+    "emptyMessage": "No results found",
+    "emptyFilterMessage": "No results found"
+  }
+}

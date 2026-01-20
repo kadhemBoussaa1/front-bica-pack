@@ -1,0 +1,203 @@
+:host {
+  display: block;
+  position: relative;
+  min-height: 100vh;
+  
+  // Background layer that covers entire viewport
+  &::before {
+    content: '';
+    position: fixed; // Fixed to viewport
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100vw;
+    height: 100vh;
+    background: url('/assets/layout/images/importation.webp') no-repeat center center;
+    background-size: cover;
+    background-color: #f8f5f0;
+    background-attachment: scroll; // Changed from 'fixed'
+    z-index: -1;
+    pointer-events: none;
+    
+    // Performance optimizations
+    will-change: transform;
+    transform: translateZ(0); // GPU acceleration
+    contain: strict; // Maximum containment
+  }
+}
+
+.machine-page {
+  position: relative;
+  min-height: 100vh;
+  
+  &::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    // background: linear-gradient(135deg, 
+    //   rgba(255, 255, 255, 0.75) 0%, 
+    //   rgba(248, 250, 252, 0.85) 100%);
+    z-index: -1;
+    pointer-events: none;
+  }
+}
+
+
+
+/* —— carte unique (mêmes styles) —— */
+.big-card {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 18px;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, .06);
+  padding: 1rem 1.25rem;
+}
+
+/* Palette */
+$bica-orange: #ff9f1c;
+$bica-orange-dark: #e88c12;
+$bica-green: #9fb60c;
+$bica-green-dark: #8d9c2e;
+
+/* Header (hérite de la page Commande) */
+.hero { 
+  display: flex; 
+  justify-content: space-between; 
+  align-items: center; 
+  margin-bottom: 1.5rem;
+}
+.header-left { 
+  display: flex; 
+  flex-direction: column; 
+  gap: .4rem; 
+}
+.header-top { 
+  display: flex; 
+  align-items: center; 
+  gap: .6rem; 
+}
+.hero h2 { 
+  margin: 0; 
+  font-weight: 800; 
+  letter-spacing: .2px; 
+  color: #111 !important; 
+}
+.accent { 
+  color: #111 !important; 
+}
+.meta-row { 
+  display: flex; 
+  align-items: center; 
+  gap: .5rem; 
+  color: #6b7280; 
+}
+.meta-row .sep { 
+  width: 6px; 
+  height: 6px; 
+  border-radius: 50%; 
+  background: #ff9f1c; 
+  opacity: .6; 
+}
+.hero-actions { 
+  display: flex; 
+  flex-wrap: wrap; 
+  gap: .5rem; 
+}
+
+/* Boutons Bicapack */
+.bica-add {
+  background: $bica-orange !important; 
+  border: 1px solid $bica-orange !important; 
+  color: #fff !important; 
+  font-weight: 700; 
+  border-radius: 10px;
+  &:hover { 
+    background: $bica-orange-dark !important; 
+    border-color: $bica-orange-dark !important; 
+  }
+}
+.bica-save {
+  background: $bica-green !important; 
+  border: 1px solid $bica-green !important; 
+  color: #fff !important; 
+  font-weight: 700; 
+  border-radius: 10px;
+  &:hover { 
+    background: $bica-green-dark !important; 
+    border-color: $bica-green-dark !important; 
+  }
+}
+
+/* Image preview in dialog */
+.image-preview-container {
+  margin-top: 10px;
+  
+  img {
+    max-width: 200px;
+    max-height: 200px;
+    border-radius: 8px;
+    border: 1px solid #e5e7eb;
+    object-fit: cover;
+  }
+}
+
+/* File input styling */
+.file-input-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  
+  input[type="file"] {
+    padding: 0.5rem;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    background: #fff;
+    cursor: pointer;
+    
+    &:hover {
+      border-color: $bica-orange;
+    }
+  }
+}
+
+/* Table styling */
+::ng-deep {
+  .p-datatable {
+    .p-datatable-thead > tr > th {
+      background: #f9fafb;
+      color: #111;
+      font-weight: 600;
+      border-bottom: 2px solid #e5e7eb;
+    }
+    
+    .p-datatable-tbody > tr {
+      transition: background-color 0.2s;
+      
+      &:hover {
+        background: #f9fafb;
+      }
+    }
+  }
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .hero {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+  
+  .hero-actions {
+    width: 100%;
+    
+    button {
+      width: 100%;
+    }
+  }
+}
+

@@ -1,0 +1,553 @@
+          <div class="content-wrapper bounce-animation glass-container">
+<div class="background-image-wrapper">
+  <div class="content-wrapper glass-container">
+    <div class="grid bon-de-commande-page">
+      <div class="col-12">
+        <div class="card-glass px-6 py-6">
+          <p-toast></p-toast>
+
+            <!-- ===== HERO ===== -->
+            <div class="page-hero-glass">
+             <div class="hero-header">
+      
+      <div class="hero-title-wrapper-center">
+        <h1 class="hero-title"> Bon de commande</h1>
+        <div class="title-underline"></div>
+        <p class="hero-subtitle">Gestion & suivi des bons de commande - Colles 
+</p>
+      </div>
+
+
+        <!-- ✨ NOUVELLE POSITION : Total Commandes intégré avec les badges -->
+      <div class="header-right-section">
+        <!-- Badge Total Commandes -->
+       <!-- Badge Total Commandes - Style Glassmorphisme -->
+<div class="total-commands-glass">
+  <div class="commands-icon-glass">
+    <i class="pi pi-shopping-cart"></i>
+  </div>
+  <div class="commands-info-glass">
+    <span class="commands-label-glass">Total Commandes</span>
+    <span class="commands-count-glass">{{ poTotalCount }}</span>
+  </div>
+</div>
+      
+
+
+    </div>
+  </div>  
+            </div>
+
+      
+
+              <!-- Caption -->
+      <div class="filters px-5 py-3">
+                  <div class="filters-glass">
+                    <div class="filters-row-glass">
+                      <button pButton pRipple 
+                      label="Nouvelle bon de commande" 
+                      icon="pi pi-plus" 
+                      class="p-button-orange-glass"
+                        (click)="openNew()"></button>
+
+                      <button pButton pRipple 
+                      label="Supprimer" 
+                      icon="pi pi-trash" 
+                      class="p-button-danger"
+                        (click)="deleteSelectedBonDeCommandes()"
+                        [disabled]="!selectedBonDeCommandes || !selectedBonDeCommandes.length"></button>
+
+                      <div class="filters-right-glass">
+                        <span class="p-input-icon-left search-glass">
+                          <i class="pi pi-search"></i>
+                          <input pInputText type="text" 
+                          (input)="onGlobalFilter(dt,$event)"
+                           placeholder="Rechercher"
+                            class="input-glass" />
+                        </span>
+                        <button pButton pRipple icon="pi pi-times" class="p-button-text p-button-sm"
+                          (click)="onGlobalFilter(dt, { target: { value: '' } })"
+                          aria-label="Effacer la recherche"></button>
+                      </div>
+                    </div>
+                  </div>
+      </div>
+
+
+            <br>
+
+            <!-- Main Table -->
+            <div class="table-glass-wrap">
+              <p-table #dt 
+              [value]="bonDeCommandes" 
+              [columns]="cols" 
+              responsiveLayout="scroll" 
+              [rows]="10"
+                [globalFilterFields]="['numeroBon','date','fournisseurNom']" [paginator]="true"
+                [rowsPerPageOptions]="[10, 20, 30]" 
+                [showCurrentPageReport]="true"
+                currentPageReportTemplate="Affichage de {first} à {last} sur {totalRecords} entrées"
+                [(selection)]="selectedBonDeCommandes" 
+                selectionMode="multiple" 
+                [rowHover]="true" 
+                dataKey="id"
+                [loading]="loading" 
+                styleClass="glass-table">
+
+              
+
+                <!-- Header -->
+                <ng-template pTemplate="header">
+                  <tr>
+                    <th class="th-select">
+                      <p-tableHeaderCheckbox></p-tableHeaderCheckbox>
+                    </th>
+                    <th class="th-glass text-center" pSortableColumn="numeroBon">
+                      Numéro Bc
+                      <p-sortIcon field="numeroBon"></p-sortIcon>
+                    </th>
+
+                    <th class="th-glass text-center" pSortableColumn="date">
+                      Date
+                    </th>
+
+                    <th class="th-glass text-center" pSortableColumn="estimatedReceivingDate">
+                      Date Estimée de Réception
+                      <p-sortIcon field="estimatedReceivingDate"></p-sortIcon>
+                    </th>
+
+                    <th class="th-glass text-center" pSortableColumn="fournisseurNom">
+                      Fournisseur
+                    </th>
+
+                    <th class="th-glass text-center">Quantité Totale (kg)</th>
+
+                    <th class="th-glass text-center">Nombre d'articles</th>
+
+                    <th class="th-glass text-center" pSortableColumn="totalHt">
+                      Total HT
+                    </th>
+
+                    <th class="th-glass text-center" pSortableColumn="createdBy">
+                      Créé par
+                    </th>
+
+                    <th class="th-glass text-center">Actions</th>
+                  </tr>
+                </ng-template>
+
+                <!-- Body -->
+                <ng-template pTemplate="body" let-bon>
+                  <tr class="tr-glass">
+                    <td class="td-select">
+                      <p-tableCheckbox [value]="bon"></p-tableCheckbox>
+                    </td>
+
+                    <td class="td-glass">
+                      <span class="p-column-title">Numéro Bon</span>
+                      {{ bon.numeroBon }}
+                    </td>
+
+                    <td class="td-glass text-center">
+                      <span class="p-column-title">Date</span>
+                      {{ bon.date | date: 'dd/MM/yyyy' }}
+                    </td>
+
+                    <td class="td-glass text-center">
+                      <span class="p-column-title">Date Estimée de Réception</span>
+                      {{ bon.estimatedReceivingDate ? (bon.estimatedReceivingDate | date: 'dd/MM/yyyy') : '-' }}
+                    </td>
+
+                    <td class="td-glass text-center">
+                      <span class="p-column-title">Fournisseur</span>
+                      {{ bon.fournisseurNom || 'N/A' }}
+                    </td>
+
+                    <td class="td-glass text-center">
+                      <span class="p-column-title">Quantité Totale</span>
+                      {{ (bon.totalQuantityOrdered ?? 0) | number: '1.2-2' }} kg
+                    </td>
+
+                    <td class="td-glass text-center">
+                      <span class="p-column-title">Articles</span>
+                      <span class="p-badge p-badge-info">
+                        {{ bon.lignes?.length || 0 }}
+                      </span>
+                    </td>
+
+                    <td class="td-glass text-center">
+                      <span class="p-column-title">Total HT</span>
+                      {{ bon.totalHt | currency: '€':'symbol':'1.2-2' }}
+                    </td>
+
+                    <td class="td-glass text-center">
+                      <span class="p-column-title">Créé par</span>
+                      {{ bon.createdBy || 'N/A' }}
+                    </td>
+
+                    <td class="td-glass text-center">
+                      <div class="actions-glass">
+                        <button pButton pRipple icon="pi pi-eye"
+                          class="p-button-rounded p-button-sm btn-glass btn-success" pTooltip="Voir détails"
+                          tooltipPosition="top" [routerLink]="['/pages/bon-de-commande-glue', bon.id]"></button>
+
+                        <button pButton pRipple icon="pi pi-file-pdf"
+                          class="p-button-rounded p-button-sm btn-glass btn-warning" (click)="downloadPdf(bon.id!)"
+                          pTooltip="Télécharger PDF" tooltipPosition="top"></button>
+
+                        <button pButton pRipple icon="pi pi-pencil"
+                          class="p-button-rounded p-button-sm btn-glass btn-success" (click)="editBonDeCommande(bon)"
+                          pTooltip="Modifier" tooltipPosition="top"></button>
+
+                        <button pButton pRipple icon="pi pi-trash"
+                          class="p-button-rounded p-button-sm btn-glass btn-danger"
+                          (click)="deleteBonDeCommande(bon)"
+                          pTooltip="Supprimer" tooltipPosition="top">
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                </ng-template>
+              </p-table>
+            </div>
+          </div>
+
+
+
+
+      <!-- Create/Edit Bon de Commande Dialog -->
+          <p-dialog 
+          [(visible)]="bonDeCommandeDialog" 
+          [style]="{ width: '1200px' }" 
+          header="Bon de Commande Details"
+            [modal]="true" 
+            class="p-fluid">
+
+            <ng-template pTemplate="content">
+              <!-- Form Row -->
+         <!-- ✅ UNE SEULE LIGNE avec 3 colonnes égales -->
+<!-- Form Row - UNE SEULE LIGNE avec 4 colonnes -->
+<div class="form-row-horizontal">
+  <!-- Colonne 1 : Date Création -->
+  <div class="form-field">
+    <label for="date" class="modern-label">
+      <i class="pi pi-calendar"></i>
+      Date Création
+      <span class="required">*</span>
+    </label>
+    <p-calendar 
+      appendTo="body" 
+      id="date" 
+      [(ngModel)]="bonDeCommande.date" 
+      dateFormat="dd/mm/yy"
+      [showIcon]="true" 
+      [showOnFocus]="false" 
+      [ngClass]="{'ng-invalid ng-dirty': submitted && !bonDeCommande.date}"
+      placeholder="Sélectionner"
+      [style]="{'width': '100%'}">
+    </p-calendar>
+    <small class="error-msg" *ngIf="submitted && !bonDeCommande.date">
+      Date requise
+    </small>
+  </div>
+
+  <!-- Colonne 2 : Date Estimée de Réception -->
+  <div class="form-field">
+    <label for="estimatedReceivingDate" class="modern-label">
+      <i class="pi pi-clock"></i>
+      Date de Réception
+    </label>
+    <p-calendar 
+      appendTo="body" 
+      id="estimatedReceivingDate" 
+      [(ngModel)]="bonDeCommande.estimatedReceivingDate" 
+      dateFormat="dd/mm/yy" 
+      [showIcon]="true" 
+      [showOnFocus]="false"
+      placeholder="Sélectionner"
+      [style]="{'width': '100%'}">
+    </p-calendar>
+  </div>
+
+  <!-- Colonne 3 : Adresse -->
+  <div class="form-field">
+    <label for="addresse" class="modern-label">
+      <i class="pi pi-map-marker"></i>
+      Adresse de Livraison
+    </label>
+    <input 
+      type="text" 
+      pInputText 
+      id="addresse" 
+      [(ngModel)]="bonDeCommande.addresse"
+      placeholder="Entrer l'adresse"
+      [style]="{'width': '100%'}" />
+  </div>
+
+  <!-- Colonne 4 : Fournisseur -->
+  <div class="form-field">
+    <label for="fournisseur" class="modern-label">
+      <i class="pi pi-building"></i>
+      Fournisseur
+      <span class="required">*</span>
+    </label>
+    
+    <p-dropdown 
+      appendTo="body" 
+      id="fournisseur" 
+      [options]="fournisseurs"
+      [(ngModel)]="selectedFournisseur" 
+      optionLabel="nom" 
+      [filter]="true" 
+      filterBy="nom"
+      [showClear]="true" 
+      placeholder="Choisir fournisseur"
+      [ngClass]="{'ng-invalid ng-dirty': submitted && !selectedFournisseur}"
+      [style]="{'width': '100%'}">
+
+      <ng-template pTemplate="footer">
+        <div class="p-dropdown-footer-custom">
+          <button 
+            pButton 
+            pRipple 
+            icon="pi pi-plus" 
+            label="Ajouter nouveau fournisseur"
+            class="p-button-success p-button-sm w-full" 
+            type="button"
+            (click)="openNewFournisseur(); $event.stopPropagation();">
+          </button>
+        </div>
+      </ng-template>
+    </p-dropdown>
+
+    <small class="error-msg" *ngIf="submitted && !selectedFournisseur">
+      Fournisseur requis
+    </small>
+  </div>
+</div>
+
+              <!-- Observation Field -->
+              <div class="field mt-3">
+                <label for="observation" class="modern-label">
+                  <i class="pi pi-comment"></i>
+                  Observation
+                </label>
+                <textarea 
+                  pInputTextarea 
+                  id="observation" 
+                  [(ngModel)]="bonDeCommande.observation" 
+                  rows="3"
+                  placeholder="Ajouter une observation (optionnel)"
+                  [style]="{'width': '100%'}">
+                </textarea>
+              </div>
+
+              <!-- Items Section -->
+              <div class="field">
+                <div class="mb-3">
+                  <label class="text-lg font-semibold">
+                    Articles
+                  </label>
+                </div>
+                <div class="table-glass-wrap table-scrollable">
+                  <p-table [value]="lignes" 
+                  [paginator]="false" 
+                  styleClass="glass-table">
+                  
+                    <ng-template pTemplate="header">
+                      <tr>
+                        <th class="th-glass text-center" style="width: 200px">Désignation</th>
+                        <th class="th-glass text-center" style="width: 150px">Quantité (Kg)</th>
+                        <th class="th-glass text-center" style="width: 150px">Prix ​​unitaire</th>
+                        <th class="th-glass text-center" style="width: 150px">Totale HT</th>
+                        <th class="th-glass text-center" style="width: 80px">Actions</th>
+                      </tr>
+                    </ng-template>
+
+                    <ng-template pTemplate="body" let-ligne let-i="rowIndex">
+                      <tr class="tr-glass">
+                        <td class="td-glass">
+                          <input type="text" pInputText [(ngModel)]="ligne.designation" placeholder="Désignation"
+                            class="w-full" />
+                        </td>
+
+                          <td class="td-glass text-center">
+                          <div class="relative w-full">
+                            <p-inputNumber [(ngModel)]="ligne.quantite" (ngModelChange)="calculateLigneTotal(ligne)"
+                              placeholder="0" class="w-full">
+                            </p-inputNumber>
+                            <span class="input-suffix-unit">Kg</span>
+                          </div>
+                        </td>
+
+                      
+                        <td class="td-glass text-center">
+                          <div class="relative w-full">
+                            <p-inputNumber [(ngModel)]="ligne.prixUnit" mode="decimal" [minFractionDigits]="2"
+                              [maxFractionDigits]="4" (ngModelChange)="calculateLigneTotal(ligne)" placeholder="0.0000"
+                              class="w-full">
+                            </p-inputNumber>
+                            <span class="input-suffix-unit">€/Kg</span>
+                          </div>
+                        </td>
+
+                        <td class="td-glass text-center">
+                          {{ ligne.totalHt | currency: '€':'symbol':'1.2-2' }}
+                        </td>
+                        <td class="td-glass text-center">
+                          <button pButton pRipple icon="pi pi-trash"
+                            class="p-button-rounded p-button-danger p-button-sm" (click)="deleteLigne(ligne)"
+                            pTooltip="Delete" tooltipPosition="top"></button>
+                        </td>
+                      </tr>
+                    </ng-template>
+
+                    <ng-template pTemplate="empty">
+                      <tr>
+                        <td colspan="10" class="text-center p-4">
+                          <p class="text-gray-500">
+                            No items added. Click "Add Line" to add items.
+                          </p>
+                        </td>
+                      </tr>
+                    </ng-template>
+                  </p-table>
+                </div>
+
+                <div class="mt-2">
+                  <button pButton pRipple label="Add Line" icon="pi pi-plus"
+                    class="p-button-sm p-button-success p-button-outlined" (click)="addLigne()"
+                    style="height: 40px !important; padding: 0.5rem 1.5rem !important; font-size: 0.875rem !important;">
+                  </button>
+                </div>
+
+                <small class="ng-dirty ng-invalid" *ngIf="submitted && (!lignes || lignes.length === 0)">
+                  At least one item is required.
+                </small>
+              </div>
+
+              <!-- Totals -->
+              <!-- <div class="formgrid grid totals-section">
+                <div class="field col-6">
+                  <label>💰 Total HT (€)</label>
+                  <p-inputNumber [(ngModel)]="bonDeCommande.totalHt" mode="decimal" [minFractionDigits]="2"
+                    [readonly]="true" [disabled]="true">
+                  </p-inputNumber>
+                </div>
+                <div class="field col-6">
+                  <label>📦 Quantité Totale (kg)</label>
+                  <p-inputNumber [(ngModel)]="bonDeCommande.totalQuantityOrdered" mode="decimal" [minFractionDigits]="2"
+                    [readonly]="true" [disabled]="true">
+                  </p-inputNumber>
+                </div>
+              </div> -->
+
+
+              <!-- Totals - Design Inline Professionnel -->
+<div class="totals-inline-premium">
+  <div class="totals-wrapper">
+    <div class="total-box total-ht">
+      <div class="total-icon">
+        <i class="pi pi-wallet"></i>
+      </div>
+      <div class="total-info">
+        <span class="total-label">Total HT (€)</span>
+        <span class="total-amount">{{ bonDeCommande.totalHt | number: '1.2-2' }} €</span>
+      </div>
+    </div>
+
+    <div class="totals-separator"></div>
+
+    <div class="total-box total-qty">
+      <div class="total-icon">
+        <i class="pi pi-box"></i>
+      </div>
+      <div class="total-info">
+        <span class="total-label">Quantité Totale (kg)</span>
+        <span class="total-amount">{{ bonDeCommande.totalQuantityOrdered | number: '1.2-2' }} kg</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+              <!-- Invoice Upload (only when editing) -->
+              <div class="field" *ngIf="bonDeCommande.id">
+                <label>Upload Invoice (PDF)</label>
+                <input type="file" accept=".pdf,application/pdf" 
+                       (change)="uploadInvoice(bonDeCommande.id!, $event)" 
+                       class="w-full" />
+                <small *ngIf="bonDeCommande.invoiceUrl" class="text-green-600">
+                  Invoice uploaded: <a [href]="bonDeCommande.invoiceUrl" target="_blank" class="underline">View Invoice</a>
+                </small>
+              </div>
+            </ng-template>
+
+            <ng-template pTemplate="footer">
+              <button pButton pRipple label="Cancel" icon="pi pi-times" class="p-button-text"
+                (click)="hideDialog()"></button>
+
+              <button pButton pRipple label="Save" icon="pi pi-check" class="p-button-text"
+                (click)="saveBonDeCommande()"></button>
+            </ng-template>
+          </p-dialog>
+
+
+          <!-- Delete Single Dialog -->
+          <p-dialog [(visible)]="deleteBonDeCommandeDialog" header="Confirmer" [modal]="true"
+            [style]="{ width: '450px' }">
+            <div class="flex align-items-center justify-content-center">
+              <i class="pi pi-exclamation-triangle mr-3" style="font-size: 2rem"></i>
+              <span *ngIf="bonDeCommande">
+                Êtes-vous sûr de vouloir supprimer le Bon
+                <b>{{ bonDeCommande.numeroBon }}</b>?
+              </span>
+            </div>
+
+            <ng-template pTemplate="footer">
+              <button pButton pRipple icon="pi pi-times" class="p-button-text" label="Non"
+                (click)="deleteBonDeCommandeDialog = false"></button>
+
+              <button pButton pRipple icon="pi pi-check" class="p-button-text" label="Oui"
+                (click)="confirmDelete()"></button>
+            </ng-template>
+          </p-dialog>
+
+          <!-- Delete Multiple Dialog -->
+          <p-dialog [(visible)]="deleteBonsDeCommandeDialog" header="Confirmer" [modal]="true"
+            [style]="{ width: '450px' }">
+            <div class="flex align-items-center justify-content-center">
+              <i class="pi pi-exclamation-triangle mr-3" style="font-size: 2rem"></i>
+              <span>Êtes-vous sûr de vouloir supprimer les bons de commande sélectionnés?</span>
+            </div>
+
+            <ng-template pTemplate="footer">
+              <button pButton pRipple icon="pi pi-times" class="p-button-text" label="Non"
+                (click)="deleteBonsDeCommandeDialog = false"></button>
+
+              <button pButton pRipple icon="pi pi-check" class="p-button-text" label="Oui"
+                (click)="confirmDeleteSelected()"></button>
+            </ng-template>
+          </p-dialog>
+
+          <p-dialog [(visible)]="fournisseurDialogCreate" [style]="{ width: '300px', height: '30%' }"
+            [baseZIndex]="10000" [appendTo]="'body'" [maximizable]="true" header="Nouveau Fournisseur"
+            (onHide)="hideDialogFournisseur()" [modal]="true" class="p-fluid">
+            <ng-template pTemplate="content">
+              <div class="field">
+                <label for="name">Nom</label>
+                <input type="text" pInputText id="name" [(ngModel)]="fournisseur.nom" required autofocus />
+              </div>
+            </ng-template>
+
+            <ng-template pTemplate="footer">
+              <button pButton pRipple label="Annuler" icon="pi pi-times" class="p-button-text"
+                (click)="hideDialogFournisseur()"></button>
+              <button pButton pRipple label="Enregistrer" icon="pi pi-check" class="p-button-text"
+                (click)="saveFournisseur()"></button>
+            </ng-template>
+          </p-dialog>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

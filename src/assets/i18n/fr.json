@@ -1,0 +1,625 @@
+{
+  "COMMON": {
+    "WELCOME": "Bienvenue",
+    "LOADING": "Chargement...",
+    "SAVE": "Enregistrer",
+    "CANCEL": "Annuler",
+    "DELETE": "Supprimer",
+    "EDIT": "Modifier",
+    "SEARCH": "Rechercher",
+    "LOGOUT": "Déconnexion",
+    "HOME": "Accueil",
+    "YES": "Oui",
+    "NO": "Non",
+    "CLOSE": "Fermer"
+  },
+  
+  "TOPBAR": {
+    "LOGOUT": "Déconnexion",
+    "LOGOUT_TOOLTIP": "Se déconnecter",
+    "PROFILE": "Profil",
+    "SETTINGS": "Paramètres"
+  },
+  
+  "MENU": {
+    "PRODUCTION": "PRODUCTION",
+    "COMMANDS": "Commandes",
+    "SUPPLIERS": "Fournisseurs",
+    "FACTURATION_EXPORT": "FACTURATION & EXPORTATION",
+    "PRICE_OFFER": "Offre de prix",
+    "BILLING": "Facturation",
+    "EXPORTS": "Exportées",
+    "SALES": "Ventes",
+    "STOCK": "STOCK",
+    "PURCHASES": "Achats",
+    "IMPORTS": "Imports",
+    "PURCHASE_ORDER": "Bon de commande",
+    "RECEIPT_NOTE": "Bon de réception",
+    "HRM": "GRH",
+    "EMPLOYEES": "Employées",
+    "ATTENDANCE": "Fiche Présence",
+    "ACCOUNTING": "Comptabilité"
+  },
+  
+  "LOGIN": {
+    "TITLE": "Connexion",
+    "WELCOME_TO": "Bienvenue chez",
+    "SUBTITLE": "Connectez-vous à votre compte",
+    "USERNAME": "Nom d'utilisateur",
+    "PASSWORD": "Mot de passe",
+    "REMEMBER_ME": "Se souvenir de moi",
+    "FORGOT_PASSWORD": "Mot de passe oublié",
+    "LOGIN_BUTTON": "Se connecter",
+    "SUCCESS": "Connexion réussie",
+    "ERROR": "Échec de connexion",
+    "INVALID_CREDENTIALS": "Nom d'utilisateur ou mot de passe incorrect"
+  },
+ "BICAPACK": {
+    "SLOGAN": "Votre partenaire d'excellence pour des solutions d'emballage innovantes et durables",
+    "COMPANY_NAME": "Bica Pack"
+  },
+
+    "HOME": {
+    "WELCOME_TITLE": "BIENVENUE CHEZ",
+    "BICA": "BICA",
+    "PACK": "PACK",
+    "MODULES": {
+      "COMMANDS": "Commandes",
+      "SUPPLIERS": "Fournisseurs",
+      "BILLING_EXPORT": "Facturation & Exportation",
+      "HRM": "GRH",
+      "STOCK": "Stock",
+      "IMPORT": "Import"
+    },
+    "USER": {
+      "ROLE_ADMIN": "Administrateur",
+      "LOGOUT": "Déconnexion"
+    },
+    "LOADING": "Chargement en cours",
+    "FOOTER": {
+      "COPYRIGHT": "BICAPACK By",
+      "YEAR": "© 2025"
+    }
+  },
+  
+  "LANGUAGE": {
+    "FRENCH": "🇫🇷 Français",
+    "ENGLISH": "🇬🇧 English"
+  },
+  
+  "COMMANDES": {
+    "TITLE": "COMMANDES",
+    "SUBTITLE": "Gestion et suivi des commandes",
+    "NEW_COMMAND": "Nouvelle commande",
+    "SEARCH_PLACEHOLDER": "Rechercher...",
+    "CLEAR_SEARCH": "Effacer la recherche",
+    "TABLE_VIEW": "Table",
+    "CARD_VIEW": "Card",
+    "COMMANDS_COUNTER": "Commandes",
+    "NO_COMMANDS": "Aucune commande",
+    
+    "TABLE": {
+      "NUMERO": "N° Commande",
+      "QUANTITY": "Quantité",
+      "PRODUCED": "Quantité Produite",
+      "WEIGHT": "Poids (unité)",
+      "ACTIONS": "Actions"
+    },
+    
+    "ACTIONS": {
+      "VIEW": "Détails",
+      "PRODUCTION": "Production",
+      "EDIT": "Modifier",
+      "INVOICE": "Facturation",
+      "DELETE": "Supprimer"
+    },
+    
+    "FORM": {
+      "TITLE_NEW": "Nouvelle Commande",
+      "TITLE_EDIT": "Modifier la Commande",
+      "SUBTITLE": "Gestion & suivi des commandes",
+      
+      "CLIENT_SECTION": "Informations Client",
+      "CLIENT": "Client",
+      "CLIENT_PLACEHOLDER": "Sélectionnez ou recherchez",
+      "ADD_CLIENT": "Ajouter",
+      "BAG_TYPE": "Type de sac",
+      "QUANTITY_ORDERED": "Quantité commandée",
+      "COLORS": "Nombre de couleurs",
+      
+      "DIMENSIONS_SECTION": "Dimensions",
+      "WIDTH": "Largeur",
+      "LENGTH": "Longueur",
+      
+      "SPECIFICATIONS_SECTION": "Spécifications",
+      "GRAMMAGE": "Grammage",
+      "GUSSET": "Soufflet (v)",
+      
+      "FOLD_SECTION": "Pli",
+      "FOLD_LENGTH": "Pli (longueur)",
+      "FOLD_WIDTH": "Pli (largeur)",
+      
+      "DESCRIPTION_SECTION": "Description & Notes",
+      "DESCRIPTION_PLACEHOLDER": "Ajoutez des notes ou détails supplémentaires...",
+      
+      "PREVIEW_3D": "Aperçu 3D",
+      "PREVIEW_SUBTITLE": "Visualisation en temps réel",
+      "TYPE": "Type",
+      "SURFACE": "Surface",
+      "QUANTITY": "Quantité",
+      "UNITS": "unités",
+      
+      "CANCEL": "Annuler",
+      "SAVE": "Enregistrer la commande"
+    },
+    
+    "BAG_TYPES": {
+      "FOND_V": "Fond V",
+      "FOND_CARRE": "Fond Carré"
+    },
+    
+    "UNITS": {
+      "CM": "cm",
+      "GM2": "g/m²",
+      "G": "g"
+    },
+    
+    "CARD": {
+      "ID": "ID",
+      "PACKAGES": "colis",
+      "PROGRESS": "AVANCEMENT",
+      "TODAY": "aujourd'hui",
+      "NO_IMAGE": "Pas d'image",
+      "UNIT_WEIGHT": "Poids unitaire"
+    },
+    
+    "DIALOGS": {
+      "DELETE_TITLE": "Confirmation",
+      "DELETE_MESSAGE": "Êtes-vous sûr de vouloir supprimer cette commande ?",
+      "DELETE_WARNING": "Cette action est irréversible",
+      "YES": "Oui",
+      "NO": "Non",
+      
+      "CLIENT_TITLE": "Nouveau Client",
+      "CLIENT_NAME": "Nom du client",
+      "CLIENT_NAME_PLACEHOLDER": "Entrez le nom du client",
+      "CANCEL": "Annuler",
+      "SAVE": "Enregistrer",
+      
+      "EXPORT_MESSAGE": "Voulez-vous vraiment marquer cette commande comme exportée ?",
+      "EXPORT_TITLE": "Confirmation Export",
+      "INVOICE_MESSAGE": "Voulez-vous vraiment passer cette commande à la facturation ?",
+      "INVOICE_TITLE": "Confirmation Facturation"
+    },
+    
+    "MESSAGES": {
+      "DELETED": "Commande supprimée",
+      "UPDATED": "Commande modifiée",
+      "CREATED": "Nouvelle commande ajoutée",
+      "ERROR": "Une erreur est survenue",
+      "VALIDATION": "Vérifier les valeurs",
+      "EXPORT_SUCCESS": "Commande exportée",
+      "INVOICE_SUCCESS": "Commande facturée"
+    }
+  },
+
+
+
+    "FOURNISSEURS": {
+    "TITLE": "Fournisseurs",
+    "SUBTITLE": "Gestion & suivi des fournisseurs",
+    "NEW_SUPPLIER": "Nouveau Fournisseur",
+    "EXPORT": "Export",
+    "TABLE": {
+      "NAME": "Nom Fournisseur",
+      "TAX_ID": "Matricule Fiscale",
+      "FAMILY": "Famille Produite",
+      "PHONE": "Téléphone",
+      "ACTIONS": "Actions"
+    },
+    "FORM": {
+      "TITLE_NEW": "Nouveau Fournisseur",
+      "TITLE_EDIT": "Modifier Fournisseur",
+      "MAIN_INFO": "Informations Principales",
+      "NAME": "Nom",
+      "NAME_PLACEHOLDER": "Nom du fournisseur",
+      "TAX_ID": "Matricule Fiscale",
+      "TAX_ID_PLACEHOLDER": "Ex: 1234567/A/B/000",
+      "TVA": "TVA",
+      "TVA_PLACEHOLDER": "Numéro de TVA",
+      "EMAIL": "Email",
+      "EMAIL_PLACEHOLDER": "contact@exemple.com",
+      "ACCOUNTING": "Comptes Comptables",
+      "CREDIT_ACCOUNT": "Compte Crédit",
+      "DEBIT_ACCOUNT": "Compte Débit",
+      "SELECT_ACCOUNT": "Sélectionner un compte",
+      "ADD_ACCOUNT": "Ajouter un compte",
+      "CONTACT": "Coordonnées de Contact",
+      "PHONE1": "Téléphone 1",
+      "PHONE2": "Téléphone 2",
+      "PHONE_PLACEHOLDER": "+216 XX XXX XXX",
+      "FAX": "Fax",
+      "FAX_PLACEHOLDER": "Numéro de fax",
+      "WEBSITE": "Site Web",
+      "WEBSITE_PLACEHOLDER": "https://www.exemple.com",
+      "ADDRESS": "Adresse Complète",
+      "ADDRESS_PLACEHOLDER": "Adresse complète du fournisseur",
+      "CANCEL": "Annuler",
+      "SAVE": "Enregistrer",
+      "NAME_REQUIRED": "Le nom est requis.",
+      "TAX_ID_REQUIRED": "Le matricule fiscale est requis."
+    },
+    "DIALOGS": {
+      "DELETE_TITLE": "Confirmer",
+      "DELETE_MESSAGE": "Êtes-vous sûr de vouloir supprimer",
+      "DELETE_MULTIPLE": "Êtes-vous sûr de vouloir supprimer les fournisseurs sélectionnés ?",
+      "NO": "Non",
+      "YES": "Oui",
+      "CREDIT_ACCOUNT_TITLE": "Compte Crédit",
+      "DEBIT_ACCOUNT_TITLE": "Compte Débit",
+      "ACCOUNT_LABEL": "Intitulé",
+      "ACCOUNT_NUMBER": "Numéro Compte"
+    },
+    "MESSAGES": {
+      "CREATED": "Fournisseur créé",
+      "UPDATED": "Fournisseur mis à jour",
+      "DELETED": "Fournisseur supprimé",
+      "DELETED_MULTIPLE": "Fournisseurs supprimés",
+      "ACCOUNT_CREATED": "Compte créer avec succès",
+      "ACCOUNT_FAILED": "Création Compte a échouée"
+    },
+    "EMPTY": "Aucun fournisseur",
+    "SHOWING": "Affichage de {first} à {last} sur {totalRecords} entrées",
+    "TOOLTIPS": {
+      "EDIT": "Modifier",
+      "DELETE": "Supprimer"
+    }
+  },
+
+
+
+  
+  "OFFRES_PRIX": {
+    "TITLE": "OFFRES DE PRIX",
+    "SUBTITLE": "Gestion & suivi des offres de prix",
+    "NEW_COMMAND": "Nouvelle commande",
+    "SEARCH_PLACEHOLDER": "Rechercher...",
+    "CLEAR_SEARCH": "Effacer la recherche",
+    "TABLE_VIEW": "Table",
+    "CARD_VIEW": "Card",
+    
+    "TABLE": {
+      "NUM_COMMAND": "N° Commande",
+      "QUANTITY": "Quantité",
+      "WEIGHT_UNIT": "Poids (unité)",
+      "PACKAGE_PRICE": "Prix Colis",
+      "ACTIONS": "Actions"
+    },
+    
+    "TOOLTIPS": {
+      "DETAILS": "Détails",
+      "EDIT": "Modifier",
+      "DELETE": "Supprimer"
+    },
+    
+    "CARD": {
+      "PIECES": "colis",
+      "SQUARE_BOTTOM": "Fond Carré",
+      "V_BOTTOM": "Fond V",
+      "UNIT_WEIGHT": "Poids unitaire",
+      "PROGRESS": "AVANCEMENT",
+      "TODAY": "aujourd'hui",
+      "NO_IMAGE": "Pas d'image"
+    },
+    
+    "DIALOG": {
+      "NEW_TITLE": "Nouvelle Commande",
+      "SUBTITLE": "Gestion & suivi des commandes",
+      "CLIENT_INFO": "Informations Client",
+      "CLIENT": "Client",
+      "SELECT_CLIENT": "Sélectionnez ou recherchez",
+      "ADD_CLIENT": "Ajouter",
+      "BAG_TYPE": "Type de sac",
+      "V_BOTTOM": "Fond V",
+      "SQUARE_BOTTOM": "Fond Carré",
+      "QUANTITY": "Quantité commandée",
+      "COLOR_COUNT": "Nombre de couleurs",
+      
+      "DIMENSIONS": "Dimensions",
+      "WIDTH": "Largeur",
+      "LENGTH": "Longueur",
+      
+      "SPECIFICATIONS": "Spécifications",
+      "GRAMMAGE": "Grammage",
+      "GUSSET": "Soufflet (v)",
+      
+      "FOLD": "Pli",
+      "FOLD_LENGTH": "Pli (longueur)",
+      "FOLD_WIDTH": "Pli (largeur)",
+      
+      "DESCRIPTION_NOTES": "Description & Notes",
+      "DESCRIPTION_PLACEHOLDER": "Ajoutez des notes ou détails supplémentaires...",
+      
+      "PRICE_OFFER": "Offre de prix",
+      "PRICE_OFFER_DESC": "Marquer cette commande comme offre de prix",
+      
+      "CANCEL": "Annuler",
+      "SAVE": "Enregistrer la commande"
+    },
+    
+    "DELETE": {
+      "TITLE": "Confirmation",
+      "MESSAGE": "Confirmez-vous la suppression de cette commande ?",
+      "MESSAGE_MULTIPLE": "Confirmez-vous la suppression des commandes sélectionnées ?",
+      "NO": "Non",
+      "YES": "Oui"
+    },
+    
+    "CLIENT_DIALOG": {
+      "TITLE": "Nouveau Client",
+      "NAME": "Nom du client",
+      "NAME_PLACEHOLDER": "Entrez le nom du client",
+      "CANCEL": "Annuler",
+      "SAVE": "Enregistrer"
+    },
+    
+    "MESSAGES": {
+      "NO_COMMANDS": "Aucune commande",
+      "CREATED": "Nouvelle commande ajoutée",
+      "UPDATED": "Commande modifiée",
+      "DELETED": "Commande supprimée",
+      "DELETED_MULTIPLE": "Commandes supprimées",
+      "ERROR_CREATE": "Création échouée",
+      "ERROR_UPDATE": "Mise à jour échouée",
+      "ERROR_DELETE": "Suppression échouée",
+      "ERROR_DELETE_MULTIPLE": "Suppression multiple échouée",
+      "VERIFY_VALUES": "Vérifier les valeurs",
+      "QUANTITY_DIMENSIONS": "Quantité et dimensions",
+      "EXPORT_SUCCESS": "Export",
+      "EXPORT_ERROR": "Impossible de mettre à jour",
+      "BILLING_SUCCESS": "Facturation",
+      "CLIENT_CREATED": "Client créé"
+    },
+    
+    "UNITS": {
+      "CM": "cm",
+      "G_M2": "g/m²",
+      "G": "g"
+    }
+  },
+
+
+  "FACTURATION": {
+  "TITLE": "COMMANDES EN FACTURATION",
+  "SUBTITLE": "Suivi des commandes en facturations",
+  "SEARCH_PLACEHOLDER": "Rechercher par N° ou quantité…",
+  "CLEAR_SEARCH": "Effacer la recherche",
+  "TABLE_VIEW": "Table",
+  "CARD_VIEW": "Card",
+  
+  "TABLE": {
+    "NUM_COMMAND": "N° Commande",
+    "QUANTITY": "Quantité",
+    "UNIT_PRICE": "Prix Unité",
+    "TOTAL_PRICE": "Prix Total",
+    "ACTIONS": "Actions"
+  },
+  
+  "TOOLTIPS": {
+    "DETAILS": "Détails",
+    "CANCEL_INVOICE": "Annuler Facturation",
+    "EXPORT": "Exporter",
+    "DELETE": "Supprimer"
+  },
+  
+  "CARD": {
+    "SQUARE_BOTTOM": "Fond Carré",
+    "V_BOTTOM": "Fond V",
+    "TOTAL_PRICE": "Prix Total",
+    "PROGRESS": "AVANCEMENT",
+    "TODAY": "aujourd'hui",
+    "NO_IMAGE": "Pas d'image"
+  },
+  
+  "DIALOGS": {
+    "DELETE_TITLE": "Confirmation",
+    "DELETE_MESSAGE": "Confirmez-vous la suppression de cette commande ?",
+    "YES": "Oui",
+    "NO": "Non",
+    
+    "CANCEL_INVOICE_TITLE": "Confirmation Facturation",
+    "CANCEL_INVOICE_MESSAGE": "Voulez-vous vraiment annuler la facturation de cette commande ?",
+    
+    "EXPORT_TITLE": "Mise à jour Export",
+    "EXPORT_STATUS": "Statut export",
+    "EXPORT_PLACEHOLDER": "Choisir un statut",
+    "EXPORT_STATUSES": {
+      "PENDING": "En attente",
+      "PREPARATION": "Préparation",
+      "EXPORTED": "Exportée"
+    },
+    "VALIDATE": "Valider",
+    "CANCEL": "Annuler",
+    "CHOOSE_STATUS": "Veuillez choisir un statut."
+  },
+  
+  "MESSAGES": {
+    "NO_COMMANDS": "Aucune commande",
+    "EXPORT_SUCCESS": "Export",
+    "EXPORT_ERROR": "Impossible de mettre à jour",
+    "INVOICE_CANCELLED": "Facturation",
+    "INVOICE_ERROR": "Impossible de mettre à jour",
+    "DELETED": "Commande supprimée",
+    "DELETE_ERROR": "Suppression échouée",
+    "CHOOSE_STATUS_WARNING": "Veuillez choisir un statut"
+  },
+  
+  "IMAGE_PREVIEW": "Aperçu de l'image"
+},
+
+
+
+ "EXPORT_COMMANDS": {
+    "TITLE": "COMMANDES EXPORTÉES",
+    "SUBTITLE": "Gestion & suivi des commandes exportées",
+    "TOTAL": "Total",
+    "SELECTION": "Sélection",
+    
+    "FILTERS": {
+      "EXPORT_STATUS": "Filtrer par statut d'export :",
+      "CHOOSE_STATUS": "Choisir un statut",
+      "SEARCH_PLACEHOLDER": "Rechercher par N° ou quantité…",
+      "CLEAR_SEARCH": "Effacer la recherche",
+      "TABLE": "Table",
+      "CARD": "Card"
+    },
+    
+    "STATUS": {
+      "ALL": "Toutes",
+      "EN_ATTENTE": "En attente",
+      "PREPARATION": "Préparation",
+      "EXPORTED": "Exportée"
+    },
+    
+    "TABLE": {
+      "COLUMNS": {
+        "NUMBER": "N° Commande",
+        "QUANTITY": "Quantité",
+        "WEIGHT": "Poids (unité)",
+        "STATUS": "Status",
+        "ACTIONS": "Actions"
+      },
+      "EMPTY": "Aucune commande"
+    },
+    
+    "ACTIONS": {
+      "DETAILS": "Détails",
+      "DELETE": "Retour Facturation",
+      "EXPORT": "Export",
+      "VIEW": "Voir les détails",
+      "REMOVE": "Supprimer"
+    },
+    
+    "DIALOGS": {
+      "IMAGE_PREVIEW": "Aperçu de l'image",
+      "EXPORT_UPDATE": "Mise à jour Export",
+      "EXPORT_STATUS_LABEL": "Statut export",
+      "CHOOSE_STATUS": "Choisir un statut",
+      "CANCEL": "Annuler",
+      "VALIDATE": "Valider",
+      "CONFIRM_CANCEL_EXPORT": "Voulez-vous vraiment annuler l'export de cette commande ?",
+      "CONFIRM_TITLE": "Confirmation Annulation",
+      "CHOOSE_STATUS_WARNING": "Veuillez choisir un statut.",
+      "DELETE_TITLE": "Confirmation",
+      "DELETE_MESSAGE": "Confirmez-vous la suppression de cette commande ?",
+      "DELETE_MULTIPLE_MESSAGE": "Confirmez-vous la suppression des commandes sélectionnées ?",
+      "YES": "Oui",
+      "NO": "Non",
+      
+      "CRUD_TITLE": "Détails Commande",
+      "IDENTITY_SECTION": "Identité",
+      "NUMERO_COMMANDE": "N° Commande",
+      "DESCRIPTION": "Description",
+      "TYPE_SAC": "Type du sac",
+      "SELECT_PLACEHOLDER": "Sélectionner",
+      "FOND_V": "Fond V",
+      "FOND_CARRE": "Fond Carré",
+      "QUANTITY_SECTION": "Quantité",
+      "QUANTITY": "Quantité",
+      "DIMENSIONS_SECTION": "Dimensions",
+      "WIDTH": "Largeur (cm)",
+      "LENGTH": "Longueur (cm)",
+      "GRAMMAGE": "Grammage (g/m²)",
+      "GUSSET": "Soufflet (v) — cm",
+      "FOLD_SECTION": "Plis",
+      "FOLD_LENGTH": "Pli (longueur)",
+      "FOLD_WIDTH": "Pli (largeur)",
+      "SAVE": "Enregistrer"
+    },
+    
+    "CARD": {
+      "UNIT_WEIGHT": "Poids unitaire",
+      "QUANTITY": "Quantité :",
+      "TYPE_BADGE": {
+        "FOND_CARRE": "Fond Carré",
+        "FOND_V": "Fond V"
+      },
+      "NO_IMAGE": "Pas d'image",
+      "GRAMMAGE": "g/m²"
+    },
+    
+    "TOAST": {
+      "EXPORT_SUCCESS": "Export validé avec succès",
+      "EXPORT_ERROR": "Impossible de valider l'export",
+      "STATUS_ERROR": "Impossible de mettre à jour le statut",
+      "CANCEL_SUCCESS": "Export annulé avec succès",
+      "CANCEL_ERROR": "Impossible d'annuler l'export"
+    }
+  },
+
+
+
+  "ERRORS": {
+    "REQUIRED_FIELD": "Ce champ est requis",
+    "INVALID_EMAIL": "Email invalide",
+    "SERVER_ERROR": "Erreur serveur, veuillez réessayer",
+    "NETWORK_ERROR": "Impossible de contacter le serveur",
+    "UNAUTHORIZED": "Non autorisé",
+    "NOT_FOUND": "Ressource introuvable"
+  },
+  
+  "MESSAGES": {
+    "SAVE_SUCCESS": "Enregistré avec succès",
+    "DELETE_SUCCESS": "Supprimé avec succès",
+    "UPDATE_SUCCESS": "Mis à jour avec succès",
+    "CONFIRM_DELETE": "Êtes-vous sûr de vouloir supprimer ?",
+    "OPERATION_SUCCESS": "Opération réussie",
+    "OPERATION_FAILED": "Échec de l'opération"
+  },
+  
+  "PRIMENG": {
+    "startsWith": "Commence par",
+    "contains": "Contient",
+    "notContains": "Ne contient pas",
+    "endsWith": "Se termine par",
+    "equals": "Égal à",
+    "notEquals": "Différent de",
+    "noFilter": "Aucun filtre",
+    "lt": "Inférieur à",
+    "lte": "Inférieur ou égal à",
+    "gt": "Supérieur à",
+    "gte": "Supérieur ou égal à",
+    "is": "Est",
+    "isNot": "N'est pas",
+    "before": "Avant",
+    "after": "Après",
+    "dateIs": "Date est",
+    "dateIsNot": "Date n'est pas",
+    "dateBefore": "Date avant",
+    "dateAfter": "Date après",
+    "clear": "Effacer",
+    "apply": "Appliquer",
+    "matchAll": "Correspond à tout",
+    "matchAny": "Correspond à au moins un",
+    "addRule": "Ajouter une règle",
+    "removeRule": "Supprimer la règle",
+    "accept": "Oui",
+    "reject": "Non",
+    "choose": "Choisir",
+    "upload": "Télécharger",
+    "cancel": "Annuler",
+    "dayNames": ["Dimanche", "Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi"],
+    "dayNamesShort": ["Dim", "Lun", "Mar", "Mer", "Jeu", "Ven", "Sam"],
+    "dayNamesMin": ["Di", "Lu", "Ma", "Me", "Je", "Ve", "Sa"],
+    "monthNames": ["Janvier", "Février", "Mars", "Avril", "Mai", "Juin", "Juillet", "Août", "Septembre", "Octobre", "Novembre", "Décembre"],
+    "monthNamesShort": ["Jan", "Fév", "Mar", "Avr", "Mai", "Juin", "Juil", "Aoû", "Sep", "Oct", "Nov", "Déc"],
+    "today": "Aujourd'hui",
+    "weekHeader": "Sem",
+    "weak": "Faible",
+    "medium": "Moyen",
+    "strong": "Fort",
+    "passwordPrompt": "Entrez un mot de passe",
+    "emptyMessage": "Aucun résultat trouvé",
+    "emptyFilterMessage": "Aucun résultat trouvé"
+  }
+}

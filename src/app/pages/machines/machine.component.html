@@ -1,0 +1,455 @@
+
+
+
+<div class="content-wrapper bounce-animation glass-container">
+<!-- AJOUT : Background Image -->
+<div class="background-image-wrapper">
+<div class="content-wrapper glass-container">
+<div class="grid machine-page">
+  <div class="col-12">
+    <div class="card-glass px-6 py-6">
+
+
+  
+      <p-toast></p-toast>
+
+      
+      <!-- ===== HERO ===== -->
+        <div class="page-hero-glass">
+  <div class="hero-content">
+    <div class="hero-header">
+      
+      <!-- Titre centré -->
+      <div class="hero-title-wrapper-center">
+        <h1 class="hero-title">Machines</h1>
+        <div class="title-underline"></div>
+        <p class="hero-subtitle">Gestion & suivi des machines</p>
+      </div>
+    </div>
+
+  </div>  
+</div>
+
+      <!-- ===== FILTRES ===== -->
+ <div class="filters-glass">
+          <div class="filters-row-glass">
+                     <!-- Bouton Nouveau import -->
+            <button pButton pRipple label="New Machine" icon="pi pi-plus"
+                    class="p-button-orange-glass"
+                    (click)="openNew()"></button>
+
+
+          <div class="filters-right-glass">
+              <!-- Recherche -->
+              <span class="p-input-icon-left search-glass">
+                <i class="pi pi-search"></i>
+                <input pInputText type="text"
+                       (input)="onGlobalFilter(dt,$event)"
+                       placeholder="Search..."
+                       class="input-glass" />
+              </span>
+<button pButton pRipple icon="pi pi-times" class="p-button-text p-button-sm"
+                    (click)="onGlobalFilter(dt, { target: { value: '' } })"
+                    aria-label="Effacer la recherche"></button>
+
+          </div>
+        </div>
+      </div>
+
+    <!-- </div> -->
+<br>
+      <!-- ===== TABLE ===== -->
+    <div class="table-glass-wrap">
+        <p-table #dt
+                 [value]="machines"
+                 [rows]="10"
+                 [paginator]="true"
+                 [rowsPerPageOptions]="[10, 20, 50]"
+                 [globalFilterFields]="['name', 'code', 'machineType']"
+                 selectionMode="multiple"
+                 dataKey="id"
+                 responsiveLayout="scroll"
+                 [rowHover]="true"
+                     styleClass="glass-table">
+
+          <!-- Caption -->
+          <!-- <ng-template pTemplate="caption">
+            <div class="table-caption">
+              <div class="flex align-items-center gap-2">
+                <i class="pi pi-list text-700"></i>
+                <span class="font-semibold">Liste des Importations</span>
+              </div>
+              <div class="text-600 text-sm" *ngIf="selectedImports?.length" aria-live="polite">
+                {{ selectedImports.length }} sélectionnée(s)
+              </div>
+            </div>
+          </ng-template> -->
+
+          <!-- Header -->
+          <ng-template pTemplate="header">
+            <tr>
+              <!-- <th class="th-select">
+                <p-tableHeaderCheckbox></p-tableHeaderCheckbox>
+              </th> -->
+
+
+                <th pSortableColumn="nomProduit" class="th-glass ">
+               image
+              </th>
+
+
+              <th pSortableColumn="name" class="th-glass">
+                <div class="th-line">
+                  <span class="th-title"><i class="pi pi-hashtag"></i> Name</span>
+                </div>
+              </th>
+
+            
+
+
+               <th pSortableColumn="code" class="th-glass text-center">
+               Code
+              </th>
+
+
+              <th pSortableColumn="price" class="th-glass text-center">
+                <div class="th-line">
+                  <span class="th-title"><i class="pi pi-briefcase"></i> Price</span>
+                  <p-sortIcon field="price"></p-sortIcon>
+                </div>
+              </th>
+
+              <th pSortableColumn="machineType" class="th-glass text-center">
+                <div class="th-line">
+                  <span class="th-title"><i class="pi pi-tag"></i> Type</span>
+                  <p-sortIcon field="machineType"></p-sortIcon>
+                </div>
+              </th>
+
+              <th class="th-glass text-center">
+                <div class="th-line th-actions-center">
+                  <span class="th-title">Actions</span>
+                </div>
+              </th>
+            </tr>
+          </ng-template>
+
+          <!-- Body -->
+          <ng-template pTemplate="body" let-machine>
+            <tr class="tr-glass">
+              <!-- <td class="td-glass">
+                <p-tableCheckbox [value]="import"></p-tableCheckbox>
+              </td> -->
+
+
+              <!-- N° Commande  -->
+            
+
+
+                <td class="td-glass">
+                    <div class="cell-with-image">
+                      <div class="mini-image image-preview-trigger" 
+                           >
+                      <img *ngIf="machine.imageUrl" 
+              [src]="machine.imageUrl" 
+              alt="Machine image" 
+              width="52" height="52" 
+   styleClass="border-round-md" />       
+                 <i *ngIf="!machine.imageUrl" class="pi pi-image" ></i>
+                      </div>
+                    </div>
+                  </td>
+
+                  
+
+              <td class="td-glass text-center">{{ machine.name }}</td>
+              <td class="td-glass text-center">{{ machine.code }}</td>
+              <td class="td-glass text-center">{{ machine.price | currency }}</td>
+              <td class="td-glass text-center">
+                <span *ngIf="machine.machineType">{{ getMachineTypeLabel(machine.machineType) }}</span>
+                <span *ngIf="!machine.machineType" class="text-400">-</span>
+              </td>
+
+              <td class="td-glass text-center">
+                <div class="actions-glass">
+                  <button pButton pRipple icon="pi pi-eye"
+                          class="p-button-rounded p-button-sm btn-glass btn-success"
+                          pTooltip="Détails"
+                          >
+                  </button>
+
+                  <button pButton pRipple icon="pi pi-pencil"
+                              class="p-button-rounded p-button-sm btn-glass btn-success"
+                          (click)="editMachine(machine)"
+                          pTooltip="Edit"
+                            tooltipPosition="top" >
+                  </button>
+
+                  <button pButton pRipple icon="pi pi-trash"
+                          class="p-button-rounded p-button-sm btn-glass btn-danger"
+                          (click)="deleteMachine(machine)"
+                          pTooltip="Delete"
+                          tooltipPosition="top">
+                  </button>
+                </div>
+              </td>
+            </tr>
+          </ng-template>
+
+          <!-- Empty -->
+          <ng-template pTemplate="emptymessage">
+            <tr>
+              <td colspan="7" class="text-center py-6">
+                <i class="pi pi-inbox text-400 mr-2"></i> Aucune machine
+              </td>
+            </tr>
+          </ng-template>
+        </p-table>
+      </div>
+    </div>
+
+    
+
+    
+<p-dialog header="Machine"
+          [(visible)]="machineDialog"
+          [modal]="true"
+          [style]="{ width: '700px' }"
+          [closable]="true">
+
+  <form [formGroup]="machineForm" class="p-fluid">
+    <div class="grid">
+      <!-- Basic Fields -->
+      <div class="col-12 md:col-6">
+        <div class="p-field">
+          <label for="name">Nom <span class="text-red-500">*</span></label>
+          <input id="name" pInputText formControlName="name" 
+                 [class.ng-invalid]="machineForm.get('name')?.invalid && (machineForm.get('name')?.dirty || machineForm.get('name')?.touched)">
+          <small class="p-error" *ngIf="getFieldError('name')">{{ getFieldError('name') }}</small>
+        </div>
+      </div>
+
+      <div class="col-12 md:col-6">
+        <div class="p-field">
+          <label for="code">Code <span class="text-red-500">*</span></label>
+          <input id="code" pInputText formControlName="code"
+                 [class.ng-invalid]="machineForm.get('code')?.invalid && (machineForm.get('code')?.dirty || machineForm.get('code')?.touched)">
+          <small class="p-error" *ngIf="getFieldError('code')">{{ getFieldError('code') }}</small>
+        </div>
+      </div>
+
+      <div class="col-12 md:col-6">
+        <div class="p-field">
+          <label for="machineType">Type de Machine <span class="text-red-500">*</span></label>
+          <p-dropdown id="machineType" 
+                      formControlName="machineType"
+                      [options]="machineTypeOptions"
+                      optionLabel="label"
+                      optionValue="value"
+                      placeholder="Sélectionner un type"
+                      [class.ng-invalid]="machineForm.get('machineType')?.invalid && (machineForm.get('machineType')?.dirty || machineForm.get('machineType')?.touched)">
+          </p-dropdown>
+          <small class="p-error" *ngIf="getFieldError('machineType')">{{ getFieldError('machineType') }}</small>
+        </div>
+      </div>
+
+      <div class="col-12 md:col-6">
+        <div class="p-field">
+          <label for="purchaseDate">Date d'Achat</label>
+          <p-calendar id="purchaseDate"
+                     formControlName="purchaseDate"
+                     dateFormat="yy-mm-dd"
+                     [showIcon]="true"
+                     [maxDate]="maxDate"
+                     placeholder="Sélectionner une date">
+          </p-calendar>
+        </div>
+      </div>
+
+      <div class="col-12 md:col-6">
+        <div class="p-field">
+          <label for="price">Prix</label>
+          <p-inputNumber id="price" 
+                        formControlName="price"
+                        mode="decimal"
+                        [min]="0"
+                        [minFractionDigits]="2"
+                        [maxFractionDigits]="2">
+          </p-inputNumber>
+        </div>
+      </div>
+
+      <!-- SAC_POIGNE_TORSADE / SAC_POIGNE_PLATE Fields -->
+      <div class="col-12 md:col-6" *ngIf="shouldShowField('laizeMin')">
+        <div class="p-field">
+          <label for="laizeMin">Laize Min (cm) <span class="text-red-500">*</span></label>
+          <p-inputNumber id="laizeMin"
+                        formControlName="laizeMin"
+                        mode="decimal"
+                        [min]="0"
+                        [minFractionDigits]="2"
+                        [maxFractionDigits]="2"
+                        [class.ng-invalid]="machineForm.get('laizeMin')?.invalid && (machineForm.get('laizeMin')?.dirty || machineForm.get('laizeMin')?.touched)">
+          </p-inputNumber>
+          <small class="p-error" *ngIf="getFieldError('laizeMin')">{{ getFieldError('laizeMin') }}</small>
+        </div>
+      </div>
+
+      <div class="col-12 md:col-6" *ngIf="shouldShowField('laizeMax') && (machineForm.get('machineType')?.value === 'SAC_POIGNE_TORSADE' || machineForm.get('machineType')?.value === 'SAC_POIGNE_PLATE')">
+        <div class="p-field">
+          <label for="laizeMax">Laize Max (cm) <span class="text-red-500">*</span></label>
+          <p-inputNumber id="laizeMax"
+                        formControlName="laizeMax"
+                        mode="decimal"
+                        [min]="0"
+                        [minFractionDigits]="2"
+                        [maxFractionDigits]="2"
+                        [class.ng-invalid]="machineForm.get('laizeMax')?.invalid && (machineForm.get('laizeMax')?.dirty || machineForm.get('laizeMax')?.touched)">
+          </p-inputNumber>
+          <small class="p-error" *ngIf="getFieldError('laizeMax')">{{ getFieldError('laizeMax') }}</small>
+        </div>
+      </div>
+
+      <div class="col-12 md:col-6" *ngIf="shouldShowField('grammageMinWithoutHandle')">
+        <div class="p-field">
+          <label for="grammageMinWithoutHandle">Grammage Min Sans Poignée (g/m²) <span class="text-red-500">*</span></label>
+          <p-inputNumber id="grammageMinWithoutHandle"
+                        formControlName="grammageMinWithoutHandle"
+                        mode="decimal"
+                        [min]="0"
+                        [minFractionDigits]="2"
+                        [maxFractionDigits]="2"
+                        [class.ng-invalid]="machineForm.get('grammageMinWithoutHandle')?.invalid && (machineForm.get('grammageMinWithoutHandle')?.dirty || machineForm.get('grammageMinWithoutHandle')?.touched)">
+          </p-inputNumber>
+          <small class="p-error" *ngIf="getFieldError('grammageMinWithoutHandle')">{{ getFieldError('grammageMinWithoutHandle') }}</small>
+        </div>
+      </div>
+
+      <div class="col-12 md:col-6" *ngIf="shouldShowField('grammageMaxWithoutHandle')">
+        <div class="p-field">
+          <label for="grammageMaxWithoutHandle">Grammage Max Sans Poignée (g/m²) <span class="text-red-500">*</span></label>
+          <p-inputNumber id="grammageMaxWithoutHandle"
+                        formControlName="grammageMaxWithoutHandle"
+                        mode="decimal"
+                        [min]="0"
+                        [minFractionDigits]="2"
+                        [maxFractionDigits]="2"
+                        [class.ng-invalid]="machineForm.get('grammageMaxWithoutHandle')?.invalid && (machineForm.get('grammageMaxWithoutHandle')?.dirty || machineForm.get('grammageMaxWithoutHandle')?.touched)">
+          </p-inputNumber>
+          <small class="p-error" *ngIf="getFieldError('grammageMaxWithoutHandle')">{{ getFieldError('grammageMaxWithoutHandle') }}</small>
+        </div>
+      </div>
+
+      <div class="col-12 md:col-6" *ngIf="shouldShowField('grammageMinWithHandle')">
+        <div class="p-field">
+          <label for="grammageMinWithHandle">Grammage Min Avec Poignée (g/m²) <span class="text-red-500">*</span></label>
+          <p-inputNumber id="grammageMinWithHandle"
+                        formControlName="grammageMinWithHandle"
+                        mode="decimal"
+                        [min]="0"
+                        [minFractionDigits]="2"
+                        [maxFractionDigits]="2"
+                        [class.ng-invalid]="machineForm.get('grammageMinWithHandle')?.invalid && (machineForm.get('grammageMinWithHandle')?.dirty || machineForm.get('grammageMinWithHandle')?.touched)">
+          </p-inputNumber>
+          <small class="p-error" *ngIf="getFieldError('grammageMinWithHandle')">{{ getFieldError('grammageMinWithHandle') }}</small>
+        </div>
+      </div>
+
+      <div class="col-12 md:col-6" *ngIf="shouldShowField('grammageMaxWithHandle')">
+        <div class="p-field">
+          <label for="grammageMaxWithHandle">Grammage Max Avec Poignée (g/m²) <span class="text-red-500">*</span></label>
+          <p-inputNumber id="grammageMaxWithHandle"
+                        formControlName="grammageMaxWithHandle"
+                        mode="decimal"
+                        [min]="0"
+                        [minFractionDigits]="2"
+                        [maxFractionDigits]="2"
+                        [class.ng-invalid]="machineForm.get('grammageMaxWithHandle')?.invalid && (machineForm.get('grammageMaxWithHandle')?.dirty || machineForm.get('grammageMaxWithHandle')?.touched)">
+          </p-inputNumber>
+          <small class="p-error" *ngIf="getFieldError('grammageMaxWithHandle')">{{ getFieldError('grammageMaxWithHandle') }}</small>
+        </div>
+      </div>
+
+      <!-- SAC_V / IMPRESSION / CORDON Fields -->
+      <div class="col-12 md:col-6" *ngIf="shouldShowField('laize') && !shouldShowField('laizeMin')">
+        <div class="p-field">
+          <label for="laize">Laize (cm) <span class="text-red-500">*</span></label>
+          <p-inputNumber id="laize"
+                        formControlName="laize"
+                        mode="decimal"
+                        [min]="machineForm.get('machineType')?.value === 'CORDON' ? 20 : 0"
+                        [max]="machineForm.get('machineType')?.value === 'CORDON' ? 100 : null"
+                        [minFractionDigits]="2"
+                        [maxFractionDigits]="2"
+                        [class.ng-invalid]="machineForm.get('laize')?.invalid && (machineForm.get('laize')?.dirty || machineForm.get('laize')?.touched)">
+          </p-inputNumber>
+          <small class="p-error" *ngIf="getFieldError('laize')">{{ getFieldError('laize') }}</small>
+          <small *ngIf="machineForm.get('machineType')?.value === 'CORDON'" class="p-text-secondary">Plage: 20-100 cm</small>
+        </div>
+      </div>
+
+      <div class="col-12 md:col-6" *ngIf="shouldShowField('grammage')">
+        <div class="p-field">
+          <label for="grammage">Grammage (g/m²) <span class="text-red-500">*</span></label>
+          <p-inputNumber id="grammage"
+                        formControlName="grammage"
+                        mode="decimal"
+                        [min]="machineForm.get('machineType')?.value === 'CORDON' ? 20 : 0"
+                        [max]="machineForm.get('machineType')?.value === 'CORDON' ? 60 : null"
+                        [minFractionDigits]="2"
+                        [maxFractionDigits]="2"
+                        [class.ng-invalid]="machineForm.get('grammage')?.invalid && (machineForm.get('grammage')?.dirty || machineForm.get('grammage')?.touched)">
+          </p-inputNumber>
+          <small class="p-error" *ngIf="getFieldError('grammage')">{{ getFieldError('grammage') }}</small>
+          <small *ngIf="machineForm.get('machineType')?.value === 'CORDON'" class="p-text-secondary">Plage: 20-60 g/m²</small>
+        </div>
+      </div>
+
+      <!-- COUPE Field -->
+      <div class="col-12 md:col-6" *ngIf="machineForm.get('machineType')?.value === 'COUPE'">
+        <div class="p-field">
+          <label for="laizeMax">Laize Max (cm)</label>
+          <p-inputNumber id="laizeMax"
+                        formControlName="laizeMax"
+                        mode="decimal"
+                        [min]="0"
+                        [max]="180"
+                        [minFractionDigits]="2"
+                        [maxFractionDigits]="2"
+                        [class.ng-invalid]="machineForm.get('laizeMax')?.invalid && (machineForm.get('laizeMax')?.dirty || machineForm.get('laizeMax')?.touched)">
+          </p-inputNumber>
+          <small class="p-error" *ngIf="getFieldError('laizeMax')">{{ getFieldError('laizeMax') }}</small>
+          <small class="p-text-secondary">Maximum: 180 cm</small>
+        </div>
+      </div>
+
+      <!-- Image Field -->
+      <div class="col-12">
+        <div class="p-field">
+          <label for="image">Image</label>
+          <div class="file-input-wrapper">
+            <input id="image" type="file" accept="image/*" (change)="onFileSelected($event)">
+            <div *ngIf="imagePreview" class="image-preview-container">
+              <img [src]="imagePreview" alt="Preview">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </form>
+
+  <ng-template pTemplate="footer">
+    <button pButton label="Annuler"
+            icon="pi pi-times"
+            class="p-button-text"
+            (click)="machineDialog=false"></button>
+    <button pButton label="Enregistrer"
+            icon="pi pi-check"
+            class="bica-save"
+            (click)="saveMachine()"
+            [disabled]="machineForm.invalid"></button>
+  </ng-template>
+</p-dialog>
+
+  </div>
+</div>

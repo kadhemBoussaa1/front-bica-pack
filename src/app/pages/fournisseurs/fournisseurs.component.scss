@@ -1,0 +1,1263 @@
+/* =====================================================
+   FOURNISSEURS SCSS NETTOYÉ - PARTIE 1
+   Variables, Background, Hero, Filters & Table
+   ===================================================== */
+
+/* =========================
+   VARIABLES CSS
+   ========================= */
+:host {
+  // Orange colors
+  --orange-primary: #f59e0b;
+  --orange-hover: #d97706;
+  
+  // Glassmorphism
+  --primary-orange: #f59e0b;
+  --primary-orange-light: #fbbf24;
+  --primary-orange-dark: #d97706;
+  --glass-white: rgba(255, 255, 255, 0.85);
+  --glass-light: rgba(255, 255, 255, 0.7);
+  --glass-section: rgba(248, 250, 252, 0.9);
+  --glass-hover: rgba(255, 255, 255, 0.95);
+  
+  // Borders
+  --border-glass: rgba(226, 232, 240, 0.6);
+  --border-glass-hover: rgba(148, 163, 184, 0.4);
+  --border-focus: rgba(245, 158, 11, 0.5);
+  
+  // Text colors
+  --text-primary: #1e293b;
+  --text-secondary: #475569;
+  --text-muted: #94a3b8;
+  --text-dark: #6b6b6b;
+  --text-light: #9ca3af;
+  
+  // Shadows
+  --shadow-glass: 0 8px 32px rgba(31, 38, 135, 0.15);
+  --shadow-glass-hover: 0 12px 40px rgba(31, 38, 135, 0.2);
+  --shadow-inner: inset 0 1px 2px rgba(255, 255, 255, 0.5);
+  
+  // Error
+  --accent-error: #ef4444;
+  
+  // Dialog Comptes
+  --dialog-compte-bg: rgba(255, 255, 255, 0.98);
+  --dialog-compte-border: rgba(226, 232, 240, 0.8);
+  --dialog-compte-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+  --dialog-compte-header-bg: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+  --dialog-compte-content-bg: linear-gradient(180deg, #fafbfc 0%, #f5f7fa 100%);
+  --dialog-compte-input-bg: rgba(255, 255, 255, 0.95);
+  --dialog-compte-input-border: rgba(203, 213, 225, 0.6);
+  --dialog-compte-input-focus: rgba(245, 158, 11, 0.5);
+  --dialog-compte-button-primary: linear-gradient(135deg, #f59e0b 0%, #fbbf24 100%);
+  --dialog-compte-button-primary-hover: linear-gradient(135deg, #d97706 0%, #f59e0b 100%);
+}
+
+/* =========================
+   BACKGROUND
+   ========================= */
+:host {
+  display: block;
+  position: relative;
+  min-height: 100vh;
+  
+  &::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100vw;
+    height: 100vh;
+    background: url('/assets/layout/images/camion-fournisseur.webp') no-repeat center center;
+    background-size: cover;
+    background-color: #f8f5f0;
+    background-attachment: scroll;
+    z-index: -1;
+    pointer-events: none;
+    will-change: transform;
+    transform: translateZ(0);
+    contain: strict;
+  }
+}
+
+.fournisseur-page {
+  position: relative;
+  min-height: 100vh;
+  
+  &::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: -1;
+    pointer-events: none;
+  }
+}
+
+/* =========================
+   FILTRES GLASSMORPHISM
+   ========================= */
+.filters-glass {
+  padding: 0 1rem 1rem;
+  margin-bottom: 1.5rem;
+  background: transparent;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.filters-row-glass {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  
+  .spacer {
+    flex: 1;
+    min-width: 1rem;
+  }
+}
+
+/* Bouton Nouveau Fournisseur */
+:host ::ng-deep .p-button-orange-glass {
+  background: var(--orange-primary) !important;
+  border: none !important;
+  color: #fff !important;
+  padding: 0.75rem 1.5rem !important;
+  border-radius: 12px !important;
+  font-weight: 600 !important;
+  box-shadow: 0 4px 16px rgba(255, 140, 66, 0.3) !important;
+  transition: all 0.3s ease !important;
+
+  &:hover {
+    background: var(--orange-hover) !important;
+    transform: translateY(-2px) !important;
+    box-shadow: 0 6px 20px rgba(255, 140, 66, 0.4) !important;
+  }
+}
+
+/* Chips de filtres */
+.filter-chips {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.chip-btn {
+  background: rgba(255, 255, 255, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 20px;
+  padding: 0.5rem 1rem;
+  color: var(--text-dark);
+  font-weight: 500;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.5);
+    transform: translateY(-1px);
+  }
+
+  &.active {
+    background: rgba(255, 255, 255, 0.7);
+    border-color: rgba(255, 140, 66, 0.5);
+    color: var(--orange-primary);
+    font-weight: 600;
+  }
+}
+
+/* Filtres droite */
+.filters-right-glass {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-left: auto;
+}
+
+/* Recherche glassmorphism */
+.search-glass {
+  position: relative;
+
+  i {
+    color: var(--text-light) !important;
+  }
+}
+
+:host ::ng-deep .input-glass {
+  background: rgba(255, 255, 255, 0.4) !important;
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
+  border-radius: 12px !important;
+  padding: 0.65rem 1rem 0.65rem 2.5rem !important;
+  color: var(--text-dark) !important;
+  font-weight: 500 !important;
+  min-width: 220px;
+  transition: all 0.3s ease !important;
+
+  &::placeholder {
+    color: rgba(107, 107, 107, 0.6) !important;
+  }
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.5) !important;
+    border-color: rgba(255, 255, 255, 0.5) !important;
+  }
+
+  &:focus {
+    background: rgba(255, 255, 255, 0.6) !important;
+    border-color: var(--orange-primary) !important;
+    box-shadow: 0 0 0 3px rgba(255, 140, 66, 0.15) !important;
+    outline: none !important;
+  }
+}
+
+/* Bouton Export - GRIS CLAIR */
+:host ::ng-deep .p-button-gray-glass {
+  background: #E5E7EB !important;
+  border: none !important;
+  color: #4B5563 !important;
+  padding: 0.75rem 1.5rem !important;
+  border-radius: 12px !important;
+  font-weight: 600 !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08) !important;
+  transition: all 0.3s ease !important;
+
+  &:hover {
+    background: #D1D5DB !important;
+    transform: translateY(-2px) !important;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12) !important;
+  }
+  
+  .p-button-icon {
+    color: #4B5563 !important;
+  }
+}
+
+/* Bouton Nouveau Fournisseur avec dégradé */
+.p-button-success,
+button.p-button-success,
+button[label*="Nouveau"],
+:host ::ng-deep .p-toolbar .p-button-success {
+  background: linear-gradient(135deg, #F59E0B, #D97706) !important;
+  background-color: transparent !important;
+  border: none !important;
+  border-color: transparent !important;
+  color: #fff !important;
+  box-shadow: 0 4px 16px rgba(245, 158, 11, 0.3) !important;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  
+  .p-button-icon,
+  .p-button-label {
+    color: #fff !important;
+  }
+}
+
+.p-button-success:hover,
+button.p-button-success:hover,
+button[label*="Nouveau"]:hover,
+:host ::ng-deep .p-toolbar .p-button-success:hover {
+  background: linear-gradient(135deg, #D97706, #B45309) !important;
+  background-color: transparent !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 6px 20px rgba(245, 158, 11, 0.4) !important;
+}
+
+/* Wrapper du filtre */
+.filter-wrapper {
+  display: inline-flex;
+  align-items: center;
+}
+
+/* Styles du dropdown - Ultra simple et responsive */
+::ng-deep .simple-filter-dropdown {
+  .p-dropdown {
+    min-width: 200px;
+    max-width: 280px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    background: white;
+    transition: all 0.2s ease;
+    height: 42px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+
+    &:hover {
+      border-color: #9ca3af;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    }
+
+    &:focus,
+    &.p-focus {
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+    }
+  }
+
+  .p-dropdown-label {
+    padding: 0.625rem 1rem;
+    font-size: 0.9375rem;
+    color: #374151;
+    font-weight: 500;
+
+    &.p-placeholder {
+      color: #6b7280;
+      font-weight: 400;
+    }
+  }
+
+  .p-dropdown-trigger {
+    width: 2.5rem;
+    color: #6b7280;
+  }
+
+  .p-dropdown-panel {
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    margin-top: 4px;
+    min-width: 200px;
+
+    .p-dropdown-items {
+      padding: 0.5rem 0;
+
+      .p-dropdown-item {
+        padding: 0;
+        margin: 0 0.5rem;
+        border-radius: 6px;
+        transition: all 0.15s ease;
+
+        &:hover {
+          background-color: #f3f4f6;
+        }
+
+        &.p-highlight {
+          background-color: #eff6ff;
+          color: #1e40af;
+          font-weight: 500;
+        }
+      }
+    }
+  }
+
+  .p-dropdown-clear-icon {
+    color: #6b7280;
+    right: 2.5rem;
+    
+    &:hover {
+      color: #ef4444;
+    }
+  }
+}
+
+.simple-filter-option {
+  padding: 0.625rem 1rem;
+  font-size: 0.9375rem;
+  color: #374151;
+  cursor: pointer;
+}
+
+/* =========================
+   TYPE FOURNISSEUR BADGES
+   ========================= */
+.type-badge {
+  display: inline-block;
+  padding: 0.375rem 1rem;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 0.8125rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  transition: all 0.2s ease;
+  border: 2px solid transparent;
+  
+  &:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.12);
+  }
+}
+
+.type-encre {
+  background: #FEE2E2;
+  color: #DC2626;
+  border-color: #FECACA;
+  
+  &:hover {
+    background: #FECACA;
+  }
+}
+
+.type-papier-kraft {
+  background: #D1FAE5;
+  color: #059669;
+  border-color: #A7F3D0;
+  
+  &:hover {
+    background: #A7F3D0;
+  }
+}
+
+.type-colle {
+  background: #FEF3C7;
+  color: #D97706;
+  border-color: #FDE68A;
+  
+  &:hover {
+    background: #FDE68A;
+  }
+}
+
+.type-autre {
+  background: #E0E7FF;
+  color: #4F46E5;
+  border-color: #C7D2FE;
+  
+  &:hover {
+    background: #C7D2FE;
+  }
+}
+
+.type-empty {
+  display: inline-block;
+  color: #9CA3AF;
+  font-weight: 500;
+  font-size: 1rem;
+}
+
+/* =====================================================
+   FOURNISSEURS SCSS NETTOYÉ - PARTIE 2
+   Dialogs (Fournisseur + Comptes) & Responsive
+   ===================================================== */
+
+/* =========================
+   DIALOG MASK
+   ========================= */
+:host ::ng-deep .fournisseur-dialog-modern.p-dialog-mask {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  background-color: rgba(0, 0, 0, 0.5) !important;
+  z-index: 9999 !important;
+}
+
+/* =========================
+   DIALOG PRINCIPAL
+   ========================= */
+:host ::ng-deep .fournisseur-dialog-modern .p-dialog {
+  background: var(--glass-white) !important;
+  border: 1px solid var(--border-glass) !important;
+  border-radius: 20px !important;
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3) !important;
+  position: fixed !important;
+  top: 55% !important;
+  left: 55% !important;
+  transform: translate(-50%, -50%) !important;
+  width: 55% !important;
+  max-width: 1200px !important;
+  height: auto !important;
+  max-height: 82vh !important;
+  min-height: 400px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  margin: 0 !important;
+  overflow: hidden !important;
+  animation: dialogAppear 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+@keyframes dialogAppear {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+/* =========================
+   DIALOG HEADER
+   ========================= */
+:host ::ng-deep .p-dialog .p-dialog-header {
+  background: linear-gradient(135deg, 
+    rgba(255, 255, 255, 0.95) 0%, 
+    rgba(248, 250, 252, 0.9) 100%) !important;
+  border-bottom: 1px solid var(--border-glass) !important;
+  padding: 1rem 1.5rem !important;
+  border-radius: 20px 20px 0 0 !important;
+  flex-shrink: 0 !important;
+  min-height: 60px !important;
+}
+
+:host ::ng-deep .p-dialog .p-dialog-title {
+  color: var(--text-primary) !important;
+  font-size: 1.125rem !important;
+  font-weight: 600 !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 0.5rem !important;
+  
+  &::before {
+    content: "📄";
+    font-size: 1.125rem;
+  }
+}
+
+:host ::ng-deep .p-dialog .p-dialog-header-icons button {
+  color: var(--text-secondary) !important;
+  width: 2.25rem !important;
+  height: 2.25rem !important;
+  border-radius: 10px !important;
+  background: rgba(255, 255, 255, 0.5) !important;
+  border: 1px solid var(--border-glass) !important;
+  transition: all 0.2s ease !important;
+  
+  &:hover {
+    background: var(--glass-hover) !important;
+    border-color: var(--border-glass-hover) !important;
+    transform: scale(1.05) !important;
+  }
+}
+
+:host ::ng-deep .fournisseur-dialog-modern .p-dialog .p-dialog-header {
+  background: linear-gradient(135deg, 
+    rgba(255, 255, 255, 0.95) 0%, 
+    rgba(248, 250, 252, 0.9) 100%) !important;
+  border-bottom: 1px solid var(--border-glass) !important;
+  padding: 1.25rem 1.75rem !important;
+  border-radius: 20px 20px 0 0 !important;
+  flex-shrink: 0 !important;
+  height: 70px !important;
+  min-height: 70px !important;
+  max-height: 70px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+}
+
+:host ::ng-deep .fournisseur-dialog-modern .p-dialog .p-dialog-title {
+  color: var(--text-primary) !important;
+  font-size: 1.125rem !important;
+  font-weight: 600 !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 0.5rem !important;
+}
+
+/* =========================
+   DIALOG CONTENT
+   ========================= */
+:host ::ng-deep .p-dialog .p-dialog-content {
+  background: linear-gradient(180deg, 
+    rgba(248, 250, 252, 0.5) 0%, 
+    rgba(241, 245, 249, 0.3) 100%) !important;
+  padding: 1rem 1.5rem 1.5rem !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  flex: 1 1 auto !important;
+  max-height: calc(85vh - 140px) !important;
+  min-height: 0 !important;
+  
+  &::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 10px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: rgba(245, 158, 11, 0.4);
+    border-radius: 10px;
+    
+    &:hover {
+      background: rgba(245, 158, 11, 0.6);
+    }
+  }
+}
+
+:host ::ng-deep .fournisseur-dialog-modern .p-dialog .p-dialog-content {
+  background: linear-gradient(180deg, 
+    rgba(248, 250, 252, 0.5) 0%, 
+    rgba(241, 245, 249, 0.3) 100%) !important;
+  padding: 1.5rem 1.75rem 1.75rem 1.75rem !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  flex: 1 1 auto !important;
+  max-height: calc(82vh - 150px) !important;
+  min-height: 0 !important;
+  
+  &::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: rgba(248, 250, 252, 0.5);
+    border-radius: 10px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: rgba(245, 158, 11, 0.4);
+    border-radius: 10px;
+    transition: background 0.2s ease;
+    
+    &:hover {
+      background: rgba(245, 158, 11, 0.6);
+    }
+  }
+}
+
+/* =========================
+   DIALOG FOOTER
+   ========================= */
+:host ::ng-deep .fournisseur-dialog-modern .p-dialog .p-dialog-footer {
+  background: linear-gradient(180deg, 
+    rgba(255, 255, 255, 0.95) 0%, 
+    rgba(248, 250, 252, 0.95) 100%) !important;
+  border-top: 1px solid var(--border-glass) !important;
+  padding: 1.25rem 1.75rem !important;
+  display: flex !important;
+  justify-content: flex-end !important;
+  gap: 0.75rem !important;
+  flex-shrink: 0 !important;
+  height: 80px !important;
+  min-height: 80px !important;
+  max-height: 80px !important;
+  border-radius: 0 0 20px 20px !important;
+  box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.05) !important;
+  position: sticky !important;
+  bottom: 0 !important;
+  z-index: 10 !important;
+  margin-top: auto !important;
+  
+  .p-button {
+    padding: 0.625rem 1.5rem !important;
+    font-size: 0.875rem !important;
+    height: 42px !important;
+    border-radius: 10px !important;
+    font-weight: 600 !important;
+    transition: all 0.2s ease !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    white-space: nowrap !important;
+  }
+}
+
+:host ::ng-deep .fournisseur-dialog-modern .p-dialog .p-dialog-footer .p-button-text:first-child {
+  background: rgba(255, 255, 255, 0.7) !important;
+  border: 1px solid var(--border-glass) !important;
+  color: var(--text-secondary) !important;
+  box-shadow: var(--shadow-inner) !important;
+  
+  &:hover {
+    background: var(--glass-hover) !important;
+    transform: translateY(-2px) !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08) !important;
+  }
+}
+
+:host ::ng-deep .fournisseur-dialog-modern .p-dialog .p-dialog-footer .p-button-text:last-child {
+  background: linear-gradient(135deg, var(--primary-orange) 0%, var(--primary-orange-light) 100%) !important;
+  border: none !important;
+  color: white !important;
+  box-shadow: 0 4px 16px rgba(245, 158, 11, 0.3) !important;
+  
+  &:hover {
+    background: linear-gradient(135deg, var(--primary-orange-dark) 0%, var(--primary-orange) 100%) !important;
+    transform: translateY(-2px) !important;
+    box-shadow: 0 6px 20px rgba(245, 158, 11, 0.4) !important;
+  }
+}
+
+:host ::ng-deep body.p-overflow-hidden {
+  overflow: hidden !important;
+  position: fixed !important;
+  width: 100% !important;
+}
+
+/* =========================
+   FORM SECTIONS
+   ========================= */
+.form-section {
+  background: var(--glass-section) !important;
+  border: 1px solid var(--border-glass) !important;
+  border-radius: 12px !important;
+  padding: 0.875rem !important;
+  margin-bottom: 0.75rem !important;
+  box-shadow: 0 4px 16px rgba(31, 38, 135, 0.08) !important;
+  transition: all 0.3s ease !important;
+  
+  &:hover {
+    background: var(--glass-hover) !important;
+    border-color: var(--border-glass-hover) !important;
+    box-shadow: 0 8px 24px rgba(31, 38, 135, 0.12) !important;
+    transform: translateY(-2px) !important;
+  }
+  
+  &:last-child {
+    margin-bottom: 0 !important;
+  }
+}
+
+.form-section-title {
+  display: flex !important;
+  align-items: center !important;
+  gap: 0.5rem !important;
+  color: var(--text-primary) !important;
+  font-weight: 600 !important;
+  font-size: 0.8125rem !important;
+  margin-bottom: 0.75rem !important;
+  padding-bottom: 0.5rem !important;
+  border-bottom: 1px solid var(--border-glass) !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.05em !important;
+  
+  i {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 26px !important;
+    height: 26px !important;
+    color: var(--primary-orange) !important;
+    background: rgba(245, 158, 11, 0.1) !important;
+    border-radius: 7px !important;
+    font-size: 0.8125rem !important;
+    border: 1px solid rgba(245, 158, 11, 0.2) !important;
+  }
+}
+
+/* =========================
+   FORM GRID
+   ========================= */
+.p-grid.p-formgrid {
+  display: grid !important;
+  grid-template-columns: repeat(2, 1fr) !important;
+  gap: 0.625rem !important;
+  margin: 0 !important;
+}
+
+.p-col-12 {
+  grid-column: span 2 !important;
+  
+  &.p-md-6 {
+    grid-column: span 1 !important;
+  }
+}
+
+/* =========================
+   FORM FIELDS
+   ========================= */
+.field {
+  margin-bottom: 0 !important;
+  
+  label {
+    display: block !important;
+    color: var(--text-secondary) !important;
+    font-weight: 500 !important;
+    font-size: 0.8125rem !important;
+    margin-bottom: 0.375rem !important;
+  }
+  
+  small.p-error {
+    display: block !important;
+    color: var(--accent-error) !important;
+    font-size: 0.8125rem !important;
+    margin-top: 0.375rem !important;
+  }
+}
+
+.field input[type="text"],
+.field input[type="email"],
+:host ::ng-deep .p-inputtext {
+  background: rgba(255, 255, 255, 0.7) !important;
+  border: 1px solid var(--border-glass) !important;
+  border-radius: 8px !important;
+  padding: 0.5rem 0.75rem !important;
+  color: var(--text-primary) !important;
+  font-size: 0.875rem !important;
+  height: 38px !important;
+  transition: all 0.2s ease !important;
+  box-shadow: var(--shadow-inner) !important;
+  width: 100% !important;
+  
+  &::placeholder {
+    color: var(--text-muted) !important;
+  }
+  
+  &:hover {
+    background: rgba(255, 255, 255, 0.85) !important;
+    border-color: var(--border-glass-hover) !important;
+  }
+  
+  &:focus {
+    background: rgba(255, 255, 255, 0.95) !important;
+    border-color: var(--border-focus) !important;
+    box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.1) !important;
+    outline: none !important;
+  }
+  
+  &.ng-invalid.ng-dirty {
+    border-color: rgba(239, 68, 68, 0.5) !important;
+    background: rgba(254, 242, 242, 0.7) !important;
+  }
+}
+
+/* =========================
+   AUTOCOMPLETE
+   ========================= */
+:host ::ng-deep .p-autocomplete {
+  width: 100% !important;
+  
+  .p-autocomplete-input {
+    background: rgba(255, 255, 255, 0.7) !important;
+    border: 1px solid var(--border-glass) !important;
+    border-radius: 8px !important;
+    padding: 0.5rem 0.75rem !important;
+    height: 38px !important;
+    font-size: 0.875rem !important;
+    transition: all 0.2s ease !important;
+  }
+  
+  .p-autocomplete-dropdown {
+    background: linear-gradient(135deg, var(--primary-orange) 0%, var(--primary-orange-light) 100%) !important;
+    border: none !important;
+    border-radius: 0 8px 8px 0 !important;
+    color: white !important;
+    width: 2.5rem !important;
+  }
+}
+
+/* =========================
+   DIALOG FOOTER (GENERIC)
+   ========================= */
+:host ::ng-deep .p-dialog .p-dialog-footer {
+  background: linear-gradient(180deg, 
+    rgba(255, 255, 255, 0.9) 0%, 
+    rgba(248, 250, 252, 0.95) 100%) !important;
+  border-top: 1px solid var(--border-glass) !important;
+  padding: 1rem 1.5rem !important;
+  display: flex !important;
+  justify-content: flex-end !important;
+  gap: 0.625rem !important;
+  flex-shrink: 0 !important;
+  min-height: 70px !important;
+  border-radius: 0 0 20px 20px !important;
+  position: sticky !important;
+  bottom: 0 !important;
+  z-index: 1 !important;
+  
+  .p-button {
+    padding: 0.625rem 1.5rem !important;
+    font-size: 0.875rem !important;
+    height: 38px !important;
+    border-radius: 10px !important;
+    font-weight: 600 !important;
+    transition: all 0.2s ease !important;
+  }
+  
+  .p-button-text:first-child {
+    background: rgba(255, 255, 255, 0.7) !important;
+    border: 1px solid var(--border-glass) !important;
+    color: var(--text-secondary) !important;
+    box-shadow: var(--shadow-inner) !important;
+    
+    &:hover {
+      background: var(--glass-hover) !important;
+      transform: translateY(-2px) !important;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08) !important;
+    }
+  }
+  
+  .p-button-text:last-child {
+    background: linear-gradient(135deg, var(--primary-orange) 0%, var(--primary-orange-light) 100%) !important;
+    border: none !important;
+    color: white !important;
+    box-shadow: 0 4px 16px rgba(245, 158, 11, 0.3) !important;
+    
+    &:hover {
+      background: linear-gradient(135deg, var(--primary-orange-dark) 0%, var(--primary-orange) 100%) !important;
+      transform: translateY(-2px) !important;
+      box-shadow: 0 6px 20px rgba(245, 158, 11, 0.4) !important;
+    }
+  }
+}
+
+/* =========================
+   DIALOGS COMPTES COMPTABLES
+   ========================= */
+:host ::ng-deep .dialog-compte-comptable {
+  animation: dialogCompteSlideIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  
+  .p-dialog {
+    background: var(--dialog-compte-bg) !important;
+    border: 1px solid var(--dialog-compte-border) !important;
+    border-radius: 20px !important;
+    box-shadow: var(--dialog-compte-shadow) !important;
+    min-width: 450px !important;
+    max-width: 500px !important;
+  }
+  
+  .p-dialog-header {
+    background: var(--dialog-compte-header-bg) !important;
+    border-bottom: 1px solid var(--dialog-compte-border) !important;
+    padding: 1.5rem 1.75rem !important;
+    border-radius: 20px 20px 0 0 !important;
+  }
+  
+  .p-dialog-title {
+    color: #1e293b !important;
+    font-size: 1.25rem !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.02em !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 0.75rem !important;
+  }
+  
+  .p-dialog-header-icons button {
+    width: 2.25rem !important;
+    height: 2.25rem !important;
+    background: rgba(248, 250, 252, 0.8) !important;
+    border: 1px solid rgba(226, 232, 240, 0.8) !important;
+    border-radius: 10px !important;
+    color: #64748b !important;
+    transition: all 0.25s ease !important;
+    
+    &:hover {
+      background: white !important;
+      border-color: rgba(148, 163, 184, 0.6) !important;
+      color: #1e293b !important;
+      transform: scale(1.05) !important;
+    }
+  }
+  
+  .p-dialog-content {
+    background: var(--dialog-compte-content-bg) !important;
+    padding: 2rem 1.75rem !important;
+  }
+  
+  .field {
+    margin-bottom: 1.5rem !important;
+    
+    &:last-child {
+      margin-bottom: 0 !important;
+    }
+    
+    label {
+      display: block !important;
+      color: #475569 !important;
+      font-weight: 600 !important;
+      font-size: 0.9375rem !important;
+      margin-bottom: 0.625rem !important;
+      letter-spacing: -0.01em !important;
+    }
+    
+    .p-inputtext {
+      background: var(--dialog-compte-input-bg) !important;
+      border: 2px solid var(--dialog-compte-input-border) !important;
+      border-radius: 12px !important;
+      padding: 0.875rem 1.125rem !important;
+      color: #1e293b !important;
+      font-size: 1rem !important;
+      font-weight: 500 !important;
+      height: 48px !important;
+      transition: all 0.25s ease !important;
+      width: 100% !important;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05) !important;
+      
+      &::placeholder {
+        color: #94a3b8 !important;
+        font-weight: 400 !important;
+      }
+      
+      &:hover {
+        background: white !important;
+        border-color: rgba(148, 163, 184, 0.6) !important;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08) !important;
+      }
+      
+      &:focus {
+        background: white !important;
+        border-color: var(--dialog-compte-input-focus) !important;
+        box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.12), 
+                    0 2px 8px rgba(245, 158, 11, 0.15) !important;
+        outline: none !important;
+      }
+    }
+  }
+  
+  .p-dialog-footer {
+    background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%) !important;
+    border-top: 1px solid var(--dialog-compte-border) !important;
+    padding: 1.25rem 1.75rem !important;
+    display: flex !important;
+    justify-content: flex-end !important;
+    gap: 0.875rem !important;
+    border-radius: 0 0 20px 20px !important;
+    
+    .p-button {
+      padding: 0.875rem 2rem !important;
+      font-size: 1rem !important;
+      font-weight: 600 !important;
+      height: 46px !important;
+      border-radius: 12px !important;
+      transition: all 0.25s ease !important;
+      min-width: 120px !important;
+      letter-spacing: -0.01em !important;
+      
+      .p-button-icon {
+        font-size: 1.125rem !important;
+        margin-right: 0.5rem !important;
+      }
+    }
+    
+    .p-button:first-child {
+      background: rgba(248, 250, 252, 0.9) !important;
+      border: 2px solid rgba(226, 232, 240, 0.8) !important;
+      color: #475569 !important;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05) !important;
+      
+      &:hover {
+        background: white !important;
+        border-color: rgba(148, 163, 184, 0.6) !important;
+        color: #1e293b !important;
+        transform: translateY(-1px) !important;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12) !important;
+      }
+    }
+    
+    .p-button:last-child {
+      background: var(--dialog-compte-button-primary) !important;
+      border: none !important;
+      color: white !important;
+      box-shadow: 0 4px 16px rgba(245, 158, 11, 0.4) !important;
+      
+      &:hover {
+        background: var(--dialog-compte-button-primary-hover) !important;
+        transform: translateY(-2px) !important;
+        box-shadow: 0 8px 24px rgba(245, 158, 11, 0.5) !important;
+      }
+    }
+  }
+}
+
+:host ::ng-deep .dialog-compte-credit .p-dialog-title::before {
+  content: "💳";
+  font-size: 1.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  background: rgba(245, 158, 11, 0.1);
+  border-radius: 12px;
+  border: 2px solid rgba(245, 158, 11, 0.2);
+}
+
+:host ::ng-deep .dialog-compte-debit .p-dialog-title::before {
+  content: "💰";
+  font-size: 1.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  background: rgba(34, 197, 94, 0.1);
+  border-radius: 12px;
+  border: 2px solid rgba(34, 197, 94, 0.2);
+}
+
+@keyframes dialogCompteSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-30px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* =========================
+   RESPONSIVE
+   ========================= */
+@media (max-width: 1024px) {
+  :host ::ng-deep .fournisseur-dialog-modern .p-dialog {
+    width: 75vw !important;
+  }
+  
+  .filters-glass .filters-row-glass {
+    gap: 0.75rem;
+  }
+  
+  ::ng-deep .simple-filter-dropdown .p-dropdown {
+    min-width: 180px;
+    max-width: 220px;
+  }
+  
+  :host ::ng-deep {
+    .p-button-orange-glass,
+    .p-button-gray-glass {
+      padding: 0.5rem 1rem !important;
+      font-size: 0.875rem !important;
+      
+      .pi {
+        font-size: 0.9375rem;
+      }
+    }
+  }
+  
+  .type-badge {
+    padding: 0.3rem 0.875rem;
+    font-size: 0.75rem;
+  }
+}
+
+@media (max-width: 768px) {
+  :host ::ng-deep .fournisseur-dialog-modern .p-dialog {
+    width: 95vw !important;
+    max-height: 90vh !important;
+    min-height: 300px !important;
+  }
+  
+  :host ::ng-deep .fournisseur-dialog-modern .p-dialog .p-dialog-header {
+    padding: 1rem 1.25rem !important;
+    height: 60px !important;
+    min-height: 60px !important;
+    max-height: 60px !important;
+  }
+  
+  :host ::ng-deep .fournisseur-dialog-modern .p-dialog .p-dialog-content {
+    max-height: calc(90vh - 140px) !important;
+    padding: 1rem 1.25rem !important;
+  }
+  
+  :host ::ng-deep .fournisseur-dialog-modern .p-dialog .p-dialog-footer {
+    padding: 1rem 1.25rem !important;
+    height: auto !important;
+    min-height: 70px !important;
+    flex-direction: column !important;
+    
+    .p-button {
+      width: 100% !important;
+    }
+  }
+  
+  :host ::ng-deep .p-dialog .p-dialog-content {
+    max-height: calc(90vh - 140px) !important;
+    padding: 1rem !important;
+  }
+  
+  .p-grid.p-formgrid {
+    grid-template-columns: 1fr !important;
+  }
+  
+  .p-col-12.p-md-6 {
+    grid-column: span 1 !important;
+  }
+  
+  :host ::ng-deep .p-dialog .p-dialog-footer {
+    flex-direction: column !important;
+    
+    .p-button {
+      width: 100% !important;
+    }
+  }
+  
+  .filters-glass {
+    padding: 0;
+    margin-bottom: 1rem;
+    
+    .filters-row-glass {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0.75rem;
+    }
+    
+    .spacer {
+      display: none;
+    }
+  }
+  
+  .filter-wrapper {
+    width: 100%;
+    order: 2;
+  }
+  
+  ::ng-deep .simple-filter-dropdown .p-dropdown {
+    width: 100%;
+    min-width: 100%;
+    max-width: 100%;
+  }
+  
+  :host ::ng-deep .p-button-orange-glass {
+    width: 100% !important;
+    order: 1;
+    justify-content: center;
+  }
+  
+  :host ::ng-deep .p-button-gray-glass {
+    width: 100% !important;
+    order: 3;
+    justify-content: center;
+  }
+  
+  .type-badge {
+    padding: 0.25rem 0.75rem;
+    font-size: 0.6875rem;
+  }
+}
+
+@media (max-width: 480px) {
+  :host ::ng-deep {
+    .p-button-orange-glass,
+    .p-button-gray-glass {
+      font-size: 0.8125rem !important;
+      padding: 0.5rem 0.75rem !important;
+      
+      .pi {
+        font-size: 0.875rem;
+        margin-right: 0.375rem;
+      }
+    }
+  }
+  
+  .simple-filter-option {
+    padding: 0.5rem 0.75rem;
+    font-size: 0.875rem;
+  }
+}
+
+@media (min-width: 1400px) {
+  :host ::ng-deep .fournisseur-dialog-modern .p-dialog {
+    width: 50vw !important;
+    max-width: 1000px !important;
+  }
+}
+
+@media (max-width: 576px) {
+  :host ::ng-deep .dialog-compte-comptable .p-dialog {
+    min-width: 90vw !important;
+    max-width: 95vw !important;
+  }
+  
+  :host ::ng-deep .dialog-compte-comptable .p-dialog-footer {
+    flex-direction: column !important;
+    
+    .p-button {
+      width: 100% !important;
+    }
+  }
+}

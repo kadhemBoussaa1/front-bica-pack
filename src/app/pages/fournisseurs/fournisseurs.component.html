@@ -1,0 +1,1365 @@
+<ng-container *ngIf="loading">
+    <div class="spinner-overlay">
+        <p-progressSpinner
+            styleClass="w-6rem h-6rem"
+            strokeWidth="2"
+            fill="var(--surface-ground)"
+            animationDuration=".5s"
+        ></p-progressSpinner>
+    </div>
+</ng-container>
+
+<div class="content-wrapper bounce-animation glass-container">
+<!-- AJOUT : Background Image -->
+<div class="background-image-wrapper">
+<div class="content-wrapper glass-container">
+<div class="grid fournisseur-page">
+  <div class="col-12">
+                <div class="card-glass px-6 py-6" *ngIf="isDesktop">
+
+
+
+                  <!-- Toast -->
+            <p-toast></p-toast>
+
+             <!-- ===== HERO ===== -->
+        <div class="page-hero-glass">
+  <div class="hero-content">
+    <div class="hero-header">
+      
+      <!-- Titre centré -->
+      <div class="hero-title-wrapper-center">
+        <h1 class="hero-title">{{ 'FOURNISSEURS.TITLE' | translate }}</h1>
+        <div class="title-underline"></div>
+        <p class="hero-subtitle">{{ 'FOURNISSEURS.SUBTITLE' | translate }}</p>
+      </div>
+      
+      <!-- Nom entreprise à droite -->
+      <!-- <div class="company-name-wrapper">
+        <span class="company-letter orange">B</span><span class="company-text black">ica</span>
+        <span class="company-letter orange">P</span><span class="company-text black">ack</span>
+      </div> -->
+
+            <!-- certification badges-->
+   <div class="certification-badges">
+  <div class="badge-circle" pTooltip="FSC Certified" tooltipPosition="bottom">
+    <img src="assets/layout/images/badge-logo-fsc.png" alt="FSC">
+  </div>
+  <div class="badge-circle" pTooltip="Recyclable" tooltipPosition="bottom">
+    <img src="assets/layout/images/badge-logo-recyclage.png" alt="Recyclage">
+  </div>
+  <div class="badge-circle" pTooltip="Eco-Friendly" tooltipPosition="bottom">
+    <img src="assets/layout/images/badge-logo-poubelle.png" alt="Eco">
+  </div>
+  <div class="badge-circle" pTooltip="Quality Certified" tooltipPosition="bottom">
+    <img src="assets/layout/images/badge-logo-men.png" alt="Quality">
+  </div>
+</div>
+
+
+      
+    </div>
+  </div>  
+</div>
+
+      <div class="filters-glass">
+  <div class="filters-row-glass">
+    <!-- Bouton Nouveau Fournisseur à GAUCHE -->
+    <button pButton pRipple 
+      [label]="'FOURNISSEURS.NEW_SUPPLIER' | translate"
+      icon="pi pi-plus"
+      class="p-button-orange-glass"
+      (click)="openNew()">
+    </button>
+
+    <!-- SPACER pour pousser les éléments à droite -->
+    <div class="spacer"></div>
+
+    <!-- Filtre par type - À DROITE -->
+    <div class="filter-wrapper">
+      <p-dropdown 
+        [(ngModel)]="selectedTypeFournisseur"
+        [options]="typeFournisseurFilterOptions" 
+        optionLabel="label"
+        placeholder="Tous les types"
+        (onChange)="onTypeFournisseurFilterChange($event)"
+        [showClear]="true"
+        styleClass="simple-filter-dropdown">
+        
+        <ng-template let-option pTemplate="item">
+          <div class="simple-filter-option">
+            {{ option.label }}
+          </div>
+        </ng-template>
+      </p-dropdown>
+    </div>
+
+    <!-- Bouton Export - TOUT À DROITE -->
+    <button pButton pRipple 
+      [label]="'FOURNISSEURS.EXPORT' | translate"
+      icon="pi pi-file-excel"
+      class="p-button-gray-glass"
+      (click)="dt.exportCSV()">
+    </button>
+  </div>
+</div>
+                <!-- </div> -->
+        <br>
+        
+        <!-- ===== TABLE AVEC GLASSMORPHISM ===== -->
+                   <div class="table-glass-wrap">
+             <p-table
+            #dt
+            [value]="fournisseurs"
+            id="fournisseurTable"
+            [columns]="cols"
+            responsiveLayout="scroll"
+            [rows]="10"
+            [exportFilename]="'fournisseurs'"
+            [globalFilterFields]="['nom', 'matFiscale', 'email', 'phone1', 'tva', 'siteWeb']"
+            [paginator]="true"
+            [rowsPerPageOptions]="[10, 20, 30]"
+            [showCurrentPageReport]="true"
+            currentPageReportTemplate="'FOURNISSEURS.SHOWING' | translate"
+            [(selection)]="selectedFournisseurs"
+            selectionMode="multiple"
+            [rowHover]="true"
+            dataKey="id"
+            styleClass="glass-table"
+        >
+
+        
+
+          <!-- Header -->
+          <ng-template pTemplate="header">
+            <tr>
+              <th class="th-select">
+                <p-tableHeaderCheckbox></p-tableHeaderCheckbox>
+              </th>
+
+              <!--  Nom Fournisseur -->
+              <th class="th-glass" pSortableColumn="numeroCommande" class="th-num">
+                <div class="th-line">
+                  <span class="th-title">
+                    <i class="pi pi-hashtag"></i>
+
+                   {{ 'FOURNISSEURS.TABLE.NAME' | translate }}
+                  </span>
+                </div>
+              </th>
+
+              <!-- Matricule Fiscale -->
+              <th class="th-glass text-center" pSortableColumn="quantite" class="th-qty text-right">
+                <div class="th-line is-right">
+                  <span class="th-title">
+                    <i class="pi pi-box"></i>
+                     {{ 'FOURNISSEURS.TABLE.TAX_ID' | translate }}
+                  </span>
+                </div>
+              </th>
+
+                 <!-- Type Fournisseur -->
+              <th class="th-glass text-center" class="th-type text-right">
+                <div class="th-line is-right">
+                  <span class="th-title">
+                    <i class="pi pi-tag"></i>
+                    Type Fournisseur
+                  </span>
+                </div>
+              </th>
+
+              <!-- Famille -->
+              <th class="th-glass text-center" class="th-produced text-right">
+                <div class="th-line is-right">
+                  <span class="th-title"><i class="pi pi-cog"></i>   {{ 'FOURNISSEURS.TABLE.FAMILY' | translate }}</span>
+                </div>
+              </th>
+
+              <!-- Téléphone -->
+              <th class="th-glass text-center" class="th-weight text-right">
+                <div class="th-line is-right">
+                  <span class="th-title">
+                    <i class="pi pi-weight"></i>
+                       {{ 'FOURNISSEURS.TABLE.PHONE' | translate }}
+                  </span>
+                </div>
+              </th>
+
+              <!-- TVA -->
+              <!-- <th class="th-weight text-right">
+                <div class="th-line is-right">
+                  <span class="th-title">
+                    <i class="pi pi-weight"></i>
+                    TVA
+                  </span>
+                </div>
+              </th> -->
+
+
+              <!-- Site Web -->
+              <!-- <th class="th-weight text-right">
+                <div class="th-line is-right">
+                  <span class="th-title">
+                    <i class="pi pi-weight"></i>
+                    Site Web
+                  </span>
+                </div>
+              </th> -->
+
+             
+
+              <!-- Actions -->
+              <th class="th-glass text-center" class="th-actions text-right">
+                <div class="th-line is-right">
+                  <span class="th-title">{{ 'FOURNISSEURS.TABLE.ACTIONS' | translate }}</span>
+                </div>
+              </th>
+            </tr>
+          </ng-template>
+
+          <!-- Body -->
+          <ng-template pTemplate="body" let-fournisseur>
+            <tr class="tr-glass">
+              <td class="td-select">
+                <p-tableCheckbox [value]="fournisseur"></p-tableCheckbox>
+              </td>
+
+              <!-- Nom Fournisseur -->
+              <td class="td-glass">
+                <div class="cell-id flex align-items-center gap-3">
+                 
+                  <div class="flex flex-column">
+                    <span class="font-medium mono">{{ fournisseur.nom }}</span>
+                    <small class="text-500">ID: {{ fournisseur.id }}</small>
+                  </div>
+                </div>
+              </td>
+
+              <!-- Matricule Fiscale -->
+              <td class="td-glass text-center">
+                {{ fournisseur.matFiscale || " - " }} <!-- CHANGED -->
+              </td>
+
+
+               <!-- Type Fournisseur -->
+<td class="td-glass text-center">
+  <span class="type-badge" 
+        [ngClass]="getTypeFournisseurClass(fournisseur.typeFournisseur)"
+        *ngIf="fournisseur.typeFournisseur">
+    {{ getTypeFournisseurLabel(fournisseur.typeFournisseur) }}
+  </span>
+  <span class="type-empty" *ngIf="!fournisseur.typeFournisseur">-</span>
+</td>
+
+
+              <!-- Famille -->
+              <td class="td-glass text-center">
+                {{ fournisseur.famille || " - " }} <!-- CHANGED -->
+              </td>
+
+              <!-- Téléphone -->
+              <td class="td-glass text-center">{{ fournisseur.phone1 || " - "  }}</td>
+
+              <!-- TVA -->
+              <!-- <td class="td-weight text-right mono">{{  fournisseur.tva || " - "  }}</td> -->
+
+              <!-- Site Web -->
+              <!-- <td class="td-weight text-right mono">{{  fournisseur.siteWeb || "N/A"  }}</td> -->
+
+              <!-- Actions -->
+              <td class="td-glass text-center">
+                    <div class="actions-glass">
+                 
+
+<!-- Bouton Modifier -->
+<button pButton pRipple icon="pi pi-pencil"
+    class="p-button-rounded p-button-sm btn-glass btn-success"
+        (click)="editFournisseur(fournisseur)"
+      [pTooltip]="'FOURNISSEURS.TOOLTIPS.EDIT' | translate">
+</button>
+
+<!-- Bouton Supprimer -->
+<button pButton pRipple icon="pi pi-trash"
+        class="p-button-rounded p-button-sm btn-glass btn-danger"
+        (click)="deleteFournisseur(fournisseur)"
+      [pTooltip]="'FOURNISSEURS.TOOLTIPS.DELETE' | translate">
+</button>
+                </div>
+              </td>
+            </tr>
+          </ng-template>
+
+          <!-- Empty -->
+          <ng-template pTemplate="emptymessage">
+            <tr>
+              <td colspan="6" class="text-center py-6">
+                <i class="pi pi-inbox text-400 mr-2"></i>  {{ 'FOURNISSEURS.EMPTY' | translate }}
+              </td>
+            </tr>
+          </ng-template>
+        </p-table>
+        
+        </div>
+    </div>
+</div>
+</div>
+</div>
+
+</div>
+
+
+      <!-- ================= la formulaire : add fournisseur ================= -->
+<!-- <p-dialog
+    [(visible)]="fournisseurDialogCreate"
+    [style]="{ width: '40%', height: 'auto' }"
+    [maximizable]="true"
+    header="Nouveau Fournisseur"
+    (onHide)="hideDialog()"
+    [modal]="true"
+    class="p-fluid"
+    [closable]="true"   
+> -->
+   <!-- <ng-template pTemplate="content">
+    <div class="p-fluid">
+        <div class="p-grid p-formgrid"> -->
+
+            <!-- <div class="p-col-12 p-md-6">
+                <div class="field">
+                    <label for="nom">Nom</label>
+                    <input
+                        type="text"
+                        pInputText
+                        id="nom"
+                        [(ngModel)]="fournisseur.nom"
+                        required
+                        autofocus
+                        [ngClass]="{ 'ng-invalid ng-dirty': submitted && !fournisseur.nom }"
+                    />
+                    <small class="p-error" *ngIf="submitted && !fournisseur.nom">Le nom est requis.</small>
+                </div>
+            </div> -->
+
+            <!-- <div class="p-col-12 p-md-6">
+                <div class="field">
+                    <label for="matFiscale">Matricule Fiscale</label>
+                    <input
+                        type="text"
+                        pInputText
+                        id="matFiscale"
+                        [(ngModel)]="fournisseur.matFiscale"
+                        required
+                        [ngClass]="{ 'ng-invalid ng-dirty': submitted && !fournisseur.matFiscale }"
+                    />
+                    <small class="p-error" *ngIf="submitted && !fournisseur.matFiscale">Le matricule fiscale est requis.</small>
+                </div>
+            </div> -->
+
+            <!-- <div class="p-col-12 p-md-6">
+                <div class="field">
+                <label for="compteCredit">Compte Crédit</label>
+                <p-autoComplete
+                  [dropdown]="true"
+                  [showClear]="true"
+                  appendTo="body"
+                  [(ngModel)]="fournisseur.compteCredit"
+                  styleClass="my-autocomplete"
+                  [suggestions]="filteredCompteCredit"
+                  (completeMethod)="filterComptesCredit($event)"
+                  optionLabel="numeroCompte"
+                >
+                  <ng-template let-item pTemplate="item">
+                    <div>{{ item?.numeroCompte }}</div>
+                  </ng-template>
+                  <ng-template pTemplate="footer">
+                    <p-button label="Ajouter" size="small" severity="secondary"
+                              (onClick)="openNewCompteCredit()" [text]="true" icon="pi pi-plus"></p-button>
+                  </ng-template>
+                </p-autoComplete>
+                </div>
+              </div> -->
+        
+              <!-- Compte Débit -->
+              <!-- <div class="p-col-12 p-md-6">
+                <div class="field">
+                <label for="compteDebit">Compte Débit</label>
+                <p-autoComplete
+                  [dropdown]="true"
+                  [showClear]="true"
+                  appendTo="body"
+                  [(ngModel)]="fournisseur.compteDebit"
+                  [suggestions]="filteredCompteDebit"
+                  styleClass="my-autocomplete"
+                  (completeMethod)="filterComptesDebit($event)"
+                  optionLabel="numeroCompte"
+                >
+                  <ng-template let-item pTemplate="item">
+                    <div>{{ item?.numeroCompte }}</div>
+                  </ng-template>
+                  <ng-template pTemplate="footer">
+                    <p-button label="Ajouter" size="small" severity="secondary"
+                              (onClick)="openNewCompteDebit()" [text]="true" icon="pi pi-plus"></p-button>
+                  </ng-template>
+                </p-autoComplete>
+                </div>
+              </div>
+            <div class="p-col-12 p-md-6">
+                <div class="field">
+                    <label for="email">Email</label>
+                    <input type="email" pInputText id="email" [(ngModel)]="fournisseur.email" />
+                </div>
+            </div>
+
+            <div class="p-col-12 p-md-6">
+                <div class="field">
+                    <label for="adresse">Adresse</label>
+                    <input type="text" pInputText id="adresse" [(ngModel)]="fournisseur.adresse" />
+                </div>
+            </div>
+
+            <div class="p-col-12 p-md-6">
+                <div class="field">
+                    <label for="phone1">Téléphone 1</label>
+                    <input type="text" pInputText id="phone1" [(ngModel)]="fournisseur.phone1" />
+                </div>
+            </div>
+
+            <div class="p-col-12 p-md-6">
+                <div class="field">
+                    <label for="phone2">Téléphone 2</label>
+                    <input type="text" pInputText id="phone2" [(ngModel)]="fournisseur.phone2" />
+                </div>
+            </div>
+
+            <div class="p-col-12 p-md-6">
+                <div class="field">
+                    <label for="tva">TVA</label>
+                    <input type="text" pInputText id="tva" [(ngModel)]="fournisseur.tva" />
+                </div>
+            </div>
+
+            <div class="p-col-12 p-md-6">
+                <div class="field">
+                    <label for="siteWeb">Site Web</label>
+                    <input type="text" pInputText id="siteWeb" [(ngModel)]="fournisseur.siteWeb" />
+                </div>
+            </div>
+
+            <div class="p-col-12 p-md-6">
+                <div class="field">
+                    <label for="fax">Fax</label>
+                    <input type="text" pInputText id="fax" [(ngModel)]="fournisseur.fax" />
+                </div>
+            </div> -->
+<!-- 
+        </div>
+    </div>
+</ng-template> -->
+
+
+    <!-- <ng-template pTemplate="footer">
+        <button pButton pRipple label="Annuler" icon="pi pi-times" class="p-button-text" (click)="hideDialog()"></button>
+        <button pButton pRipple label="Enregistrer" icon="pi pi-check" class="p-button-text" (click)="saveFournisseur()"></button>
+    </ng-template> -->
+<!-- </p-dialog> -->
+
+
+
+<p-dialog
+    [(visible)]="fournisseurDialogCreate"
+    [style]="{ width: '55%', height: 'auto', maxHeight: '90vh' }"
+    [maximizable]="true"
+   [header]="'FOURNISSEURS.FORM.TITLE_NEW' | translate"
+    (onHide)="hideDialog()"
+    [modal]="true"
+    [contentStyle]="{ overflow: 'auto', maxHeight: 'calc(90vh - 180px)' }"
+    class="p-fluid fournisseur-dialog-modern"
+    [closable]="true"   
+>
+   <ng-template pTemplate="content">
+    <div class="p-fluid">
+        
+        <!-- SECTION: Informations Principales -->
+        <div class="form-section">
+            <div class="form-section-title">
+                <i class="pi pi-building"></i>
+           {{ 'FOURNISSEURS.FORM.MAIN_INFO' | translate }}
+            </div>
+            <div class="p-grid p-formgrid">
+                <div class="p-col-12 p-md-6">
+                    <div class="field">
+                        <label for="nom">{{ 'FOURNISSEURS.FORM.NAME' | translate }} *</label>
+                        <input
+                            type="text"
+                            pInputText
+                            id="nom"
+                            [(ngModel)]="fournisseur.nom"
+                            [placeholder]="'FOURNISSEURS.FORM.NAME_PLACEHOLDER' | translate"
+                            required
+                            autofocus
+                            [ngClass]="{ 'ng-invalid ng-dirty': submitted && !fournisseur.nom }"
+                        />
+                        <small class="p-error" *ngIf="submitted && !fournisseur.nom">   {{ 'FOURNISSEURS.FORM.NAME_REQUIRED' | translate }}.</small>
+                    </div>
+                </div>
+
+                <div class="p-col-12 p-md-6">
+                    <div class="field">
+                        <label for="matFiscale">{{ 'FOURNISSEURS.FORM.TAX_ID' | translate }} *</label>
+                        <input
+                            type="text"
+                            pInputText
+                            id="matFiscale"
+                            [(ngModel)]="fournisseur.matFiscale"
+                            [placeholder]="'FOURNISSEURS.FORM.TAX_ID_PLACEHOLDER' | translate"
+                            required
+                            [ngClass]="{ 'ng-invalid ng-dirty': submitted && !fournisseur.matFiscale }"
+                        />
+                        <small class="p-error" *ngIf="submitted && !fournisseur.matFiscale"> {{ 'FOURNISSEURS.FORM.TAX_ID_REQUIRED' | translate }}.</small>
+                    </div>
+                </div>
+
+
+                   <div class="p-col-12 p-md-6">
+                    <div class="field">
+                        <label for="typeFournisseur">Type Fournisseur *</label>
+                        <p-dropdown
+                            [(ngModel)]="fournisseur.typeFournisseur"
+                            [options]="typeFournisseurOptions"
+                            optionLabel="label"
+                            optionValue="value"
+                            placeholder="Sélectionner un type"
+                            [showClear]="true"
+                            [ngClass]="{ 'ng-invalid ng-dirty': submitted && !fournisseur.typeFournisseur }"
+                            styleClass="w-full"
+                        ></p-dropdown>
+                        <small class="p-error" *ngIf="submitted && !fournisseur.typeFournisseur">Le type de fournisseur est requis.</small>
+                    </div>
+                </div>
+
+
+                    <div class="p-col-12 p-md-6">
+                    <div class="field">
+                        <label for="famille">Famille</label>
+                        <input
+                            type="text"
+                            pInputText
+                            id="famille"
+                            [(ngModel)]="fournisseur.famille"
+                            placeholder="Famille du produit"
+                        />
+                    </div>
+                </div>
+
+                <div class="p-col-12 p-md-6">
+                    <div class="field">
+                        <label for="tva">{{ 'FOURNISSEURS.FORM.TVA' | translate }}</label>
+                        <input 
+                            type="text" 
+                            pInputText 
+                            id="tva" 
+                            [(ngModel)]="fournisseur.tva"
+                            [placeholder]="'FOURNISSEURS.FORM.TVA_PLACEHOLDER' | translate" 
+                        />
+                    </div>
+                </div>
+
+
+                
+
+                <div class="p-col-12 p-md-6">
+                    <div class="field">
+                        <label for="email">{{ 'FOURNISSEURS.FORM.EMAIL' | translate }}</label>
+                        <input 
+                            type="email" 
+                            pInputText 
+                            id="email" 
+                            [(ngModel)]="fournisseur.email"
+                            [placeholder]="'FOURNISSEURS.FORM.EMAIL_PLACEHOLDER' | translate" 
+                        />
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION: Comptes Comptables -->
+        <div class="form-section">
+            <div class="form-section-title">
+                <i class="pi pi-wallet"></i>
+                {{ 'FOURNISSEURS.FORM.ACCOUNTING' | translate }}
+            </div>
+            <div class="p-grid p-formgrid">
+                <!-- <div class="p-col-12 p-md-6">
+
+                    <div class="field">
+                        <label for="compteCredit">{{ 'FOURNISSEURS.FORM.CREDIT_ACCOUNT' | translate }}</label>
+                        <p-autoComplete
+                            [dropdown]="true"
+                            [showClear]="true"
+                            appendTo="body"
+                            [(ngModel)]="fournisseur.compteCredit"
+                            styleClass="my-autocomplete"
+                            [suggestions]="filteredCompteCredit"
+                            (completeMethod)="filterComptesCredit($event)"
+                            optionLabel="numeroCompte"
+                            [placeholder]="'FOURNISSEURS.FORM.SELECT_ACCOUNT' | translate"
+                        >
+                            <ng-template let-item pTemplate="item">
+                                <div>{{ item?.numeroCompte }}</div>
+                            </ng-template>
+                            <ng-template pTemplate="footer">
+                                <p-button 
+                                    [label]="'FOURNISSEURS.FORM.ADD_ACCOUNT' | translate" 
+                                    size="small" 
+                                    severity="secondary"
+                                    (onClick)="openNewCompteCredit()" 
+                                    [text]="true" 
+                                    icon="pi pi-plus"
+                                ></p-button>
+                            </ng-template>
+                        </p-autoComplete>
+                    </div>
+                </div> -->
+
+                <div class="p-col-12 p-md-6">
+    <div class="field">
+        <label for="compteCredit">{{ 'FOURNISSEURS.FORM.CREDIT_ACCOUNT' | translate }}</label>
+        <p-autoComplete
+            [dropdown]="true"
+            [showClear]="true"
+            [(ngModel)]="fournisseur.compteCredit"
+            styleClass="my-autocomplete"
+            [suggestions]="filteredCompteCredit"
+            (completeMethod)="filterComptesCredit($event)"
+            optionLabel="numeroCompte"
+            [placeholder]="'FOURNISSEURS.FORM.SELECT_ACCOUNT' | translate"
+        >
+            <ng-template let-item pTemplate="item">
+                <div>{{ item?.numeroCompte }}</div>
+            </ng-template>
+            <ng-template pTemplate="footer">
+                <p-button 
+                    [label]="'FOURNISSEURS.FORM.ADD_ACCOUNT' | translate" 
+                    size="small" 
+                    severity="secondary"
+                    (onClick)="openNewCompteCredit()" 
+                    [text]="true" 
+                    icon="pi pi-plus"
+                ></p-button>
+            </ng-template>
+        </p-autoComplete>
+    </div>
+</div>
+        
+                <!-- <div class="p-col-12 p-md-6">
+                    <div class="field">
+                        <label for="compteDebit">{{ 'FOURNISSEURS.FORM.DEBIT_ACCOUNT' | translate }}</label>
+                        <p-autoComplete
+                            [dropdown]="true"
+                            [showClear]="true"
+                            appendTo="body"
+                            [(ngModel)]="fournisseur.compteDebit"
+                            [suggestions]="filteredCompteDebit"
+                            styleClass="my-autocomplete"
+                            (completeMethod)="filterComptesDebit($event)"
+                            optionLabel="numeroCompte"
+                            [placeholder]="'FOURNISSEURS.FORM.SELECT_ACCOUNT' | translate"
+                        >
+                            <ng-template let-item pTemplate="item">
+                                <div>{{ item?.numeroCompte }}</div>
+                            </ng-template>
+                            <ng-template pTemplate="footer">
+                                <p-button 
+                                     [label]="'FOURNISSEURS.FORM.ADD_ACCOUNT' | translate" 
+                                    size="small" 
+                                    severity="secondary"
+                                    (onClick)="openNewCompteDebit()" 
+                                    [text]="true" 
+                                    icon="pi pi-plus"
+                                ></p-button>
+                            </ng-template>
+                        </p-autoComplete>
+                    </div>
+                </div> -->
+            <div class="p-col-12 p-md-6">
+    <div class="field">
+        <label for="compteDebit">{{ 'FOURNISSEURS.FORM.DEBIT_ACCOUNT' | translate }}</label>
+        <p-autoComplete
+            [dropdown]="true"
+            [showClear]="true"
+            [(ngModel)]="fournisseur.compteDebit"
+            [suggestions]="filteredCompteDebit"
+            styleClass="my-autocomplete"
+            (completeMethod)="filterComptesDebit($event)"
+            optionLabel="numeroCompte"
+            [placeholder]="'FOURNISSEURS.FORM.SELECT_ACCOUNT' | translate"
+        >
+            <ng-template let-item pTemplate="item">
+                <div>{{ item?.numeroCompte }}</div>
+            </ng-template>
+            <ng-template pTemplate="footer">
+                <p-button 
+                    [label]="'FOURNISSEURS.FORM.ADD_ACCOUNT' | translate" 
+                    size="small" 
+                    severity="secondary"
+                    (onClick)="openNewCompteDebit()" 
+                    [text]="true" 
+                    icon="pi pi-plus"
+                ></p-button>
+            </ng-template>
+        </p-autoComplete>
+    </div>
+</div>
+            </div>
+        </div>
+
+        <!-- SECTION: Contact -->
+        <div class="form-section">
+            <div class="form-section-title">
+                <i class="pi pi-phone"></i>
+                  {{ 'FOURNISSEURS.FORM.CONTACT' | translate }}
+            </div>
+            <div class="p-grid p-formgrid">
+                <div class="p-col-12 p-md-6">
+                    <div class="field">
+                        <label for="phone1">{{ 'FOURNISSEURS.FORM.PHONE1' | translate }}</label>
+                        <input 
+                            type="text" 
+                            pInputText 
+                            id="phone1" 
+                            [(ngModel)]="fournisseur.phone1"
+                            placeholder="+216 XX XXX XXX" 
+                        />
+                    </div>
+                </div>
+
+                <div class="p-col-12 p-md-6">
+                    <div class="field">
+                        <label for="phone2">{{ 'FOURNISSEURS.FORM.PHONE2' | translate }}</label>
+                        <input 
+                            type="text" 
+                            pInputText 
+                            id="phone2" 
+                            [(ngModel)]="fournisseur.phone2"
+                            placeholder="+216 XX XXX XXX" 
+                        />
+                    </div>
+                </div>
+
+                <div class="p-col-12 p-md-6">
+                    <div class="field">
+                        <label for="fax">{{ 'FOURNISSEURS.FORM.FAX' | translate }}</label>
+                        <input 
+                            type="text" 
+                            pInputText 
+                            id="fax" 
+                            [(ngModel)]="fournisseur.fax"
+                            [placeholder]="'FOURNISSEURS.FORM.FAX_PLACEHOLDER' | translate"
+                        />
+                    </div>
+                </div>
+
+                <div class="p-col-12 p-md-6">
+                    <div class="field">
+                        <label for="siteWeb">{{ 'FOURNISSEURS.FORM.WEBSITE' | translate }}</label>
+                        <input 
+                            type="text" 
+                            pInputText 
+                            id="siteWeb" 
+                            [(ngModel)]="fournisseur.siteWeb"
+                            placeholder="https://www.exemple.com" 
+                        />
+                    </div>
+                </div>
+
+                <div class="p-col-12">
+                    <div class="field">
+                        <label for="adresse">{{ 'FOURNISSEURS.FORM.ADDRESS' | translate }}</label>
+                        <input 
+                            type="text" 
+                            pInputText 
+                            id="adresse" 
+                            [(ngModel)]="fournisseur.adresse"
+                            [placeholder]="'FOURNISSEURS.FORM.ADDRESS_PLACEHOLDER' | translate"
+                        />
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</ng-template>
+
+    <ng-template pTemplate="footer">
+        <button 
+            pButton 
+            pRipple 
+             [label]="'FOURNISSEURS.FORM.CANCEL' | translate" 
+            icon="pi pi-times" 
+            class="p-button-text" 
+            (click)="hideDialog()"
+        ></button>
+        <button 
+            pButton 
+            pRipple 
+             [label]="'FOURNISSEURS.FORM.SAVE' | translate" 
+            icon="pi pi-check" 
+            class="p-button-text" 
+            (click)="saveFournisseur()"
+        ></button>
+    </ng-template>
+</p-dialog>
+
+
+
+<!-- modifier fournisseur -->
+<p-dialog
+    [(visible)]="fournisseurDialogUpdate"
+    [style]="{ width: '55%', height: 'auto', maxHeight: '90vh' }"
+    [maximizable]="true"
+     [header]="'FOURNISSEURS.FORM.TITLE_EDIT' | translate"
+    (onHide)="hideDialog()"
+    [modal]="true"
+    [contentStyle]="{ overflow: 'auto', maxHeight: 'calc(90vh - 180px)' }"
+    class="p-fluid fournisseur-dialog-modern"
+    [closable]="true"   
+>
+   <ng-template pTemplate="content">
+    <div class="p-fluid">
+        
+        <!-- SECTION: Informations Principales -->
+        <div class="form-section">
+            <div class="form-section-title">
+                <i class="pi pi-building"></i>
+               {{ 'FOURNISSEURS.FORM.MAIN_INFO' | translate }}
+            </div>
+            <div class="p-grid p-formgrid">
+                <div class="p-col-12 p-md-6">
+                    <div class="field">
+                        <label for="nom">{{ 'FOURNISSEURS.FORM.NAME' | translate }}</label>
+                        <input
+                            type="text"
+                            pInputText
+                            id="nom"
+                            [(ngModel)]="fournisseur.nom"
+                            required
+                            autofocus
+                        />
+                    </div>
+                </div>
+
+                <div class="p-col-12 p-md-6">
+                    <div class="field">
+                        <label for="matFiscale">{{ 'FOURNISSEURS.FORM.TAX_ID' | translate }}  *</label>
+                        <input
+                            type="text"
+                            pInputText
+                            id="matFiscale"
+                            [(ngModel)]="fournisseur.matFiscale"
+                            required
+                        />
+                    </div>
+                </div>
+
+
+                <div class="p-col-12 p-md-6">
+                    <div class="field">
+                        <label for="typeFournisseur">Type Fournisseur *</label>
+                        <p-dropdown
+                            [(ngModel)]="fournisseur.typeFournisseur"
+                            [options]="typeFournisseurOptions"
+                            optionLabel="label"
+                            optionValue="value"
+                            placeholder="Sélectionner un type"
+                            [showClear]="true"
+                            styleClass="w-full"
+                        ></p-dropdown>
+                    </div>
+                </div>
+
+
+                  <div class="p-col-12 p-md-6">
+                    <div class="field">
+                        <label for="famille">Famille</label>
+                        <input
+                            type="text"
+                            pInputText
+                            id="famille"
+                            [(ngModel)]="fournisseur.famille"
+                            placeholder="Famille du produit"
+                        />
+                    </div>
+                </div>
+
+                <div class="p-col-12 p-md-6">
+                    <div class="field">
+                        <label for="tva">{{ 'FOURNISSEURS.FORM.TVA' | translate }}</label>
+                        <input 
+                            type="text" 
+                            pInputText 
+                            id="tva" 
+                            [(ngModel)]="fournisseur.tva"
+                        />
+                    </div>
+                </div>
+
+                <div class="p-col-12 p-md-6">
+                    <div class="field">
+                        <label for="email">{{ 'FOURNISSEURS.FORM.EMAIL' | translate }}</label>
+                        <input 
+                            type="email" 
+                            pInputText 
+                            id="email" 
+                            [(ngModel)]="fournisseur.email"
+                        />
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION: Comptes Comptables -->
+        <div class="form-section">
+            <div class="form-section-title">
+                <i class="pi pi-wallet"></i>
+               {{ 'FOURNISSEURS.FORM.ACCOUNTING' | translate }}
+            </div>
+            <div class="p-grid p-formgrid">
+                <div class="p-col-12 p-md-6">
+                    <div class="field">
+                        <label for="compteCredit">{{ 'FOURNISSEURS.FORM.CREDIT_ACCOUNT' | translate }}</label>
+                        <p-autoComplete
+                            [dropdown]="true"
+                            [showClear]="true"
+                            [(ngModel)]="fournisseur.compteCredit"
+                            styleClass="my-autocomplete"
+                            [suggestions]="filteredCompteCredit"
+                            (completeMethod)="filterComptesCredit($event)"
+                            optionLabel="numeroCompte"
+                        >
+                            <ng-template let-item pTemplate="item">
+                                <div>{{ item?.numeroCompte }}</div>
+                            </ng-template>
+                            <ng-template pTemplate="footer">
+                                <p-button 
+                                     [label]="'FOURNISSEURS.FORM.ADD_ACCOUNT' | translate" 
+                                    size="small" 
+                                    severity="secondary"
+                                    (onClick)="openNewCompteCredit()" 
+                                    [text]="true" 
+                                    icon="pi pi-plus"
+                                ></p-button>
+                            </ng-template>
+                        </p-autoComplete>
+                    </div>
+                </div>
+        
+                <div class="p-col-12 p-md-6">
+                    <div class="field">
+                        <label for="compteDebit">{{ 'FOURNISSEURS.FORM.DEBIT_ACCOUNT' | translate }}</label>
+                        <p-autoComplete
+                            [dropdown]="true"
+                            [showClear]="true"
+                            [(ngModel)]="fournisseur.compteDebit"
+                            [suggestions]="filteredCompteDebit"
+                            styleClass="my-autocomplete"
+                            (completeMethod)="filterComptesDebit($event)"
+                            optionLabel="numeroCompte"
+                        >
+                            <ng-template let-item pTemplate="item">
+                                <div>{{ item?.numeroCompte }}</div>
+                            </ng-template>
+                            <ng-template pTemplate="footer">
+                                <p-button 
+                                     [label]="'FOURNISSEURS.FORM.ADD_ACCOUNT' | translate"  
+                                    size="small" 
+                                    severity="secondary"
+                                    (onClick)="openNewCompteDebit()" 
+                                    [text]="true" 
+                                    icon="pi pi-plus"
+                                ></p-button>
+                            </ng-template>
+                        </p-autoComplete>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION: Contact -->
+        <div class="form-section">
+            <div class="form-section-title">
+                <i class="pi pi-phone"></i>
+                {{ 'FOURNISSEURS.FORM.CONTACT' | translate }}
+            </div>
+            <div class="p-grid p-formgrid">
+                <div class="p-col-12 p-md-6">
+                    <div class="field">
+                        <label for="phone1">{{ 'FOURNISSEURS.FORM.PHONE1' | translate }}</label>
+                        <input 
+                            type="text" 
+                            pInputText 
+                            id="phone1" 
+                            [(ngModel)]="fournisseur.phone1"
+                        />
+                    </div>
+                </div>
+
+                <div class="p-col-12 p-md-6">
+                    <div class="field">
+                        <label for="phone2">{{ 'FOURNISSEURS.FORM.PHONE2' | translate }}</label>
+                        <input 
+                            type="text" 
+                            pInputText 
+                            id="phone2" 
+                            [(ngModel)]="fournisseur.phone2"
+                        />
+                    </div>
+                </div>
+
+                <div class="p-col-12 p-md-6">
+                    <div class="field">
+                        <label for="fax">{{ 'FOURNISSEURS.FORM.FAX' | translate }}</label>
+                        <input 
+                            type="text" 
+                            pInputText 
+                            id="fax" 
+                            [(ngModel)]="fournisseur.fax"
+                        />
+                    </div>
+                </div>
+
+                <div class="p-col-12 p-md-6">
+                    <div class="field">
+                        <label for="siteWeb">{{ 'FOURNISSEURS.FORM.WEBSITE' | translate }}</label>
+                        <input 
+                            type="text" 
+                            pInputText 
+                            id="siteWeb" 
+                            [(ngModel)]="fournisseur.siteWeb"
+                        />
+                    </div>
+                </div>
+
+                <div class="p-col-12">
+                    <div class="field">
+                        <label for="adresse">{{ 'FOURNISSEURS.FORM.ADDRESS' | translate }} </label>
+                        <input 
+                            type="text" 
+                            pInputText 
+                            id="adresse" 
+                            [(ngModel)]="fournisseur.adresse"
+                        />
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</ng-template>
+
+    <ng-template pTemplate="footer">
+        <button 
+            pButton 
+            pRipple 
+             [label]="'FOURNISSEURS.FORM.CANCEL' | translate"  
+            icon="pi pi-times" 
+            class="p-button-text" 
+            (click)="hideDialog()"
+        ></button>
+        <button 
+            pButton 
+            pRipple 
+             [label]="'FOURNISSEURS.FORM.SAVE' | translate" 
+            icon="pi pi-check" 
+            class="p-button-text" 
+            (click)="saveFournisseur()"
+        ></button>
+    </ng-template>
+</p-dialog>
+
+
+<!-- Dialog pour la suppression d'un fournisseur spécifique -->
+<p-dialog
+    [(visible)]="deleteFournisseurDialog"
+     [header]="'FOURNISSEURS.DIALOGS.DELETE_TITLE' | translate"
+    [modal]="true"
+    [style]="{ width: '450px' }"
+>
+    <div class="flex align-items-center justify-content-center">
+        <i class="pi pi-exclamation-triangle mr-3" style="font-size: 2rem"></i>
+        <span *ngIf="fournisseur"
+            >{{ 'FOURNISSEURS.DIALOGS.DELETE_MESSAGE' | translate }}
+            <b>{{ fournisseur?.nom }}</b> ?</span
+        >
+    </div>
+    <ng-template pTemplate="footer">
+        <button
+            pButton
+            pRipple
+            icon="pi pi-times"
+            class="p-button-text"
+             [label]="'FOURNISSEURS.DIALOGS.NO' | translate"
+            (click)="deleteFournisseurDialog = false"
+        ></button>
+        <button
+            pButton
+            pRipple
+            icon="pi pi-check"
+            class="p-button-text"
+             [label]="'FOURNISSEURS.DIALOGS.YES' | translate"
+            (click)="confirmDelete()"
+        ></button>
+    </ng-template>
+</p-dialog>
+
+<!-- Dialog pour la suppression de plusieurs fournisseurs sélectionnés -->
+<p-dialog
+    [(visible)]="deleteFournisseursDialog"
+     [header]="'FOURNISSEURS.DIALOGS.DELETE_TITLE' | translate"
+    [modal]="true"
+    [style]="{ width: '450px' }"
+>
+    <div class="flex align-items-center justify-content-center">
+        <i class="pi pi-exclamation-triangle mr-3" style="font-size: 2rem"></i>
+        <span
+            >{{ 'FOURNISSEURS.DIALOGS.DELETE_MULTIPLE' | translate }} ?</span
+        >
+    </div>
+    <ng-template pTemplate="footer">
+        <button
+            pButton
+            pRipple
+            icon="pi pi-times"
+            class="p-button-text"
+             [label]="'FOURNISSEURS.DIALOGS.NO' | translate"
+            (click)="deleteFournisseursDialog = false"
+        ></button>
+        <button
+            pButton
+            pRipple
+            icon="pi pi-check"
+            class="p-button-text"
+             [label]="'FOURNISSEURS.DIALOGS.YES' | translate"
+            (click)="confirmDeleteSelected()"
+        ></button>
+    </ng-template>
+</p-dialog>
+
+
+<!-- <p-dialog
+    [(visible)]="compteCreditDialog"
+   [style]="{ width: '450px' }"
+    [maximizable]="true"
+     [header]="'FOURNISSEURS.DIALOGS.CREDIT_ACCOUNT_TITLE' | translate"
+    (onHide)="hideDialogCompteCredit()"
+    [modal]="true"
+    class="p-fluid"
+>
+    <ng-template pTemplate="content">
+        <div class="field">
+            <label for="name">{{ 'FOURNISSEURS.DIALOGS.ACCOUNT_LABEL' | translate }}</label>
+            <input
+                type="text"
+                pInputText
+                id="name"
+                [(ngModel)]="compteCredit.intitule"
+                required
+                
+            />
+        </div>
+        <div class="field">
+
+            <label for="name">{{ 'FOURNISSEURS.DIALOGS.ACCOUNT_NUMBER' | translate }}</label>
+            <input
+                type="text"
+                pInputText
+                id="name"Matricule Fiscale
+                [(ngModel)]="compteCredit.numeroCompte"
+                required
+                autofocus
+            />
+        </div>
+    </ng-template>
+
+    <ng-template pTemplate="footer">
+        <button
+            pButton
+            pRipple
+             [label]="'FOURNISSEURS.FORM.CANCEL' | translate"
+            icon="pi pi-times"
+            class="p-button-text"
+            (click)="hideDialogCompteCredit()"
+        ></button>
+        <button
+            pButton
+            pRipple
+             [label]="'FOURNISSEURS.FORM.SAVE' | translate"
+            icon="pi pi-check"
+            class="p-button-text"
+            (click)="saveCompteCredit()"
+        ></button>
+    </ng-template>
+</p-dialog> -->
+
+<p-dialog
+    [(visible)]="compteCreditDialog"
+    [style]="{ width: '450px' }"
+    [maximizable]="true"
+    [header]="'FOURNISSEURS.DIALOGS.CREDIT_ACCOUNT_TITLE' | translate"
+    (onHide)="hideDialogCompteCredit()"
+    [modal]="true"
+    styleClass="dialog-compte-comptable dialog-compte-credit"
+    [contentStyle]="{ 'overflow': 'visible' }"
+    class="p-fluid"
+>
+    <ng-template pTemplate="content">
+        <div class="field">
+            <label for="intitule-credit">{{ 'FOURNISSEURS.DIALOGS.ACCOUNT_LABEL' | translate }}</label>
+            <input
+                type="text"
+                pInputText
+                id="intitule-credit"
+                [(ngModel)]="compteCredit.intitule"
+                required
+            />
+        </div>
+        <div class="field">
+            <label for="numero-credit">{{ 'FOURNISSEURS.DIALOGS.ACCOUNT_NUMBER' | translate }}</label>
+            <input
+                type="text"
+                pInputText
+                id="numero-credit"
+                [(ngModel)]="compteCredit.numeroCompte"
+                required
+                autofocus
+            />
+        </div>
+    </ng-template>
+
+    <ng-template pTemplate="footer">
+        <button
+            pButton
+            pRipple
+            [label]="'FOURNISSEURS.FORM.CANCEL' | translate"
+            icon="pi pi-times"
+            class="p-button-text"
+            (click)="hideDialogCompteCredit()"
+        ></button>
+        <button
+            pButton
+            pRipple
+            [label]="'FOURNISSEURS.FORM.SAVE' | translate"
+            icon="pi pi-check"
+            class="p-button-text"
+            (click)="saveCompteCredit()"
+        ></button>
+    </ng-template>
+</p-dialog>
+
+<!-- <p-dialog
+
+    [(visible)]="compteDebitDialog"
+  [style]="{ width: '450px' }"
+    [maximizable]="true"
+     [header]="'FOURNISSEURS.DIALOGS.DEBIT_ACCOUNT_TITLE' | translate"
+    (onHide)="hideDialogCompteDebit()"
+    [modal]="true"
+    class="p-fluid"
+>
+    <ng-template pTemplate="content">
+        <div class="field">
+            <label for="name">{{ 'FOURNISSEURS.DIALOGS.ACCOUNT_LABEL' | translate }}</label>
+            <input
+                type="text"
+                pInputText
+                id="name"
+                [(ngModel)]="compteDebit.intitule"
+                required
+                
+            />
+        </div>
+        <div class="field">
+            <label for="name">{{ 'FOURNISSEURS.DIALOGS.ACCOUNT_NUMBER' | translate }}</label>
+            <input
+                type="text"
+                pInputText
+                id="name"
+                [(ngModel)]="compteDebit.numeroCompte"
+                required
+                autofocus
+            />
+        </div>
+    </ng-template>
+
+    <ng-template pTemplate="footer">
+        <button
+            pButton
+            pRipple
+             [label]="'FOURNISSEURS.FORM.CANCEL' | translate"
+            icon="pi pi-times"
+            class="p-button-text"
+            (click)="hideDialogCompteDebit()"
+        ></button>
+        <button
+            pButton
+            pRipple
+             [label]="'FOURNISSEURS.FORM.SAVE' | translate"
+            icon="pi pi-check"
+            class="p-button-text"
+            (click)="saveCompteDebit()"
+        ></button>
+    </ng-template>
+</p-dialog> -->
+
+<p-dialog
+    [(visible)]="compteDebitDialog"
+    [style]="{ width: '450px' }"
+    [maximizable]="true"
+    [header]="'FOURNISSEURS.DIALOGS.DEBIT_ACCOUNT_TITLE' | translate"
+    (onHide)="hideDialogCompteDebit()"
+    [modal]="true"
+    styleClass="dialog-compte-comptable dialog-compte-debit"
+    [contentStyle]="{ 'overflow': 'visible' }"
+    class="p-fluid"
+>
+    <ng-template pTemplate="content">
+        <div class="field">
+            <label for="intitule-debit">{{ 'FOURNISSEURS.DIALOGS.ACCOUNT_LABEL' | translate }}</label>
+            <input
+                type="text"
+                pInputText
+                id="intitule-debit"
+                [(ngModel)]="compteDebit.intitule"
+                required
+            />
+        </div>
+        <div class="field">
+            <label for="numero-debit">{{ 'FOURNISSEURS.DIALOGS.ACCOUNT_NUMBER' | translate }}</label>
+            <input
+                type="text"
+                pInputText
+                id="numero-debit"
+                [(ngModel)]="compteDebit.numeroCompte"
+                required
+                autofocus
+            />
+        </div>
+    </ng-template>
+
+    <ng-template pTemplate="footer">
+        <button
+            pButton
+            pRipple
+            [label]="'FOURNISSEURS.FORM.CANCEL' | translate"
+            icon="pi pi-times"
+            class="p-button-text"
+            (click)="hideDialogCompteDebit()"
+        ></button>
+        <button
+            pButton
+            pRipple
+            [label]="'FOURNISSEURS.FORM.SAVE' | translate"
+            icon="pi pi-check"
+            class="p-button-text"
+            (click)="saveCompteDebit()"
+        ></button>
+    </ng-template>
+</p-dialog>

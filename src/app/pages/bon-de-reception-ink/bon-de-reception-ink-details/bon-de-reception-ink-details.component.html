@@ -1,0 +1,340 @@
+<div class="content-wrapper bounce-animation glass-container">
+
+  <div class="background-image-wrapper">
+    <div class="content-wrapper glass-container">
+      <div class="grid bon-de-commande-page">
+        <div class="col-12">
+          <div class="card-glass px-6 py-6">
+            <p-toast></p-toast>
+
+            <!-- ===== HERO ===== -->
+            <div class="details-container">
+     <div class="page-hero-glass">
+  <div class="hero-content">
+    <div class="hero-header">
+      
+      <!-- Titre centré -->
+      <div class="hero-title-wrapper-center">
+        <h1 class="hero-title">Bon de Réception Ink: #{{ bon.numeroBonReception }}</h1>
+        <div class="title-underline"></div>
+        <p class="hero-subtitle">Détails complets de la réception</p>
+      </div>
+      
+      <!-- Nom entreprise à droite -->
+      <div class="company-name-wrapper">
+        <span class="company-letter orange">B</span><span class="company-text black">ica</span>
+        <span class="company-letter orange">P</span><span class="company-text black">ack</span>
+      </div>
+      
+    </div>
+  </div>  
+</div>
+  <!-- Right Side - Actions -->
+                  <div class="header-right">
+                    <button pButton icon="pi pi-arrow-left" label="Retour" class="btn-back" (click)="goBack()">
+                    </button>
+                  </div>
+
+              <!-- ============================================
+       📊 KPI CARDS - STATISTIQUES RAPIDES
+       ============================================ -->
+              <div class="kpi-section">
+                <div class="kpi-grid-compact">
+
+                  <!-- KPI 1 - Date de Réception -->
+                  <div class="kpi-card-mini kpi-blue">
+                    <div class="kpi-mini-icon">
+                      <i class="pi pi-calendar"></i>
+                    </div>
+                    <div class="kpi-mini-content">
+                      <div class="kpi-mini-value" *ngIf="bon.receptionDate">{{ bon.receptionDate | date:'dd/MM/yyyy' }}</div>
+                      <div class="kpi-mini-value" *ngIf="!bon.receptionDate">{{ bon.date | date:'dd/MM/yyyy' }}</div>
+                      <div class="kpi-mini-label">Date de réception</div>
+                    </div>
+                  </div>
+
+                  <!-- KPI 2 - Qté Reçue -->
+                  <div class="kpi-card-mini kpi-teal">
+                    <div class="kpi-mini-icon">
+                      <i class="pi pi-box"></i>
+                    </div>
+                    <div class="kpi-mini-content">
+                      <div class="kpi-mini-value">{{ (bon.receivedQuantity ?? 0) | number:'1.2-2' }} Kg</div>
+                      <div class="kpi-mini-label">Qté Reçue</div>
+                    </div>
+                  </div>
+
+                  <!-- KPI 3 - Qté Restante -->
+                  <div class="kpi-card-mini kpi-orange">
+                    <div class="kpi-mini-icon">
+                      <i class="pi pi-hourglass"></i>
+                    </div>
+                    <div class="kpi-mini-content">
+                      <div class="kpi-mini-value">{{ (bon.remainingQuantity ?? 0) | number:'1.2-2' }} Kg</div>
+                      <div class="kpi-mini-label">Qté Restante</div>
+                    </div>
+                  </div>
+                  
+                  <!-- KPI 4 - Statut -->
+                  <div class="kpi-card-mini kpi-green" *ngIf="bon.status">
+                    <div class="kpi-mini-icon">
+                      <i class="pi pi-check-circle"></i>
+                    </div>
+                    <div class="kpi-mini-content">
+                      <div class="kpi-mini-value">{{ bon.status }}</div>
+                      <div class="kpi-mini-label">Statut</div>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+
+              <!-- ============================================
+       📋 INFORMATIONS PRINCIPALES - LAYOUT 2 COLONNES
+       ============================================ -->
+             <!-- ============================================
+   📋 LAYOUT PRINCIPAL - 2 COLONNES
+   ============================================ -->
+<div class="main-layout">
+  
+  <!-- COLONNE GAUCHE - Informations -->
+  <div class="left-column">
+    
+    <!-- Informations Fournisseur -->
+    <div class="info-card supplier-card">
+      <div class="info-card-header">
+        <div class="info-card-icon supplier-icon">
+          <i class="pi pi-building"></i>
+        </div>
+        <h3 class="info-card-title">Informations Fournisseur</h3>
+      </div>
+
+      <div class="info-card-body">
+        <div class="info-item">
+          <div class="info-icon">
+            <i class="pi pi-briefcase"></i>
+          </div>
+          <div class="info-content">
+            <span class="info-label">Nom du fournisseur</span>
+            <span class="info-value">{{ bon.fournisseurNom }}</span>
+          </div>
+        </div>
+
+        <div class="info-item" *ngIf="bon.fournisseurEmail">
+          <div class="info-icon">
+            <i class="pi pi-envelope"></i>
+          </div>
+          <div class="info-content">
+            <span class="info-label">Email</span>
+            <span class="info-value">{{ bon.fournisseurEmail }}</span>
+          </div>
+        </div>
+
+        <div class="info-item" *ngIf="bon.fournisseurPhone1">
+          <div class="info-icon">
+            <i class="pi pi-phone"></i>
+          </div>
+          <div class="info-content">
+            <span class="info-label">Téléphone</span>
+            <span class="info-value">{{ bon.fournisseurPhone1 }}</span>
+          </div>
+        </div>
+
+        <div class="info-item" *ngIf="bon.fournisseurAdresse">
+          <div class="info-icon">
+            <i class="pi pi-map-marker"></i>
+          </div>
+          <div class="info-content">
+            <span class="info-label">Adresse</span>
+            <span class="info-value">{{ bon.fournisseurAdresse }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Récapitulatif Réception -->
+    <div class="info-card finance-card">
+      <div class="info-card-header">
+        <div class="info-card-icon finance-icon">
+          <i class="pi pi-clipboard"></i>
+        </div>
+        <h3 class="info-card-title">Récapitulatif Réception</h3>
+      </div>
+
+      <div class="info-card-body">
+        <div class="info-item financial">
+          <div class="info-icon">
+            <i class="pi pi-calendar"></i>
+          </div>
+          <div class="info-content">
+            <span class="info-label">Date de création</span>
+            <span class="info-value">{{ bon.date | date:'dd/MM/yyyy' }}</span>
+          </div>
+        </div>
+
+        <div class="info-item financial" *ngIf="bon.receptionDate">
+          <div class="info-icon">
+            <i class="pi pi-calendar-check"></i>
+          </div>
+          <div class="info-content">
+            <span class="info-label">Date de réception</span>
+            <span class="info-value">{{ bon.receptionDate | date:'dd/MM/yyyy' }}</span>
+          </div>
+        </div>
+
+        <div class="divider-line"></div>
+
+        <div class="financial-summary">
+          <div class="financial-row total-row">
+            <span class="financial-label">Quantité Reçue</span>
+            <span class="financial-value highlight">{{ (bon.receivedQuantity ?? 0) | number:'1.2-2' }} Kg</span>
+          </div>
+          <div class="financial-row total-row">
+            <span class="financial-label">Quantité Restante</span>
+            <span class="financial-value highlight">{{ (bon.remainingQuantity ?? 0) | number:'1.2-2' }} Kg</span>
+          </div>
+          <div *ngIf="bon.status" class="financial-row">
+            <span class="financial-label">Statut</span>
+            <span class="financial-value">{{ bon.status }}</span>
+          </div>
+          <div *ngIf="bon.validationStatus" class="financial-row">
+            <span class="financial-label">Validation</span>
+            <span class="financial-value">{{ bon.validationStatus }}</span>
+          </div>
+          <div *ngIf="bon.bonDeCommandeInkId" class="financial-row">
+            <span class="financial-label">Bon de Commande lié</span>
+            <span class="financial-value">
+              <button pButton pRipple label="Voir BC #{{ bon.bonDeCommandeInkNumeroBon || bon.bonDeCommandeInkId }}" 
+                class="p-button-link p-button-sm"
+                (click)="navigateToBC(bon.bonDeCommandeInkId)">
+              </button>
+            </span>
+          </div>
+          <div *ngIf="bon.observation" class="financial-row">
+            <span class="financial-label">Observation</span>
+            <span class="financial-value">{{ bon.observation }}</span>
+          </div>
+          <div *ngIf="bon.updatedBy" class="financial-row">
+            <span class="financial-label">Mis à jour par</span>
+            <span class="financial-value">{{ bon.updatedBy }}</span>
+          </div>
+        </div>
+
+        <div class="payment-status">
+          <div class="status-badge" [ngClass]="{
+            'status-pending': bon.status === 'EN_ATTENTE',
+            'status-partial': bon.status === 'PARTIELLEMENT_RECU',
+            'status-complete': bon.status === 'TOTALEMENT_RECU'
+          }">
+            <i class="pi" [ngClass]="{
+              'pi-clock': bon.status === 'EN_ATTENTE',
+              'pi-hourglass': bon.status === 'PARTIELLEMENT_RECU',
+              'pi-check-circle': bon.status === 'TOTALEMENT_RECU'
+            }"></i>
+            <span>{{ bon.status || 'En attente' }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- COLONNE DROITE - Aperçu PDF -->
+  <div class="right-column">
+    <div class="pdf-preview-card">
+      <div class="pdf-card-header">
+        <div class="pdf-icon">
+          <i class="pi pi-file-pdf"></i>
+        </div>
+        <h3 class="pdf-title">Aperçu PDF</h3>
+        <button pButton icon="pi pi-download" class="btn-download-pdf" 
+                pTooltip="Télécharger le PDF" tooltipPosition="left"
+                (click)="downloadPdf()">
+        </button>
+      </div>
+      
+      <div class="pdf-viewer-wrapper">
+        <iframe 
+          *ngIf="pdfPreviewUrl"
+          [src]="pdfPreviewUrl | safeUrl"
+          class="pdf-iframe"
+          (error)="onPdfError()">
+        </iframe>
+        
+        <div *ngIf="!pdfPreviewUrl" class="no-pdf-message">
+          <i class="pi pi-file-pdf"></i>
+          <p>Aucun PDF disponible</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+            </div>
+
+            <p-divider></p-divider>
+
+            <br>
+
+            <!-- Main Table -->
+            <div class="table-glass-wrap">
+
+              <p-table #dt [value]="bon.lignes" [columns]="[]" styleClass="glass-table"
+                responsiveLayout="scroll">
+
+                <!-- Caption -->
+                <ng-template pTemplate="caption">
+                  <div class="filters-glass">
+                    <div class="filters-row-glass">
+                      <h3>Articles reçus</h3>
+                    </div>
+                  </div>
+                </ng-template>
+
+                <!-- Header -->
+                <ng-template pTemplate="header">
+                  <tr>
+                    <th class="th-glass text-center">Désignation</th>
+                    <th class="th-glass text-center">Qté Commandée (Kg)</th>
+                    <th class="th-glass text-center">Qté Reçue (Kg)</th>
+                    <th class="th-glass text-center">Qté Restante (Kg)</th>
+                    <th class="th-glass text-center">Observation</th>
+                  </tr>
+                </ng-template>
+
+                <!-- Body -->
+                <ng-template pTemplate="body" let-ligne>
+                  <tr class="tr-glass">
+                    <!-- Désignation -->
+                    <td class="td-glass text-center">
+                      {{ ligne.designation }}
+                    </td>
+
+                    <!-- Quantité Commandée -->
+                    <td class="td-glass text-center">
+                      {{ ligne.quantiteOrdered ?? '—' }}
+                    </td>
+
+                    <!-- Quantité Reçue -->
+                    <td class="td-glass text-center">
+                      <strong>{{ (ligne.receivedQuantity ?? 0) | number:'1.2-2' }}</strong>
+                    </td>
+
+                    <!-- Quantité Restante -->
+                    <td class="td-glass text-center">
+                      {{ (ligne.remainingQuantity ?? 0) | number:'1.2-2' }}
+                    </td>
+
+                    <!-- Observation -->
+                    <td class="td-glass text-center">
+                      {{ ligne.observation || '—' }}
+                    </td>
+                  </tr>
+                </ng-template>
+              </p-table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>

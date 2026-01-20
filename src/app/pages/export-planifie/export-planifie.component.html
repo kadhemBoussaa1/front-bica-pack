@@ -1,0 +1,70 @@
+<p-toast></p-toast>
+
+
+<div class="card p-4">
+  <h2 class="mb-4">Export Planifié</h2>
+
+     <!-- ===== HERO ===== -->
+      <div class="page-hero px-5 py-4">
+        <div class="flex align-items-center justify-content-between flex-wrap gap-3">
+          <div class="flex align-items-center gap-3">
+            <div class="hero-icon flex align-items-center justify-content-center">
+              <i class="pi pi-briefcase text-2xl text-white"></i>
+            </div>
+            <div>
+              <h2 class="m-0">Planification d'export</h2>
+              <small class="text-600">Gestion & suivi d'export</small>
+            </div>
+          </div>
+        </div>
+      </div>
+      <br>
+
+<div class="grid">
+  <div class="col-12">
+      <!-- ===== TABLE ===== -->
+      <div class="table-wrap px-0 pb-4">
+
+          <p-table [value]="rows" [paginator]="true" [rows]="10" [loading]="loading">
+
+    <ng-template pTemplate="header">
+      <tr>
+        <th>N° Commande</th>
+        <th>Date Planifiée</th>
+        <th>Quantité</th>
+        <th>Client</th>
+        <th>Actions</th>
+      </tr>
+    </ng-template>
+
+    <ng-template pTemplate="body" let-c>
+      <tr>
+        <td>{{ c.numeroCommande }}</td>
+        <td>{{ c.plannedExportDate | date:'dd/MM/yyyy HH:mm' }}</td>
+        <td>{{ c.quantite }}</td>
+        <td>{{ c.client?.name }}</td>
+        <td>
+          <button 
+            pButton 
+            label="Exécuter"
+            icon="pi pi-check"
+            class="p-button-success p-button-sm mr-2"
+            (click)="executerExport(c.id)">
+          </button>
+
+          <button 
+            pButton 
+            label="Annuler"
+            icon="pi pi-times"
+            class="p-button-danger p-button-sm"
+            (click)="annulerPlanification(c.id)">
+          </button>
+        </td>
+      </tr>
+    </ng-template>
+
+  </p-table>
+
+      </div>
+  </div>
+</div>

@@ -1,0 +1,431 @@
+<div class="content-wrapper bounce-animation glass-container">
+
+  <div class="background-image-wrapper">
+    <div class="content-wrapper glass-container">
+      <div class="grid bon-de-commande-page">
+        <div class="col-12">
+          <div class="card-glass px-6 py-6">
+            <p-toast></p-toast>
+
+
+
+            <!-- ===== HERO ===== -->
+            <!-- ===== HERO AVEC LOGO FSC INTÉGRÉ ===== -->
+            <div class="details-container">
+     <div class="page-hero-glass">
+  <div class="hero-content">
+    <div class="hero-header">
+      
+      <!-- Titre centré -->
+      <div class="hero-title-wrapper-center">
+        <h1 class="hero-title">Bon de Commande: #{{ bon.numeroBon }}</h1>
+        <div class="title-underline"></div>
+        <p class="hero-subtitle">Détails complets de la commande</p>
+      </div>
+      
+      <!-- Nom entreprise à droite -->
+      <div class="company-name-wrapper">
+        <span class="company-letter orange">B</span><span class="company-text black">ica</span>
+        <span class="company-letter orange">P</span><span class="company-text black">ack</span>
+      </div>
+      
+    </div>
+  </div>  
+</div>
+  <!-- Right Side - Actions -->
+                  <div class="header-right">
+                    <button pButton icon="pi pi-arrow-left" label="Retour" class="btn-back" (click)="goBack()">
+                    </button>
+
+                    <!-- <button pButton icon="pi pi-print" label="Imprimer" class="btn-print">
+                    </button> -->
+                  </div>
+
+
+              <!-- ============================================
+       📊 KPI CARDS - STATISTIQUES RAPIDES
+       ============================================ -->
+              <div class="kpi-section">
+                <div class="kpi-grid-compact">
+
+                  <!-- KPI 1 - Total HT -->
+                  <div class="kpi-card-mini kpi-orange">
+                    <div class="kpi-mini-icon">
+                      <i class="pi pi-money-bill"></i>
+                    </div>
+                    <div class="kpi-mini-content">
+                      <div class="kpi-mini-value">{{ bon.totalHt | number:'1.2-2' }} €</div>
+                      <div class="kpi-mini-label">Total HT</div>
+                    </div>
+                  </div>
+
+                  <!-- KPI 2 - Date -->
+                  <div class="kpi-card-mini kpi-blue">
+                    <div class="kpi-mini-icon">
+                      <i class="pi pi-calendar"></i>
+                    </div>
+                    <div class="kpi-mini-content">
+                      <div class="kpi-mini-value">{{ bon.date | date:'dd/MM/yyyy' }}</div>
+                      <div class="kpi-mini-label">Date de création</div>
+                    </div>
+                  </div>
+
+                  <!-- KPI 3 - Qté Commandée -->
+                  <div class="kpi-card-mini kpi-teal">
+                    <div class="kpi-mini-icon">
+                      <i class="pi pi-box"></i>
+                    </div>
+                    <div class="kpi-mini-content">
+                      <div class="kpi-mini-value">{{ (bon.totalQuantityOrdered ?? 0) | number:'1.2-2' }} Tm</div>
+                      <div class="kpi-mini-label">Qté Commandée</div>
+                    </div>
+                  </div>
+                  
+                  <!-- KPI 5 - Invoice -->
+                  <div class="kpi-card-mini kpi-green" *ngIf="bon.invoiceUrl">
+                    <div class="kpi-mini-icon">
+                      <i class="pi pi-file-pdf"></i>
+                    </div>
+                    <div class="kpi-mini-content">
+                      <div class="kpi-mini-value">
+                        <a [href]="bon.invoiceUrl" target="_blank" class="text-white underline">Invoice</a>
+                      </div>
+                      <div class="kpi-mini-label">Facture</div>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+
+              <!-- ============================================
+       🌿 BANNIÈRE FSC PREMIUM
+       ============================================ -->
+              <!-- <div class="fsc-banner-premium">
+    <div class="fsc-banner-bg-pattern"></div>
+    
+    <div class="fsc-banner-content">
+      <div class="fsc-banner-left">
+        <div class="fsc-logo-circle">
+          <img src="/assets/layout/images/fscc.png" alt="FSC Certified" />
+          <div class="fsc-logo-glow"></div>
+        </div>
+        
+        <div class="fsc-banner-text">
+          <h3 class="fsc-banner-title">
+            Certification FSC® MIXTE
+            <span class="fsc-badge-inline">Certifié</span>
+          </h3>
+          <p class="fsc-banner-desc">
+            Papier issu de forêts gérées de manière responsable et durable
+          </p>
+          <div class="fsc-banner-code">
+            <i class="pi pi-shield"></i>
+            <span>FSC® C219338</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="fsc-banner-right">
+        <div class="fsc-stat-mini">
+          <i class="pi pi-globe"></i>
+          <span class="stat-value">100%</span>
+          <span class="stat-label">Traçable</span>
+        </div>
+        
+        <div class="fsc-stat-mini">
+          <i class="pi pi-chart-bar"></i>
+          <span class="stat-value">-30%</span>
+          <span class="stat-label">CO₂</span>
+        </div>
+        
+        <div class="fsc-stat-mini">
+          <i class="pi pi-heart"></i>
+          <span class="stat-value">85%</span>
+          <span class="stat-label">Recyclé</span>
+        </div>
+      </div>
+    </div>
+  </div> -->
+
+              <!-- ============================================
+       📋 INFORMATIONS PRINCIPALES - LAYOUT 2 COLONNES
+       ============================================ -->
+             <!-- ============================================
+   📋 LAYOUT PRINCIPAL - 2 COLONNES
+   ============================================ -->
+<div class="main-layout">
+  
+  <!-- COLONNE GAUCHE - Informations -->
+  <div class="left-column">
+    
+    <!-- Informations Fournisseur -->
+    <div class="info-card supplier-card">
+      <div class="info-card-header">
+        <div class="info-card-icon supplier-icon">
+          <i class="pi pi-building"></i>
+        </div>
+        <h3 class="info-card-title">Informations Fournisseur</h3>
+      </div>
+
+      <div class="info-card-body">
+        <div class="info-item">
+          <div class="info-icon">
+            <i class="pi pi-briefcase"></i>
+          </div>
+          <div class="info-content">
+            <span class="info-label">Nom du fournisseur</span>
+            <span class="info-value">{{ bon.fournisseurNom }}</span>
+          </div>
+        </div>
+
+        <div class="info-item">
+          <div class="info-icon">
+            <i class="pi pi-envelope"></i>
+          </div>
+          <div class="info-content">
+            <span class="info-label">Email</span>
+            <span class="info-value">{{ bon.fournisseurEmail }}</span>
+          </div>
+        </div>
+
+        <div class="info-item">
+          <div class="info-icon">
+            <i class="pi pi-phone"></i>
+          </div>
+          <div class="info-content">
+            <span class="info-label">Téléphone</span>
+            <span class="info-value">{{ bon.fournisseurPhone1 }}</span>
+          </div>
+        </div>
+
+        <div class="info-item">
+          <div class="info-icon">
+            <i class="pi pi-map-marker"></i>
+          </div>
+          <div class="info-content">
+            <span class="info-label">Adresse</span>
+            <span class="info-value">{{ bon.fournisseurAdresse }}</span>
+          </div>
+        </div>
+
+        <div class="info-item" *ngIf="bon.fournisseurMatFisc">
+          <div class="info-icon">
+            <i class="pi pi-id-card"></i>
+          </div>
+          <div class="info-content">
+            <span class="info-label">Matricule Fiscal</span>
+            <span class="info-value">{{ bon.fournisseurMatFisc }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Récapitulatif Financier -->
+    <div class="info-card finance-card">
+      <div class="info-card-header">
+        <div class="info-card-icon finance-icon">
+          <i class="pi pi-dollar"></i>
+        </div>
+        <h3 class="info-card-title">Récapitulatif Financier</h3>
+      </div>
+
+      <div class="info-card-body">
+        <div class="info-item financial">
+          <div class="info-icon">
+            <i class="pi pi-calendar"></i>
+          </div>
+          <div class="info-content">
+            <span class="info-label">Date de commande</span>
+            <span class="info-value">{{ bon.date | date:'dd/MM/yyyy' }}</span>
+          </div>
+        </div>
+
+        <div class="divider-line"></div>
+
+        <div class="financial-summary">
+          <div class="financial-row total-row">
+            <span class="financial-label">Montant HT</span>
+            <span class="financial-value highlight">{{ bon.totalHt | number:'1.2-2' }} €</span>
+          </div>
+          <div class="financial-row total-row">
+            <span class="financial-label">Quantité Commandée</span>
+            <span class="financial-value highlight">{{ (bon.totalQuantityOrdered ?? 0) | number:'1.2-2' }} Tm</span>
+          </div>
+          <div *ngIf="bon.estimatedReceivingDate" class="financial-row">
+            <span class="financial-label">Date Estimée de Réception</span>
+            <span class="financial-value">{{ bon.estimatedReceivingDate | date: 'dd/MM/yyyy' }}</span>
+          </div>
+          <div *ngIf="bon.bonDeReceptionId" class="financial-row">
+            <span class="financial-label">Bon de Réception Auto-généré</span>
+            <span class="financial-value">
+              <button pButton pRipple label="Voir/Mettre à jour BR #{{ bon.bonDeReceptionId }}" 
+                class="p-button-link p-button-sm"
+                (click)="navigateToBR(bon.bonDeReceptionId)">
+              </button>
+            </span>
+          </div>
+        </div>
+
+        <div class="divider-line" *ngIf="bon.invoiceUrl"></div>
+
+        <div class="info-item" *ngIf="bon.invoiceUrl">
+          <div class="info-icon">
+            <i class="pi pi-file-pdf"></i>
+          </div>
+          <div class="info-content">
+            <span class="info-label">Facture</span>
+            <span class="info-value">
+              <a [href]="bon.invoiceUrl" target="_blank" class="text-blue-600 underline">Voir la facture</a>
+            </span>
+          </div>
+        </div>
+
+        <div class="payment-status">
+          <div class="status-badge status-pending">
+            <i class="pi pi-clock"></i>
+            <span>En attente de paiement</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- COLONNE DROITE - Aperçu PDF -->
+  <div class="right-column">
+    <div class="pdf-preview-card">
+      <div class="pdf-card-header">
+        <div class="pdf-icon">
+          <i class="pi pi-file-pdf"></i>
+        </div>
+        <h3 class="pdf-title">Aperçu PDF</h3>
+        <button pButton icon="pi pi-download" class="btn-download-pdf" 
+                pTooltip="Télécharger le PDF" tooltipPosition="left">
+        </button>
+      </div>
+      
+      <div class="pdf-viewer-wrapper">
+        <iframe 
+          *ngIf="pdfPreviewUrl"
+          [src]="pdfPreviewUrl | safeUrl"
+          class="pdf-iframe">
+        </iframe>
+        
+        <div *ngIf="!pdfPreviewUrl" class="no-pdf-message">
+          <i class="pi pi-file-pdf"></i>
+          <p>Aucun PDF disponible</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+              <!-- ============================================
+       📦 SECTION ARTICLES (Optionnel)
+       À ajouter si vous avez une liste d'articles
+       ============================================ -->
+              <!-- <div class="articles-section">
+    <div class="section-header">
+      <h3>Articles commandés</h3>
+      <span class="article-count">{{ articles.length }} articles</span>
+    </div>
+    
+    <div class="articles-table">
+      // Votre tableau d'articles ici
+    </div>
+  </div> -->
+
+            </div>
+
+            <p-divider></p-divider>
+            <!-- </div> -->
+
+            <br>
+
+            <!-- Main Table -->
+            <div class="table-glass-wrap">
+
+              <p-table #dt [value]="bon.lignes" [columns]="receptions" styleClass="glass-table"
+                responsiveLayout="scroll">
+
+
+                <!-- Caption -->
+                <ng-template pTemplate="caption">
+                  <div class="filters-glass">
+                    <div class="filters-row-glass">
+
+
+                      <h3>Articles commandés</h3>
+
+                    </div>
+                  </div>
+                </ng-template>
+
+                <!-- Header -->
+                <ng-template pTemplate="header">
+                  <tr>
+                    <!-- <th class="th-select">
+              <p-tableHeaderCheckbox></p-tableHeaderCheckbox>
+            </th> -->
+                    <th class="th-glass text-center">Désignation</th>
+                    <th class="th-glass text-center">Grammage</th>
+                    <th class="th-glass text-center">Laize</th>
+                    <th class="th-glass text-center">Qté</th>
+                    <th class="th-glass text-center">Prix Unit</th>
+                    <th class="th-glass text-center">Total HT</th>
+                  </tr>
+                </ng-template>
+
+
+                <!-- Body -->
+                <ng-template pTemplate="body" let-ligne>
+                  <tr class="tr-glass">
+                    <!-- <td class="td-select">
+              <p-tableCheckbox [value]="bon"></p-tableCheckbox>
+            </td> -->
+
+                    <!-- Désignation -->
+                    <td class="td-glass text-center">
+                      {{ ligne.designation }}
+                    </td>
+
+                    <!-- Grammage -->
+
+                    <td class="td-glass text-center">
+                      <span *ngIf="ligne.grammage !== null && ligne.grammage !== undefined"
+                        class="p-column-title">Supplier</span>
+                      {{ ligne.grammage }}
+                      <span *ngIf="!ligne.grammage" class="p-badge p-badge-info">
+                        —
+                      </span>
+                    </td>
+                    <!-- Laize -->
+                    <td class="td-glass text-center">
+                      <span *ngIf="ligne.laize !== null && ligne.laize !== undefined" class="p-column-title"></span>
+                      {{ ligne.laize }}
+                      <span *ngIf="!ligne.laize" class="p-badge p-badge-info">
+                        —
+                      </span>
+                    </td>
+
+                    <!-- Quantité -->
+                    <td class="td-glass text-center">
+                      {{ ligne.quantite }}
+                    </td>
+
+                    <!-- Prix Unitaire -->
+                    <td class="td-glass text-center">
+                      {{ ligne.prixUnit | number:'1.2-2' }} </td>
+
+                    <!-- Total HT -->
+                    <td class="td-glass text-center">
+                      {{ ligne.totalHt | number:'1.2-2' }}
+                    </td>
+                  </tr>
+                </ng-template>
+              </p-table>
+            </div>
+          </div>
+        </div>
+      </div>

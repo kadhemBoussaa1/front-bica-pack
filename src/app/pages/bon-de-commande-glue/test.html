@@ -1,0 +1,209 @@
+  <!-- Create/Edit Bon de Commande Dialog -->
+          <p-dialog [(visible)]="bonDeCommandeDialog" [style]="{ width: '1200px' }" header="Bon de Commande Details"
+            [modal]="true" class="p-fluid">
+            <ng-template pTemplate="content">
+              <!-- Form Row -->
+         <!-- ✅ UNE SEULE LIGNE avec 3 colonnes égales -->
+<div class="formgrid grid">
+  <!-- Colonne 1 : Date Création -->
+  <div class="field col-12 md:col-4">
+    <label for="date">
+      Date Création
+      <span class="text-red-500">*</span>
+    </label>
+    <p-calendar 
+      appendTo="body" 
+      id="date" 
+      [(ngModel)]="bonDeCommande.date" 
+      dateFormat="dd/mm/yy"
+      [showIcon]="true" 
+      [showOnFocus]="false" 
+      [ngClass]="{'ng-invalid ng-dirty': submitted && !bonDeCommande.date}">
+    </p-calendar>
+    <small class="ng-dirty ng-invalid" *ngIf="submitted && !bonDeCommande.date">
+      Date is required.
+    </small>
+  </div>
+
+  <!-- Colonne 2 : Date Estimée de Réception -->
+  <div class="field col-12 md:col-4">
+    <label for="estimatedReceivingDate">
+      Date Estimée de Réception
+    </label>
+    <p-calendar 
+      appendTo="body" 
+      id="estimatedReceivingDate" 
+      [(ngModel)]="bonDeCommande.estimatedReceivingDate" 
+      dateFormat="dd/mm/yy" 
+      [showIcon]="true" 
+      [showOnFocus]="false">
+    </p-calendar>
+  </div>
+
+  <!-- Colonne 3 : Fournisseur -->
+  <div class="field col-12 md:col-4">
+    <label for="fournisseur">
+      Fournisseur
+      <span class="text-red-500">*</span>
+    </label>
+    
+    <p-dropdown 
+      appendTo="body" 
+      id="fournisseur" 
+      [options]="fournisseurs"
+      [(ngModel)]="selectedFournisseur" 
+      optionLabel="nom" 
+      [filter]="true" 
+      filterBy="nom"
+      [showClear]="true" 
+      placeholder="Choisir fournisseur"
+      [ngClass]="{'ng-invalid ng-dirty': submitted && !selectedFournisseur}"
+      [style]="{'width': '100%'}">
+
+      <ng-template pTemplate="footer">
+        <div class="p-dropdown-footer-custom">
+          <button 
+            pButton 
+            pRipple 
+            icon="pi pi-plus" 
+            label="Ajouter nouveau fournisseur"
+            class="p-button-success p-button-sm w-full" 
+            type="button"
+            (click)="openNewFournisseur(); $event.stopPropagation();">
+          </button>
+        </div>
+      </ng-template>
+    </p-dropdown>
+
+    <small class="ng-dirty ng-invalid" *ngIf="submitted && !selectedFournisseur">
+      Le fournisseur est requis.
+    </small>
+  </div>
+</div>
+
+              <!-- Items Section -->
+              <div class="field">
+                <div class="mb-3">
+                  <label class="text-lg font-semibold">
+                    Articles
+                  </label>
+                </div>
+                <div class="table-glass-wrap table-scrollable">
+                  <p-table [value]="lignes" [paginator]="false" styleClass="glass-table">
+                    <ng-template pTemplate="header">
+                      <tr>
+                        <th class="th-glass text-center" style="width: 200px">Désignation</th>
+                        <th class="th-glass text-center" style="width: 120px">Grammage (G)</th>
+                        <th class="th-glass text-center" style="width: 120px">Laize (mm)</th>
+                        <th class="th-glass text-center" style="width: 150px">Quantité (Kg)</th>
+                        <th class="th-glass text-center" style="width: 150px">Prix ​​unitaire</th>
+                        <th class="th-glass text-center" style="width: 150px">Totale HT</th>
+                        <th class="th-glass text-center" style="width: 80px">Actions</th>
+                      </tr>
+                    </ng-template>
+
+                    <ng-template pTemplate="body" let-ligne let-i="rowIndex">
+                      <tr class="tr-glass">
+                        <td class="td-glass">
+                          <input type="text" pInputText [(ngModel)]="ligne.designation" placeholder="Désignation"
+                            class="w-full" />
+                        </td>
+                        <td class="td-glass text-center">
+                          <div class="relative w-full">
+                            <p-inputNumber [(ngModel)]="ligne.grammage" mode="decimal" [minFractionDigits]="0"
+                              [maxFractionDigits]="2" placeholder="0" class="w-full">
+                            </p-inputNumber>
+                            <span class="input-suffix-unit">G</span>
+                          </div>
+                        </td>
+
+                        <td class="td-glass text-center">
+                          <div class="relative w-full">
+                            <p-inputNumber [(ngModel)]="ligne.laize" mode="decimal" [minFractionDigits]="0"
+                              [maxFractionDigits]="2" placeholder="0" class="w-full">
+                            </p-inputNumber>
+                            <span class="input-suffix-unit">mm</span>
+                          </div>
+                        </td>
+                        <td class="td-glass text-center">
+                          <div class="relative w-full">
+                            <p-inputNumber [(ngModel)]="ligne.quantite" (ngModelChange)="calculateLigneTotal(ligne)"
+                              placeholder="0" class="w-full">
+                            </p-inputNumber>
+                            <span class="input-suffix-unit">Kg</span>
+                          </div>
+                        </td>
+                        <td class="td-glass text-center">
+                          <div class="relative w-full">
+                            <p-inputNumber [(ngModel)]="ligne.prixUnit" mode="decimal" [minFractionDigits]="2"
+                              [maxFractionDigits]="2" (ngModelChange)="calculateLigneTotal(ligne)" placeholder="0.00"
+                              class="w-full">
+                            </p-inputNumber>
+                            <span class="input-suffix-unit">€/Kg</span>
+                          </div>
+                        </td>
+                        <td class="td-glass text-center">
+                          {{ ligne.totalHt | currency: '€':'symbol':'1.2-2' }}
+                        </td>
+                        <td class="td-glass text-center">
+                          <button pButton pRipple icon="pi pi-trash"
+                            class="p-button-rounded p-button-danger p-button-sm" (click)="deleteLigne(ligne)"
+                            pTooltip="Delete" tooltipPosition="top"></button>
+                        </td>
+                      </tr>
+                    </ng-template>
+
+                    <ng-template pTemplate="empty">
+                      <tr>
+                        <td colspan="10" class="text-center p-4">
+                          <p class="text-gray-500">
+                            No items added. Click "Add Line" to add items.
+                          </p>
+                        </td>
+                      </tr>
+                    </ng-template>
+                  </p-table>
+                </div>
+
+                <div class="mt-2">
+                  <button pButton pRipple label="Add Line" icon="pi pi-plus"
+                    class="p-button-sm p-button-success p-button-outlined" (click)="addLigne()"
+                    style="height: 40px !important; padding: 0.5rem 1.5rem !important; font-size: 0.875rem !important;">
+                  </button>
+                </div>
+
+                <small class="ng-dirty ng-invalid" *ngIf="submitted && (!lignes || lignes.length === 0)">
+                  At least one item is required.
+                </small>
+              </div>
+
+              <!-- Totals -->
+              <div class="formgrid grid totals-section">
+                <div class="field col-12">
+                  <label>💰 Total HT (€)</label>
+                  <p-inputNumber [(ngModel)]="bonDeCommande.totalHt" mode="decimal" [minFractionDigits]="2"
+                    [readonly]="true" [disabled]="true">
+                  </p-inputNumber>
+                </div>
+              </div>
+
+              <!-- Invoice Upload (only when editing) -->
+              <div class="field" *ngIf="bonDeCommande.id">
+                <label>Upload Invoice (PDF)</label>
+                <input type="file" accept=".pdf,application/pdf" 
+                       (change)="uploadInvoice(bonDeCommande.id!, $event)" 
+                       class="w-full" />
+                <small *ngIf="bonDeCommande.invoiceUrl" class="text-green-600">
+                  Invoice uploaded: <a [href]="bonDeCommande.invoiceUrl" target="_blank" class="underline">View Invoice</a>
+                </small>
+              </div>
+            </ng-template>
+
+            <ng-template pTemplate="footer">
+              <button pButton pRipple label="Cancel" icon="pi pi-times" class="p-button-text"
+                (click)="hideDialog()"></button>
+
+              <button pButton pRipple label="Save" icon="pi pi-check" class="p-button-text"
+                (click)="saveBonDeCommande()"></button>
+            </ng-template>
+          </p-dialog>

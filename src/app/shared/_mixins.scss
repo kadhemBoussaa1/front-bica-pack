@@ -1,0 +1,137 @@
+/* =========================
+   MIXINS PARTAGÉS
+   Mixins réutilisables pour tous les composants
+   ========================= */
+
+@import './variables';
+
+/* =========================
+   GLASSMORPHISM
+   ========================= */
+@mixin glass-effect($opacity: 0.3) {
+  background: rgba(255, 255, 255, $opacity);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  transition: $transition-base;
+}
+
+/* =========================
+   EFFETS HOVER
+   ========================= */
+@mixin hover-lift {
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px var(--glass-shadow);
+  }
+}
+
+@mixin button-hover-effect {
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: $shadow-lg;
+  }
+  
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+@mixin card-hover {
+  transition: $transition-smooth;
+  
+  &:hover {
+    transform: translateY(-8px);
+    box-shadow: $shadow-xl;
+    border-color: $primary-orange;
+  }
+}
+
+/* =========================
+   BOUTONS
+   ========================= */
+@mixin button-base {
+  border: none !important;
+  border-radius: $border-radius-lg !important;
+  font-weight: 600 !important;
+  transition: $transition-base !important;
+  cursor: pointer;
+}
+
+@mixin button-orange {
+  @include button-base;
+  background: var(--orange-gradient) !important;
+  color: #fff !important;
+  box-shadow: 0 4px 16px rgba(255, 140, 66, 0.3) !important;
+  
+  &:hover {
+    background: var(--orange-hover) !important;
+    transform: translateY(-2px) !important;
+    box-shadow: 0 6px 20px rgba(255, 140, 66, 0.4) !important;
+  }
+}
+
+/* =========================
+   FORMULAIRES
+   ========================= */
+@mixin input-glass {
+  @include glass-effect(0.4);
+  border-radius: $border-radius-lg !important;
+  padding: 0.65rem 1rem !important;
+  color: var(--text-dark) !important;
+  font-weight: 500 !important;
+  
+  &::placeholder {
+    color: rgba(107, 107, 107, 0.6) !important;
+  }
+  
+  &:focus {
+    outline: none;
+    border-color: var(--orange-primary) !important;
+    box-shadow: 0 0 0 3px rgba(255, 140, 66, 0.1) !important;
+  }
+}
+
+@mixin focus-ring($color: $primary-orange) {
+  &:focus {
+    outline: none;
+    border-color: $color;
+    box-shadow: 0 0 0 3px rgba($color, 0.1);
+  }
+}
+
+/* =========================
+   BACKGROUND IMAGES
+   ========================= */
+@mixin background-image-fixed($image-url: '/assets/layout/images/cards-screen.webp', $fallback-color: #f8f5f0) {
+  &::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    background: url($image-url) no-repeat center center;
+    background-size: cover;
+    background-color: $fallback-color;
+    background-attachment: scroll;
+    z-index: -1;
+    pointer-events: none;
+    will-change: transform;
+    transform: translateZ(0);
+    contain: strict;
+  }
+}
+
+/* =========================
+   MEDIA QUERIES
+   ========================= */
+@mixin up($bp) {
+  @media (min-width: $bp) {
+    @content;
+  }
+}
+
+@mixin down($bp) {
+  @media (max-width: #{($bp - 1)}) {
+    @content;
+  }
+}
